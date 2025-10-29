@@ -1,0 +1,114 @@
+
+======================================
+     Automated Query Report
+======================================
+
+Generation Time: 2025-06-29 13:35:31
+
+---
+1. User Query
+---
+Provide a list of the top 10 police stations with the highest number of total registered cases for the year 2025. For each police station, please also specify the district it belongs to, generate a table
+
+---
+2. Executed SQL Query
+---
+SELECT 
+    M_UNIT.UNIT_NAME AS POLICE_STATION,
+    M_DISTRICT.DISTRICT AS DISTRICT,
+    COUNT(T_FIR_REGISTRATION.FIR_REG_NUM) AS TOTAL_REGISTERED_CASES
+FROM 
+    T_FIR_REGISTRATION
+INNER JOIN 
+    M_POLICE_UNITS M_UNIT ON T_FIR_REGISTRATION.PS_CD = M_UNIT.UNIT_CD
+INNER JOIN 
+    M_DISTRICT M_DISTRICT ON M_UNIT.DISTRICT_CD = M_DISTRICT.DISTRICT_CD
+WHERE 
+    TO_CHAR(T_FIR_REGISTRATION.REG_DT, 'YYYY') = '2025'
+GROUP BY 
+    M_UNIT.UNIT_NAME, M_DISTRICT.DISTRICT
+ORDER BY 
+    TOTAL_REGISTERED_CASES DESC
+FETCH FIRST 10 ROWS ONLY
+
+---
+3. AI-Generated Summary
+---
+**Summary of Top 10 Police Stations with Highest Registered Cases in 2025**
+
+After analyzing the provided data, I have compiled a table listing the top 10 police stations with the highest number of total registered cases for the year 2025, along with their respective districts.
+
+| Rank | Police Station | District | Total Registered Cases |
+| --- | --- | --- | --- |
+| 1 | Nallapadu | Guntur | 659 |
+| 2 | I. Polavaram | Dr. B R Ambedkar Konaseema | 416 |
+| 3 | Pulivendula | YSR | 414 |
+| 4 | Tirupati Rural | Tirupathi | 384 |
+| 5 | Tadepalli | Guntur | 382 |
+| 6 | Ongole Taluk | Prakasam | 372 |
+| 7 | Arundalpet | Guntur | 371 |
+| 8 | Jammalamadugu | YSR | 365 |
+| 9 | Penamaluru UPS | Krishna | 361 |
+| 10 | Mummidivaram | Dr. B R Ambedkar Konaseema | 356 |
+
+**Key Observations:**
+
+* The top 3 police stations with the highest registered cases are Nallapadu (Guntur), I. Polavaram (Dr. B R Ambedkar Konaseema), and Pulivendula (YSR).
+* Guntur district has the most police stations in the top 10 list, with three entries: Nallapadu, Tadepalli, and Arundalpet.
+* The total registered cases range from 659 (Nallapadu) to 356 (Mummidivaram), indicating a significant variation in crime rates across different police stations.
+
+---
+4. Raw Data Result
+---
+[
+  {
+    "POLICE_STATION": "Nallapadu",
+    "DISTRICT": "Guntur",
+    "TOTAL_REGISTERED_CASES": 659
+  },
+  {
+    "POLICE_STATION": "I. Polavaram",
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "TOTAL_REGISTERED_CASES": 416
+  },
+  {
+    "POLICE_STATION": "Pulivendula",
+    "DISTRICT": "YSR",
+    "TOTAL_REGISTERED_CASES": 414
+  },
+  {
+    "POLICE_STATION": "Tirupati Rural",
+    "DISTRICT": "Tirupathi",
+    "TOTAL_REGISTERED_CASES": 384
+  },
+  {
+    "POLICE_STATION": "Tadepalli",
+    "DISTRICT": "Guntur",
+    "TOTAL_REGISTERED_CASES": 382
+  },
+  {
+    "POLICE_STATION": "Ongole Taluk",
+    "DISTRICT": "Prakasam",
+    "TOTAL_REGISTERED_CASES": 372
+  },
+  {
+    "POLICE_STATION": "Arundalpet",
+    "DISTRICT": "Guntur",
+    "TOTAL_REGISTERED_CASES": 371
+  },
+  {
+    "POLICE_STATION": "Jammalamadugu",
+    "DISTRICT": "YSR",
+    "TOTAL_REGISTERED_CASES": 365
+  },
+  {
+    "POLICE_STATION": "Penamaluru UPS",
+    "DISTRICT": "Krishna",
+    "TOTAL_REGISTERED_CASES": 361
+  },
+  {
+    "POLICE_STATION": "Mummidivaram",
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "TOTAL_REGISTERED_CASES": 356
+  }
+]

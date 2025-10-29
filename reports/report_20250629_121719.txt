@@ -1,0 +1,239 @@
+
+======================================
+     Automated Query Report
+======================================
+
+Generation Time: 2025-06-29 12:17:19
+
+---
+1. User Query
+---
+The total number of cases registered under BNS, BNSS and IPC, CRPC and Special & Local Laws (SLL) from 01-07-2024 to 31-03-2025 - District WIse
+
+---
+2. Executed SQL Query
+---
+SELECT 
+    MD.DISTRICT,
+    SUM(CASE WHEN MA.ACT_LONG IN ('BNS', 'BNSS') THEN 1 ELSE 0 END) AS BNS_BNSS_CASES,
+    SUM(CASE WHEN MA.ACT_LONG IN ('IPC', 'CRPC') THEN 1 ELSE 0 END) AS IPC_CRPC_CASES,
+    SUM(CASE WHEN MA.ACT_LONG = 'SLL' THEN 1 ELSE 0 END) AS SLL_CASES
+FROM 
+    T_FIR_REGISTRATION TFR
+JOIN 
+    T_FIR_ACT_SECTION TFAS ON TFR.FIR_REG_NUM = TFAS.FIR_REG_NUM
+JOIN 
+    M_ACT MA ON TFAS.ACT_CD = MA.ACT_CD AND MA.LANG_CD = 99
+JOIN 
+    M_DISTRICT MD ON TFR.DISTRICT_CD = MD.DISTRICT_CD AND MD.LANG_CD = 99
+WHERE 
+    TFR.REG_DT BETWEEN TO_DATE('01-07-2024', 'DD-MM-YYYY') AND TO_DATE('31-03-2025', 'DD-MM-YYYY')
+GROUP BY 
+    MD.DISTRICT
+ORDER BY 
+    MD.DISTRICT
+
+---
+3. AI-Generated Summary
+---
+**Summary of Case Registrations**
+
+The data analysis reveals that there are no cases registered under BNS, BNSS, IPC, CRPC, and Special & Local Laws (SLL) across all districts from 01-07-2024 to 31-03-2025. The total number of cases for each category (BNS_BNSS_CASES, IPC_CRPC_CASES, and SLL_CASES) is zero for every district, indicating a complete absence of case registrations during the specified period.
+
+---
+4. Raw Data Result
+---
+[
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "CID1",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "CID2",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Coastal Security Police",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Eluru",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Guntur",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Krishna",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Red Sanders Anti-Smuggling Task Force",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  },
+  {
+    "DISTRICT": "YSR",
+    "BNS_BNSS_CASES": 0,
+    "IPC_CRPC_CASES": 0,
+    "SLL_CASES": 0
+  }
+]

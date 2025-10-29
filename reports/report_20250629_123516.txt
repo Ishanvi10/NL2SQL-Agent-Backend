@@ -1,0 +1,4820 @@
+
+======================================
+     Automated Query Report
+======================================
+
+Generation Time: 2025-06-29 12:35:16
+
+---
+1. User Query
+---
+District wise police stations and total cases registered in those police stations in the year 2025
+
+---
+2. Executed SQL Query
+---
+SELECT 
+    M_DISTRICT.DISTRICT,
+    M_POLICE_UNITS.UNIT_NAME,
+    COUNT(T_FIR_REGISTRATION.FIR_REG_NUM) AS TOTAL_CASES
+FROM 
+    T_FIR_REGISTRATION
+JOIN 
+    M_POLICE_UNITS ON T_FIR_REGISTRATION.PS_CD = M_POLICE_UNITS.UNIT_CD
+JOIN 
+    M_DISTRICT ON M_POLICE_UNITS.DISTRICT_CD = M_DISTRICT.DISTRICT_CD
+WHERE 
+    EXTRACT(YEAR FROM T_FIR_REGISTRATION.REG_DT) = 2025
+GROUP BY 
+    M_DISTRICT.DISTRICT, M_POLICE_UNITS.UNIT_NAME
+ORDER BY 
+    M_DISTRICT.DISTRICT, TOTAL_CASES DESC
+
+---
+3. AI-Generated Summary
+---
+**Summary of Findings**
+
+The provided data appears to be a comprehensive list of police units across various districts in Andhra Pradesh, India, with corresponding case numbers. The top three districts with the highest total case numbers are:
+
+1. **YSR District**: With a notable presence of cases, particularly in Pulivendula (414 cases) and Jammalamadugu (365 cases).
+2. **Tirupati District (not explicitly mentioned but inferred from "Tirupati" related unit names)**: Although not directly stated, units like "Tallaproddatur" suggest a significant presence.
+3. **West Godavari District**: Showing substantial case numbers in Tadepalligudem Town (213 cases) and Bhimavaram II Town (160 cases).
+
+The data highlights the varying levels of police engagement across different districts and units, with some areas experiencing significantly higher case numbers than others. This information could be valuable for resource allocation, law enforcement strategy development, and public safety initiatives. However, a more detailed analysis would be necessary to draw definitive conclusions about crime rates, policing effectiveness, or other related factors.
+
+---
+4. Raw Data Result
+---
+[
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Rampachodavaram",
+    "TOTAL_CASES": 67
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Gangavaram",
+    "TOTAL_CASES": 56
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Paderu",
+    "TOTAL_CASES": 46
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Yetapaka",
+    "TOTAL_CASES": 40
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Chintoor",
+    "TOTAL_CASES": 40
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Araku",
+    "TOTAL_CASES": 39
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Devipatnam",
+    "TOTAL_CASES": 38
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Maredumilli",
+    "TOTAL_CASES": 36
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Munchingiput",
+    "TOTAL_CASES": 36
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Hukumpeta",
+    "TOTAL_CASES": 33
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Addateegala",
+    "TOTAL_CASES": 33
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Vara Ramachandrapuram",
+    "TOTAL_CASES": 27
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Pedabayalu",
+    "TOTAL_CASES": 27
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Koyyuru",
+    "TOTAL_CASES": 26
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Chinthapalli",
+    "TOTAL_CASES": 25
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Gangaraju Madugula(G.Madugula)",
+    "TOTAL_CASES": 25
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Anantagiri",
+    "TOTAL_CASES": 24
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Rajavommangi",
+    "TOTAL_CASES": 23
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Kunavaram",
+    "TOTAL_CASES": 23
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Jaddangi",
+    "TOTAL_CASES": 23
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Y. Ramavaram",
+    "TOTAL_CASES": 19
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Moothugudem",
+    "TOTAL_CASES": 17
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Dumbriguda",
+    "TOTAL_CASES": 16
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Gudemkothaveedi (G.K.Veedhi)",
+    "TOTAL_CASES": 12
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Dutcherthi",
+    "TOTAL_CASES": 12
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Sileru",
+    "TOTAL_CASES": 9
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Annavaram",
+    "TOTAL_CASES": 8
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Mampa",
+    "TOTAL_CASES": 7
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Donkarai",
+    "TOTAL_CASES": 6
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "UNIT_NAME": "Gurthedu",
+    "TOTAL_CASES": 4
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Parawada",
+    "TOTAL_CASES": 154
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Payakaraopeta",
+    "TOTAL_CASES": 147
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Anakapalli Town",
+    "TOTAL_CASES": 141
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Kasimkota",
+    "TOTAL_CASES": 125
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Anakapalli Rural",
+    "TOTAL_CASES": 124
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Chodavaram",
+    "TOTAL_CASES": 123
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Atchutapuram",
+    "TOTAL_CASES": 120
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Narsipatnam Town",
+    "TOTAL_CASES": 115
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Sabbavaram",
+    "TOTAL_CASES": 111
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "S.Rayavaram",
+    "TOTAL_CASES": 108
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Nakkapalli",
+    "TOTAL_CASES": 108
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Munagapaka",
+    "TOTAL_CASES": 103
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Rambilli",
+    "TOTAL_CASES": 95
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Devarapalli",
+    "TOTAL_CASES": 82
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Butchiyyapeta",
+    "TOTAL_CASES": 78
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Makavarapalem",
+    "TOTAL_CASES": 77
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Yelamanchili Rural",
+    "TOTAL_CASES": 72
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Nathavaram",
+    "TOTAL_CASES": 59
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Cheedikada",
+    "TOTAL_CASES": 56
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Kotavurtla",
+    "TOTAL_CASES": 56
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Golugonda",
+    "TOTAL_CASES": 55
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "V.Madugula",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Narsipatnam Rural",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Yelamanchili Town",
+    "TOTAL_CASES": 52
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Rolugunta",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "A.Koduru",
+    "TOTAL_CASES": 46
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Ravikamatham",
+    "TOTAL_CASES": 46
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "K.D.Peta",
+    "TOTAL_CASES": 46
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Anakapalli Traffic",
+    "TOTAL_CASES": 45
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Kothakota",
+    "TOTAL_CASES": 43
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "K.Kotapadu",
+    "TOTAL_CASES": 40
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "UNIT_NAME": "Mahila UPS, Anakapalli",
+    "TOTAL_CASES": 37
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Anantapur I Town",
+    "TOTAL_CASES": 162
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Anantapur Rural",
+    "TOTAL_CASES": 148
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Tadipathri Town",
+    "TOTAL_CASES": 145
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Anantapur IV Town",
+    "TOTAL_CASES": 126
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Gooty",
+    "TOTAL_CASES": 122
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Tadipathri Rural",
+    "TOTAL_CASES": 117
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Anantapur III Town",
+    "TOTAL_CASES": 115
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Bukkaraya Samudram",
+    "TOTAL_CASES": 113
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Rayadurg",
+    "TOTAL_CASES": 113
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Anantapur II Town",
+    "TOTAL_CASES": 113
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Kalyandurg Town",
+    "TOTAL_CASES": 106
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Garladinne",
+    "TOTAL_CASES": 106
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Pamidi",
+    "TOTAL_CASES": 105
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Yadiki",
+    "TOTAL_CASES": 103
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Rapthadu",
+    "TOTAL_CASES": 101
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Uravakonda",
+    "TOTAL_CASES": 98
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Peddavadugur",
+    "TOTAL_CASES": 97
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "D.Hirehal",
+    "TOTAL_CASES": 92
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Kuderu",
+    "TOTAL_CASES": 90
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Kalyandurg Rural",
+    "TOTAL_CASES": 87
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Bommanahal",
+    "TOTAL_CASES": 77
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Guntakal I Town",
+    "TOTAL_CASES": 71
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Vajrakarur",
+    "TOTAL_CASES": 65
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Singanamala",
+    "TOTAL_CASES": 64
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Putlur",
+    "TOTAL_CASES": 64
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Itukalapalli",
+    "TOTAL_CASES": 63
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Beluguppa",
+    "TOTAL_CASES": 62
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Gummagatta",
+    "TOTAL_CASES": 61
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Yellanur",
+    "TOTAL_CASES": 60
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Mahila UPS, Anantapur",
+    "TOTAL_CASES": 58
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Narpala",
+    "TOTAL_CASES": 58
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Atmakur",
+    "TOTAL_CASES": 53
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Guntakal Rural",
+    "TOTAL_CASES": 53
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Peddapappur",
+    "TOTAL_CASES": 52
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Kanekal",
+    "TOTAL_CASES": 52
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Kambadur",
+    "TOTAL_CASES": 51
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Kasapuram",
+    "TOTAL_CASES": 51
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Brahamasamudram",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Settur",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Guntakal II Town",
+    "TOTAL_CASES": 45
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Vidapanakal",
+    "TOTAL_CASES": 37
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Palthur",
+    "TOTAL_CASES": 37
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Kundurpi",
+    "TOTAL_CASES": 34
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "UNIT_NAME": "Anantapur Traffic",
+    "TOTAL_CASES": 27
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Rayachoty",
+    "TOTAL_CASES": 343
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Kodur",
+    "TOTAL_CASES": 215
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Rajampet",
+    "TOTAL_CASES": 184
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Mannur",
+    "TOTAL_CASES": 167
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Madanapalle Rural",
+    "TOTAL_CASES": 159
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Piler",
+    "TOTAL_CASES": 156
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Obulavaripalli",
+    "TOTAL_CASES": 150
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Rayachoty Traffic",
+    "TOTAL_CASES": 144
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "T. Sundupalli",
+    "TOTAL_CASES": 126
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Madanapalle II Town",
+    "TOTAL_CASES": 108
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Chitvel",
+    "TOTAL_CASES": 100
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Mudiveedu",
+    "TOTAL_CASES": 98
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "B.Kothakota",
+    "TOTAL_CASES": 86
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Kalikiri",
+    "TOTAL_CASES": 84
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Sambepalli",
+    "TOTAL_CASES": 83
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Pullampeta",
+    "TOTAL_CASES": 81
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Chinnamandem",
+    "TOTAL_CASES": 80
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Galiveedu",
+    "TOTAL_CASES": 79
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Ramapuram",
+    "TOTAL_CASES": 73
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Madanapalle I Town",
+    "TOTAL_CASES": 72
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Voyalpad",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Penagalur",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Lakkireddipalli",
+    "TOTAL_CASES": 67
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Nandalur",
+    "TOTAL_CASES": 64
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Kalakada",
+    "TOTAL_CASES": 59
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "K.V.Palli",
+    "TOTAL_CASES": 58
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Ramasamudram",
+    "TOTAL_CASES": 58
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Gurramkonda",
+    "TOTAL_CASES": 56
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Nimmanapalle",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Veeraballi",
+    "TOTAL_CASES": 53
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Mulakalacheruvu",
+    "TOTAL_CASES": 51
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Peddamandayam",
+    "TOTAL_CASES": 48
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "Thamballapalli",
+    "TOTAL_CASES": 34
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "UNIT_NAME": "P.T.Samudram (PTM)",
+    "TOTAL_CASES": 32
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Bapatla Town",
+    "TOTAL_CASES": 227
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Repalle",
+    "TOTAL_CASES": 139
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Vetapalem",
+    "TOTAL_CASES": 120
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Chirala Rural",
+    "TOTAL_CASES": 111
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Chirala II Town",
+    "TOTAL_CASES": 105
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Addanki",
+    "TOTAL_CASES": 103
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Karlapalem",
+    "TOTAL_CASES": 98
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Chirala I Town",
+    "TOTAL_CASES": 95
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Martur",
+    "TOTAL_CASES": 94
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Bapatla Rural",
+    "TOTAL_CASES": 87
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Bhattiprole",
+    "TOTAL_CASES": 83
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Kolluru",
+    "TOTAL_CASES": 78
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Cherukupalli",
+    "TOTAL_CASES": 71
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Santhamagulur",
+    "TOTAL_CASES": 69
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Vemuru",
+    "TOTAL_CASES": 58
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Vedullapalli",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Inkollu",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Chinaganjam",
+    "TOTAL_CASES": 53
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "J.Pangulur",
+    "TOTAL_CASES": 52
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Adavuladeevi",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Nagaram",
+    "TOTAL_CASES": 48
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "T. Sundur",
+    "TOTAL_CASES": 45
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Parchur",
+    "TOTAL_CASES": 44
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Ballikurava",
+    "TOTAL_CASES": 43
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "T. Sandole",
+    "TOTAL_CASES": 39
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Medarametla",
+    "TOTAL_CASES": 36
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Nizampatnam",
+    "TOTAL_CASES": 35
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Amruthalur",
+    "TOTAL_CASES": 33
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Karamchedu",
+    "TOTAL_CASES": 28
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Yaddanapudi",
+    "TOTAL_CASES": 21
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "Korisapadu",
+    "TOTAL_CASES": 20
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "UNIT_NAME": "T. Sodayapalem",
+    "TOTAL_CASES": 15
+  },
+  {
+    "DISTRICT": "CID1",
+    "UNIT_NAME": "ECONOMIC OFFENCES ",
+    "TOTAL_CASES": 5
+  },
+  {
+    "DISTRICT": "CID2",
+    "UNIT_NAME": "CYBER CRIMES",
+    "TOTAL_CASES": 11
+  },
+  {
+    "DISTRICT": "CID2",
+    "UNIT_NAME": "GENERAL OFFENCES",
+    "TOTAL_CASES": 6
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Punganur UPS",
+    "TOTAL_CASES": 164
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Kuppam UPS",
+    "TOTAL_CASES": 148
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Palamaner UPS",
+    "TOTAL_CASES": 148
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Nagari UPS",
+    "TOTAL_CASES": 121
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Bangarupalem UPS",
+    "TOTAL_CASES": 114
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Gangavaram UPS",
+    "TOTAL_CASES": 101
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "V.Kota UPS",
+    "TOTAL_CASES": 96
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Chittoor Taluk PS",
+    "TOTAL_CASES": 88
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Ramakuppam",
+    "TOTAL_CASES": 85
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Vedurukuppam",
+    "TOTAL_CASES": 85
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Rallabudugur",
+    "TOTAL_CASES": 82
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "K. Nagar",
+    "TOTAL_CASES": 81
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Chittoor I Town UPS",
+    "TOTAL_CASES": 80
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Panjani",
+    "TOTAL_CASES": 76
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Chittoor II Town UPS",
+    "TOTAL_CASES": 76
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "G.D.Nellore UPS",
+    "TOTAL_CASES": 74
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Yadamari",
+    "TOTAL_CASES": 64
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Chowdepalli",
+    "TOTAL_CASES": 63
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "S.R.Puram",
+    "TOTAL_CASES": 61
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Gudipala",
+    "TOTAL_CASES": 58
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Baireddypalle",
+    "TOTAL_CASES": 57
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Puthalapattu UPS",
+    "TOTAL_CASES": 56
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Somala",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Penumur ",
+    "TOTAL_CASES": 53
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Kallur",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Gudipalli",
+    "TOTAL_CASES": 49
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Thavanampalle",
+    "TOTAL_CASES": 48
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Sodam",
+    "TOTAL_CASES": 47
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Irala",
+    "TOTAL_CASES": 45
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Chittoor Traffic UPS",
+    "TOTAL_CASES": 42
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Vijayapuram",
+    "TOTAL_CASES": 40
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Nindra",
+    "TOTAL_CASES": 37
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Kanipakam",
+    "TOTAL_CASES": 27
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Palasamudram",
+    "TOTAL_CASES": 26
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Narsingarayanipet(N.R.Pet)",
+    "TOTAL_CASES": 20
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Mahila UPS, Chittoor",
+    "TOTAL_CASES": 20
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "Rompicherla",
+    "TOTAL_CASES": 16
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "UNIT_NAME": "CCS Chittoor UPS",
+    "TOTAL_CASES": 3
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "I. Polavaram",
+    "TOTAL_CASES": 416
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Mummidivaram",
+    "TOTAL_CASES": 356
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Amalapuram Town",
+    "TOTAL_CASES": 250
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Draksharama",
+    "TOTAL_CASES": 216
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Ravulapalem",
+    "TOTAL_CASES": 207
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Katrenikona",
+    "TOTAL_CASES": 201
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Ramachandrapuram",
+    "TOTAL_CASES": 187
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Mandapeta Town",
+    "TOTAL_CASES": 186
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Alamuru",
+    "TOTAL_CASES": 184
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Razole",
+    "TOTAL_CASES": 177
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Amalapuram Rural",
+    "TOTAL_CASES": 161
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Kothapeta",
+    "TOTAL_CASES": 149
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Sakhinetipalli",
+    "TOTAL_CASES": 129
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Pamarru",
+    "TOTAL_CASES": 128
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Mandapeta Rural",
+    "TOTAL_CASES": 126
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Allavaram",
+    "TOTAL_CASES": 121
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Nagaram",
+    "TOTAL_CASES": 121
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Athreyapuram",
+    "TOTAL_CASES": 114
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "P.Gannavaram",
+    "TOTAL_CASES": 113
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Malkipuram",
+    "TOTAL_CASES": 112
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Uppalaguptam",
+    "TOTAL_CASES": 111
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Rayavaram",
+    "TOTAL_CASES": 101
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Angara",
+    "TOTAL_CASES": 86
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Ambajipeta",
+    "TOTAL_CASES": 85
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "UNIT_NAME": "Inavilli",
+    "TOTAL_CASES": 73
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Rajahmundry III Town",
+    "TOTAL_CASES": 275
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Rajanagaram",
+    "TOTAL_CASES": 251
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Bommuru",
+    "TOTAL_CASES": 212
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Kovvur Town",
+    "TOTAL_CASES": 165
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Kadiam",
+    "TOTAL_CASES": 159
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Anaparthi",
+    "TOTAL_CASES": 156
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Rajahmundry I Town",
+    "TOTAL_CASES": 154
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Gokavaram",
+    "TOTAL_CASES": 149
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Rajahmundry II Town",
+    "TOTAL_CASES": 134
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Korukonda",
+    "TOTAL_CASES": 131
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Peravalli",
+    "TOTAL_CASES": 127
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Devarapalli",
+    "TOTAL_CASES": 115
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Seethanagaram",
+    "TOTAL_CASES": 111
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Biccavole",
+    "TOTAL_CASES": 108
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Nallajerla",
+    "TOTAL_CASES": 99
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Prakash Nagar",
+    "TOTAL_CASES": 99
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Rangampeta",
+    "TOTAL_CASES": 94
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Gopalapuram",
+    "TOTAL_CASES": 94
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Tallapudi",
+    "TOTAL_CASES": 85
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Dowaleswaram",
+    "TOTAL_CASES": 84
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Nidadavole Town",
+    "TOTAL_CASES": 81
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Chagallu",
+    "TOTAL_CASES": 80
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Mahila UPS, East Godavari",
+    "TOTAL_CASES": 76
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Kovvur Rural",
+    "TOTAL_CASES": 76
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Samisrigudem",
+    "TOTAL_CASES": 73
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "UNIT_NAME": "Undrajavaram",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Jangareddygudem",
+    "TOTAL_CASES": 205
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Eluru Rural",
+    "TOTAL_CASES": 187
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Chintalapudi",
+    "TOTAL_CASES": 181
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Pedapadu",
+    "TOTAL_CASES": 160
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Pedavegi",
+    "TOTAL_CASES": 159
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Nuzvid Rural",
+    "TOTAL_CASES": 158
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Eluru III Town",
+    "TOTAL_CASES": 152
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Dwaraka Tirumala",
+    "TOTAL_CASES": 145
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Bhimadole",
+    "TOTAL_CASES": 143
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Tadikalapudi",
+    "TOTAL_CASES": 143
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Eluru II Town",
+    "TOTAL_CASES": 139
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Chebrole",
+    "TOTAL_CASES": 137
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Denduluru",
+    "TOTAL_CASES": 137
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Mudinepalli",
+    "TOTAL_CASES": 133
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Nuzvid Town",
+    "TOTAL_CASES": 128
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Kalidindi",
+    "TOTAL_CASES": 110
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Ganapavaram",
+    "TOTAL_CASES": 109
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Dharmajigudem",
+    "TOTAL_CASES": 106
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Mandavalli",
+    "TOTAL_CASES": 97
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Eluru I Town",
+    "TOTAL_CASES": 97
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Chatrai",
+    "TOTAL_CASES": 91
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Agiripalli",
+    "TOTAL_CASES": 91
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Koyyalagudem",
+    "TOTAL_CASES": 77
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "T.Narasapuram",
+    "TOTAL_CASES": 74
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Mahila UPS, Eluru",
+    "TOTAL_CASES": 72
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Kaikaluru Town",
+    "TOTAL_CASES": 71
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Musunuru",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Buttaigudem",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Nidamarru",
+    "TOTAL_CASES": 66
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Kaikaluru Rural",
+    "TOTAL_CASES": 62
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Lakkavaram",
+    "TOTAL_CASES": 58
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Jeelugumilli",
+    "TOTAL_CASES": 51
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Kukunoor",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Polavaram",
+    "TOTAL_CASES": 49
+  },
+  {
+    "DISTRICT": "Eluru",
+    "UNIT_NAME": "Velerupadu",
+    "TOTAL_CASES": 22
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Nellore",
+    "TOTAL_CASES": 79
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Gudur",
+    "TOTAL_CASES": 78
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Ongole",
+    "TOTAL_CASES": 71
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Renigunta",
+    "TOTAL_CASES": 69
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Kurnool",
+    "TOTAL_CASES": 56
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Thirupathi",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Chirala",
+    "TOTAL_CASES": 47
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Kavali",
+    "TOTAL_CASES": 45
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Guntakal",
+    "TOTAL_CASES": 43
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Gooty",
+    "TOTAL_CASES": 42
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Chittoor",
+    "TOTAL_CASES": 39
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Kadapa",
+    "TOTAL_CASES": 39
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Hindupur",
+    "TOTAL_CASES": 39
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Nandyal",
+    "TOTAL_CASES": 37
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Anantapur",
+    "TOTAL_CASES": 35
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Dharmavaram",
+    "TOTAL_CASES": 25
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Adoni",
+    "TOTAL_CASES": 23
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Yerraguntla",
+    "TOTAL_CASES": 14
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "UNIT_NAME": "Kadiri",
+    "TOTAL_CASES": 12
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Visakhapatnam",
+    "TOTAL_CASES": 270
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Vijayawada",
+    "TOTAL_CASES": 252
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Palasa",
+    "TOTAL_CASES": 130
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Vizianagaram",
+    "TOTAL_CASES": 121
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Rajahmundry",
+    "TOTAL_CASES": 69
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Samalkot",
+    "TOTAL_CASES": 65
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Tenali",
+    "TOTAL_CASES": 58
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Tuni",
+    "TOTAL_CASES": 52
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Guntur",
+    "TOTAL_CASES": 49
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Eluru",
+    "TOTAL_CASES": 42
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Nadikudi",
+    "TOTAL_CASES": 41
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Bhimavaram",
+    "TOTAL_CASES": 28
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Tadepalligudem",
+    "TOTAL_CASES": 28
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Gudiwada",
+    "TOTAL_CASES": 26
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "UNIT_NAME": "Narasaraopet",
+    "TOTAL_CASES": 23
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Nallapadu",
+    "TOTAL_CASES": 659
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Tadepalli",
+    "TOTAL_CASES": 382
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Arundalpet",
+    "TOTAL_CASES": 371
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Mangalagiri Rural",
+    "TOTAL_CASES": 266
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Pattabhipuram",
+    "TOTAL_CASES": 262
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Pedakakani",
+    "TOTAL_CASES": 252
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Nagarampalem",
+    "TOTAL_CASES": 234
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Old guntur",
+    "TOTAL_CASES": 204
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Mangalagiri Town",
+    "TOTAL_CASES": 185
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Lalapet",
+    "TOTAL_CASES": 176
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Tenali Rural",
+    "TOTAL_CASES": 157
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Tenali III Town",
+    "TOTAL_CASES": 155
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Kothapet",
+    "TOTAL_CASES": 145
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Chebrolu",
+    "TOTAL_CASES": 143
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Ponnur Rural",
+    "TOTAL_CASES": 132
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Mahila UPS, Guntur",
+    "TOTAL_CASES": 128
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Ponnur Town",
+    "TOTAL_CASES": 126
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Medikonduru",
+    "TOTAL_CASES": 120
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Thulluru",
+    "TOTAL_CASES": 119
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Guntur Traffic",
+    "TOTAL_CASES": 114
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Tenali I Town",
+    "TOTAL_CASES": 110
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Tadikonda",
+    "TOTAL_CASES": 107
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Duggirala",
+    "TOTAL_CASES": 96
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Phirangipuram PS",
+    "TOTAL_CASES": 94
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Tenali II Town",
+    "TOTAL_CASES": 74
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Kollipara",
+    "TOTAL_CASES": 71
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Vatticherukuru",
+    "TOTAL_CASES": 69
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Pedanandipadu",
+    "TOTAL_CASES": 59
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Prathipadu",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Kakumanu",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "Guntur",
+    "UNIT_NAME": "Thulluru Traffic",
+    "TOTAL_CASES": 14
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Sarpavaram",
+    "TOTAL_CASES": 260
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Samalkot",
+    "TOTAL_CASES": 209
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Kakinada I Town",
+    "TOTAL_CASES": 196
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Peddapuram",
+    "TOTAL_CASES": 192
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Jaggampeta",
+    "TOTAL_CASES": 171
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Tuni Rural",
+    "TOTAL_CASES": 154
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Gandepalli",
+    "TOTAL_CASES": 153
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Kakinada II Town",
+    "TOTAL_CASES": 150
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Annavaram",
+    "TOTAL_CASES": 138
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Pithapuram Town",
+    "TOTAL_CASES": 131
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Indrapalem",
+    "TOTAL_CASES": 129
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Kotananduru",
+    "TOTAL_CASES": 128
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Gollaprole",
+    "TOTAL_CASES": 123
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Coringa",
+    "TOTAL_CASES": 121
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Karapa",
+    "TOTAL_CASES": 120
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Thondangi",
+    "TOTAL_CASES": 118
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Pithapuram Rural",
+    "TOTAL_CASES": 114
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Prathipadu",
+    "TOTAL_CASES": 110
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "U. Kothapalli",
+    "TOTAL_CASES": 105
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Pedapudi",
+    "TOTAL_CASES": 101
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Kirlampudi",
+    "TOTAL_CASES": 100
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Thimmapuram",
+    "TOTAL_CASES": 98
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Tuni Town",
+    "TOTAL_CASES": 92
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Kakinada III Town",
+    "TOTAL_CASES": 85
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Yeleswaram",
+    "TOTAL_CASES": 84
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Gollapalem",
+    "TOTAL_CASES": 79
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Kakinada Port",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "UNIT_NAME": "Mahila UPS, Kakinada",
+    "TOTAL_CASES": 27
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Penamaluru UPS",
+    "TOTAL_CASES": 361
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Challapalli",
+    "TOTAL_CASES": 193
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Gannavaram UPS",
+    "TOTAL_CASES": 164
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Kankipadu",
+    "TOTAL_CASES": 162
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Gudlavalleru",
+    "TOTAL_CASES": 129
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Kruthivennu",
+    "TOTAL_CASES": 128
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Bandar Taluk PS",
+    "TOTAL_CASES": 124
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Pamarru",
+    "TOTAL_CASES": 122
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Bantumilli",
+    "TOTAL_CASES": 119
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Chilakalapudi UPS",
+    "TOTAL_CASES": 118
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Gudivada Rural",
+    "TOTAL_CASES": 116
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Inaguduru UPS",
+    "TOTAL_CASES": 114
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Pedana",
+    "TOTAL_CASES": 110
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Hanuman Junction",
+    "TOTAL_CASES": 106
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Guduru",
+    "TOTAL_CASES": 99
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Kuchipudi",
+    "TOTAL_CASES": 98
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Gudivada II Town UPS",
+    "TOTAL_CASES": 94
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Gudivada I Town UPS",
+    "TOTAL_CASES": 91
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Nandivada",
+    "TOTAL_CASES": 90
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Thotlavalluru",
+    "TOTAL_CASES": 88
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Vuyyuru Town UPS",
+    "TOTAL_CASES": 88
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Veeravalli",
+    "TOTAL_CASES": 80
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Ghantasala",
+    "TOTAL_CASES": 79
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Nagayalanka",
+    "TOTAL_CASES": 75
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Avanigadda",
+    "TOTAL_CASES": 73
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Vuyyuru Rural",
+    "TOTAL_CASES": 73
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Atkuru",
+    "TOTAL_CASES": 72
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Koduru",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Pedaparupudi",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Robertsonpet",
+    "TOTAL_CASES": 60
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Machilipatnam Town",
+    "TOTAL_CASES": 58
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Pamidimukkala",
+    "TOTAL_CASES": 58
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Unguturu",
+    "TOTAL_CASES": 46
+  },
+  {
+    "DISTRICT": "Krishna",
+    "UNIT_NAME": "Mahila UPS, Machilipatnam",
+    "TOTAL_CASES": 36
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Kurnool Taluk",
+    "TOTAL_CASES": 229
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Kurnool III Town",
+    "TOTAL_CASES": 209
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Kurnool IV Town",
+    "TOTAL_CASES": 188
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Yemmiganur Town",
+    "TOTAL_CASES": 150
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Kurnool Traffic",
+    "TOTAL_CASES": 147
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Gonegandla",
+    "TOTAL_CASES": 146
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Kurnool II Town",
+    "TOTAL_CASES": 146
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Oravakal",
+    "TOTAL_CASES": 124
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Kurnool I Town",
+    "TOTAL_CASES": 119
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Kodumur",
+    "TOTAL_CASES": 115
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Pathikonda",
+    "TOTAL_CASES": 107
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Yemmiganur Rural",
+    "TOTAL_CASES": 99
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Ulindakonda",
+    "TOTAL_CASES": 97
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Kosigi",
+    "TOTAL_CASES": 96
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Adoni I Town",
+    "TOTAL_CASES": 93
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "C.Belgal",
+    "TOTAL_CASES": 93
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Nandavaram",
+    "TOTAL_CASES": 93
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Adoni II Town",
+    "TOTAL_CASES": 91
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Aspari",
+    "TOTAL_CASES": 84
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Gudur",
+    "TOTAL_CASES": 84
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Veldurthi",
+    "TOTAL_CASES": 82
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Devanakonda",
+    "TOTAL_CASES": 82
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Alur",
+    "TOTAL_CASES": 81
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Peddakadubur",
+    "TOTAL_CASES": 81
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Kowthalam",
+    "TOTAL_CASES": 76
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Isvi",
+    "TOTAL_CASES": 72
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Manthralayam",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Peddathumbalam",
+    "TOTAL_CASES": 62
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "K.Nagalapuram",
+    "TOTAL_CASES": 58
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Tuggali",
+    "TOTAL_CASES": 58
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Adoni Traffic",
+    "TOTAL_CASES": 56
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Mahila UPS, Kurnool",
+    "TOTAL_CASES": 49
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Maddikera",
+    "TOTAL_CASES": 47
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Madhavaram",
+    "TOTAL_CASES": 47
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Chippagiri",
+    "TOTAL_CASES": 47
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Adoni III Town",
+    "TOTAL_CASES": 47
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Holagunda",
+    "TOTAL_CASES": 46
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Krishnagiri",
+    "TOTAL_CASES": 46
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Adoni Rural",
+    "TOTAL_CASES": 46
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Halaharvi",
+    "TOTAL_CASES": 38
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Jonnagiri",
+    "TOTAL_CASES": 38
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "UNIT_NAME": "Yemmiganur Traffic",
+    "TOTAL_CASES": 33
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Patamata",
+    "TOTAL_CASES": 333
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Bhavanipuram",
+    "TOTAL_CASES": 302
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Ibrahimpatnam",
+    "TOTAL_CASES": 298
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Vijayawada II Town",
+    "TOTAL_CASES": 265
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Nunna",
+    "TOTAL_CASES": 264
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Ajith Singh Nagar",
+    "TOTAL_CASES": 247
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Machavaram",
+    "TOTAL_CASES": 243
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Nandigama",
+    "TOTAL_CASES": 221
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Satyanarayanapuram",
+    "TOTAL_CASES": 187
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Mylavaram",
+    "TOTAL_CASES": 184
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Tiruvuru",
+    "TOTAL_CASES": 172
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Chillakallu",
+    "TOTAL_CASES": 153
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Vatsavai",
+    "TOTAL_CASES": 146
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Jaggaiahpet",
+    "TOTAL_CASES": 142
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Kanchikacherla",
+    "TOTAL_CASES": 134
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Penuganchiprolu",
+    "TOTAL_CASES": 116
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "G. Konduru",
+    "TOTAL_CASES": 106
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Krishnalanka",
+    "TOTAL_CASES": 102
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Gampalagudem",
+    "TOTAL_CASES": 95
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Reddigudem",
+    "TOTAL_CASES": 94
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "A. Konduru",
+    "TOTAL_CASES": 93
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Chandarlapadu",
+    "TOTAL_CASES": 88
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Gunadala",
+    "TOTAL_CASES": 83
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Vissannapet",
+    "TOTAL_CASES": 80
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Vijayawada I Town",
+    "TOTAL_CASES": 80
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Suryaraopet",
+    "TOTAL_CASES": 80
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Governorpet",
+    "TOTAL_CASES": 60
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Mahila UPS, Vijayawada",
+    "TOTAL_CASES": 53
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Veerulapadu",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "UNIT_NAME": "Cyber Crime",
+    "TOTAL_CASES": 48
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Dhone Town",
+    "TOTAL_CASES": 185
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Banaganapalli",
+    "TOTAL_CASES": 157
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Nandyal II Town",
+    "TOTAL_CASES": 144
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Bethamcherla",
+    "TOTAL_CASES": 132
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Nandyal Taluk",
+    "TOTAL_CASES": 130
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Atmakur",
+    "TOTAL_CASES": 105
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Koilakuntla",
+    "TOTAL_CASES": 103
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Dhone Rural",
+    "TOTAL_CASES": 102
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Nandyal III Town",
+    "TOTAL_CASES": 102
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Kolimigundla",
+    "TOTAL_CASES": 86
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Allagadda Rural",
+    "TOTAL_CASES": 81
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Peapully",
+    "TOTAL_CASES": 71
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Dornipadu",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Owk",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Sanjamala",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Jaladurgam",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Rudravaram",
+    "TOTAL_CASES": 69
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Nandikotkur",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Panyam",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "B.Atmakur",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Mahanandi",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Chagalamarri",
+    "TOTAL_CASES": 67
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Sirivella",
+    "TOTAL_CASES": 62
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Nandyal I Town",
+    "TOTAL_CASES": 62
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Allagadda Town",
+    "TOTAL_CASES": 51
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Nandivargam",
+    "TOTAL_CASES": 51
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Velugodu",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Brahamanakotkur",
+    "TOTAL_CASES": 49
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Pamulapadu",
+    "TOTAL_CASES": 48
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Jupadu Bangalow",
+    "TOTAL_CASES": 48
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Uyyalawada",
+    "TOTAL_CASES": 44
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Srisailam I Town",
+    "TOTAL_CASES": 44
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Muchumarri",
+    "TOTAL_CASES": 43
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Midthur",
+    "TOTAL_CASES": 41
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Gospadu",
+    "TOTAL_CASES": 41
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Nandyal Traffic",
+    "TOTAL_CASES": 35
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Kothapalli",
+    "TOTAL_CASES": 33
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Gadivemula",
+    "TOTAL_CASES": 27
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "N.Racherla",
+    "TOTAL_CASES": 25
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Srisailam II Town",
+    "TOTAL_CASES": 25
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "UNIT_NAME": "Revanur",
+    "TOTAL_CASES": 21
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Chilakaluripet Town",
+    "TOTAL_CASES": 166
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Sattenapalli Town",
+    "TOTAL_CASES": 166
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Narasaraopet Rural",
+    "TOTAL_CASES": 159
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Piduguralla",
+    "TOTAL_CASES": 122
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Vinukonda",
+    "TOTAL_CASES": 121
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Dachepalli",
+    "TOTAL_CASES": 111
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Narsaraopet I Town",
+    "TOTAL_CASES": 106
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Macherla Town",
+    "TOTAL_CASES": 99
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Nekarekal",
+    "TOTAL_CASES": 98
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Atchampet",
+    "TOTAL_CASES": 95
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Krosuru",
+    "TOTAL_CASES": 85
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Amaravathi",
+    "TOTAL_CASES": 84
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Bandlamotu",
+    "TOTAL_CASES": 83
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Rajupalem",
+    "TOTAL_CASES": 80
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Pedakurapadu",
+    "TOTAL_CASES": 77
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Sattenapalli Rural",
+    "TOTAL_CASES": 77
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Gurazala Town",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Nadendla",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Narsaraopet II Town",
+    "TOTAL_CASES": 65
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Edlapadu",
+    "TOTAL_CASES": 64
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Ipur",
+    "TOTAL_CASES": 63
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Inavole",
+    "TOTAL_CASES": 63
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Bellamkonda",
+    "TOTAL_CASES": 63
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Muppalla",
+    "TOTAL_CASES": 62
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Rompicherla",
+    "TOTAL_CASES": 57
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Chilakaluripet Rural",
+    "TOTAL_CASES": 52
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Karempudi",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Nagarjunasagar",
+    "TOTAL_CASES": 45
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Savalyapuram",
+    "TOTAL_CASES": 44
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Veldurthy",
+    "TOTAL_CASES": 43
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Machavaram",
+    "TOTAL_CASES": 41
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Durgi",
+    "TOTAL_CASES": 40
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Macherla Rural",
+    "TOTAL_CASES": 39
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "UNIT_NAME": "Rentachinthala",
+    "TOTAL_CASES": 33
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Parvathipuram Town",
+    "TOTAL_CASES": 105
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Palakonda",
+    "TOTAL_CASES": 78
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Salur Town",
+    "TOTAL_CASES": 76
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Veeraghattam",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Parvathipuram Rural",
+    "TOTAL_CASES": 67
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Pachipenta",
+    "TOTAL_CASES": 65
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Seethanagaram",
+    "TOTAL_CASES": 56
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Salur Rural",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Komarada",
+    "TOTAL_CASES": 53
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Makkuva",
+    "TOTAL_CASES": 43
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Bathili",
+    "TOTAL_CASES": 39
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Garugubilli",
+    "TOTAL_CASES": 36
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Seethampeta",
+    "TOTAL_CASES": 36
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Balijipeta",
+    "TOTAL_CASES": 34
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Chinamerangi",
+    "TOTAL_CASES": 24
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Jiyyammavalasa",
+    "TOTAL_CASES": 21
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Kurupam",
+    "TOTAL_CASES": 21
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Neelakantapuram",
+    "TOTAL_CASES": 20
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Donubhai",
+    "TOTAL_CASES": 20
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "UNIT_NAME": "Elwinpeta",
+    "TOTAL_CASES": 15
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Ongole Taluk",
+    "TOTAL_CASES": 372
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Kanigiri",
+    "TOTAL_CASES": 190
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Maddipadu",
+    "TOTAL_CASES": 173
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Giddalur",
+    "TOTAL_CASES": 157
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Tangutur",
+    "TOTAL_CASES": 143
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Chimakurthy",
+    "TOTAL_CASES": 126
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Markapur Town",
+    "TOTAL_CASES": 117
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Singarayakonda",
+    "TOTAL_CASES": 110
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Ongole I Town",
+    "TOTAL_CASES": 99
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "N.G. Padu",
+    "TOTAL_CASES": 99
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Cumbum",
+    "TOTAL_CASES": 96
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Darsi",
+    "TOTAL_CASES": 93
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Yerragonda Palem",
+    "TOTAL_CASES": 85
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Peddaraveedu",
+    "TOTAL_CASES": 82
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Ongole II Town",
+    "TOTAL_CASES": 77
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Markapur Rural",
+    "TOTAL_CASES": 76
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Pamur",
+    "TOTAL_CASES": 76
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Besthavaripeta",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Kondepi",
+    "TOTAL_CASES": 69
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Tripuranthakam",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Mundlamur",
+    "TOTAL_CASES": 67
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Santhanuthalapadu",
+    "TOTAL_CASES": 66
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Podili",
+    "TOTAL_CASES": 62
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Racherla",
+    "TOTAL_CASES": 60
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Dornala",
+    "TOTAL_CASES": 58
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Donakonda",
+    "TOTAL_CASES": 57
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Ponnalur",
+    "TOTAL_CASES": 55
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Marripudi",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Tarlupadu",
+    "TOTAL_CASES": 49
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Mahila UPS, Ongole",
+    "TOTAL_CASES": 48
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Komarolu",
+    "TOTAL_CASES": 44
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Ardhaveedu",
+    "TOTAL_CASES": 43
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Kothapatnam",
+    "TOTAL_CASES": 42
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Thallur",
+    "TOTAL_CASES": 41
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Konakanamitla",
+    "TOTAL_CASES": 39
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Kurichedu",
+    "TOTAL_CASES": 38
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Jarugumalli",
+    "TOTAL_CASES": 36
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "C.S.Puram",
+    "TOTAL_CASES": 35
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Peddacherlo Palli",
+    "TOTAL_CASES": 34
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Pullala Cheruvu",
+    "TOTAL_CASES": 32
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Hanumanthunipadu",
+    "TOTAL_CASES": 29
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "UNIT_NAME": "Veligandla",
+    "TOTAL_CASES": 28
+  },
+  {
+    "DISTRICT": "Red Sanders Anti-Smuggling Task Force",
+    "UNIT_NAME": "Red Sander Anti smuggling task force",
+    "TOTAL_CASES": 27
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Vedayapalem",
+    "TOTAL_CASES": 275
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Nellore Rural",
+    "TOTAL_CASES": 237
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Nawabpet",
+    "TOTAL_CASES": 180
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Muttukur",
+    "TOTAL_CASES": 178
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Chinna Bazar",
+    "TOTAL_CASES": 173
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Kovur",
+    "TOTAL_CASES": 169
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Totapalli Gudur",
+    "TOTAL_CASES": 153
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Buchireddypalem",
+    "TOTAL_CASES": 144
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Santhapet",
+    "TOTAL_CASES": 132
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Kavali I Town",
+    "TOTAL_CASES": 117
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Dargamitta",
+    "TOTAL_CASES": 116
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Sangam",
+    "TOTAL_CASES": 114
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Indukurpet",
+    "TOTAL_CASES": 112
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Sydapuram",
+    "TOTAL_CASES": 112
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Manubolu",
+    "TOTAL_CASES": 111
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "V. Sataram",
+    "TOTAL_CASES": 110
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Balajinagar",
+    "TOTAL_CASES": 109
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Kavali Rural",
+    "TOTAL_CASES": 106
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Podalakur",
+    "TOTAL_CASES": 100
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Kodavalur",
+    "TOTAL_CASES": 99
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Rapur",
+    "TOTAL_CASES": 94
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Kandukur Town",
+    "TOTAL_CASES": 91
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Atmakur",
+    "TOTAL_CASES": 90
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Kandukuru Rural",
+    "TOTAL_CASES": 88
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Kavali II Town",
+    "TOTAL_CASES": 88
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Ulavapadu",
+    "TOTAL_CASES": 84
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Marripadu (D.C.Palli)",
+    "TOTAL_CASES": 81
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Mahila UPS, Nellore",
+    "TOTAL_CASES": 76
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Dagadarthi",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Bitragunta",
+    "TOTAL_CASES": 67
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Varikunta Padu",
+    "TOTAL_CASES": 64
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Jaladanki",
+    "TOTAL_CASES": 64
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Vidavalur",
+    "TOTAL_CASES": 61
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Nellore Traffic (South)",
+    "TOTAL_CASES": 60
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Kaluvoy",
+    "TOTAL_CASES": 60
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Lingasamudram",
+    "TOTAL_CASES": 59
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Gudlur",
+    "TOTAL_CASES": 57
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "A.S.Pet",
+    "TOTAL_CASES": 56
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Udayagiri",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Allur",
+    "TOTAL_CASES": 53
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Kondapuram",
+    "TOTAL_CASES": 51
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Chejerla",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Nellore Traffic (North)",
+    "TOTAL_CASES": 49
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Krishnapatnam Port",
+    "TOTAL_CASES": 48
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Voletivaripalem",
+    "TOTAL_CASES": 48
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Duttaluru",
+    "TOTAL_CASES": 46
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Kaligiri",
+    "TOTAL_CASES": 41
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "S.R.Puram",
+    "TOTAL_CASES": 36
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Ananthasagaram",
+    "TOTAL_CASES": 34
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Vinjamur",
+    "TOTAL_CASES": 34
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Kandaleru",
+    "TOTAL_CASES": 17
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "UNIT_NAME": "Somasila",
+    "TOTAL_CASES": 15
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Kadiri Town",
+    "TOTAL_CASES": 217
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Hindupur I Town",
+    "TOTAL_CASES": 141
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Dharmavaram I Town",
+    "TOTAL_CASES": 136
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Dharmavaram II Town",
+    "TOTAL_CASES": 132
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Gorantla",
+    "TOTAL_CASES": 106
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Penukonda",
+    "TOTAL_CASES": 99
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Hindupur II Town",
+    "TOTAL_CASES": 98
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Lepakshi",
+    "TOTAL_CASES": 97
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Madakasira",
+    "TOTAL_CASES": 94
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Parigi",
+    "TOTAL_CASES": 85
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Dharmavaram Rural",
+    "TOTAL_CASES": 85
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Bathalapalli",
+    "TOTAL_CASES": 84
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Puttaparthi Town",
+    "TOTAL_CASES": 72
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Kadiri Rural",
+    "TOTAL_CASES": 72
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Tanakal",
+    "TOTAL_CASES": 71
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Chilmathur",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Somandepalli",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Hindupur Rural",
+    "TOTAL_CASES": 69
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Puttaparthy Rural",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Mudigubba",
+    "TOTAL_CASES": 60
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Gudibanda",
+    "TOTAL_CASES": 57
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Nallamada",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "O.D.Cheruvu",
+    "TOTAL_CASES": 52
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Roddam",
+    "TOTAL_CASES": 52
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Kothacheruvu",
+    "TOTAL_CASES": 52
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Kanaganapalli",
+    "TOTAL_CASES": 51
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Nallacheruvu",
+    "TOTAL_CASES": 45
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Chennekothapalli",
+    "TOTAL_CASES": 45
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Amarapuram",
+    "TOTAL_CASES": 45
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Bukkapatnam",
+    "TOTAL_CASES": 45
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "KIA PS",
+    "TOTAL_CASES": 42
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Gandlapenta",
+    "TOTAL_CASES": 40
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Tadimarri",
+    "TOTAL_CASES": 34
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Agali",
+    "TOTAL_CASES": 31
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Talupula",
+    "TOTAL_CASES": 29
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Patnam",
+    "TOTAL_CASES": 29
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "N.P.Kunta",
+    "TOTAL_CASES": 28
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Amadaguru",
+    "TOTAL_CASES": 28
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Ramagiri",
+    "TOTAL_CASES": 27
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "UNIT_NAME": "Rolla",
+    "TOTAL_CASES": 25
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Srikakulam Traffic",
+    "TOTAL_CASES": 245
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Narasannapeta",
+    "TOTAL_CASES": 213
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Kasibugga",
+    "TOTAL_CASES": 200
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Tekkali PS",
+    "TOTAL_CASES": 189
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Kotabommali",
+    "TOTAL_CASES": 169
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Polaki",
+    "TOTAL_CASES": 168
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Etcherla",
+    "TOTAL_CASES": 165
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Srikakulam Rural",
+    "TOTAL_CASES": 146
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "J.R.Puram",
+    "TOTAL_CASES": 134
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Jalumuru",
+    "TOTAL_CASES": 129
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Nandigam",
+    "TOTAL_CASES": 125
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Santhabommali",
+    "TOTAL_CASES": 121
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Naupada",
+    "TOTAL_CASES": 104
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Srikakulam II Town",
+    "TOTAL_CASES": 102
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Gara",
+    "TOTAL_CASES": 99
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Amadalavalasa",
+    "TOTAL_CASES": 97
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Laveru",
+    "TOTAL_CASES": 84
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Mandasa",
+    "TOTAL_CASES": 75
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Ponduru",
+    "TOTAL_CASES": 75
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Kanchili",
+    "TOTAL_CASES": 72
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Sarubujjili",
+    "TOTAL_CASES": 71
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Baruva",
+    "TOTAL_CASES": 67
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Pathapatnam",
+    "TOTAL_CASES": 67
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Kothuru",
+    "TOTAL_CASES": 66
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Srikakulam I Town",
+    "TOTAL_CASES": 63
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Itchapuram Town",
+    "TOTAL_CASES": 60
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Kaviti",
+    "TOTAL_CASES": 55
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Saravakota",
+    "TOTAL_CASES": 54
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Hiramandalam",
+    "TOTAL_CASES": 53
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Vajrapukothuru",
+    "TOTAL_CASES": 52
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Mahila UPS, Srikakulam",
+    "TOTAL_CASES": 49
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Itchapuram Rural",
+    "TOTAL_CASES": 49
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Meliaputti",
+    "TOTAL_CASES": 44
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "G. Sigadam",
+    "TOTAL_CASES": 44
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Sompeta",
+    "TOTAL_CASES": 41
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "UNIT_NAME": "Burja",
+    "TOTAL_CASES": 40
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Tirupati Rural",
+    "TOTAL_CASES": 384
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Tirchanur",
+    "TOTAL_CASES": 310
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Tirupathi East",
+    "TOTAL_CASES": 284
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Alipiri",
+    "TOTAL_CASES": 211
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Naidupet",
+    "TOTAL_CASES": 202
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Gajula mandyam",
+    "TOTAL_CASES": 171
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Chandragiri UPS",
+    "TOTAL_CASES": 163
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Renigunta",
+    "TOTAL_CASES": 162
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Gudur Rural",
+    "TOTAL_CASES": 152
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Sullurpet",
+    "TOTAL_CASES": 141
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Venkatagiri",
+    "TOTAL_CASES": 126
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Srikalahasthi Rural",
+    "TOTAL_CASES": 118
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Srikalahasti II Town",
+    "TOTAL_CASES": 118
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "S.V.U.Campus",
+    "TOTAL_CASES": 111
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Puttur",
+    "TOTAL_CASES": 103
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Tada",
+    "TOTAL_CASES": 101
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Yerpedu",
+    "TOTAL_CASES": 100
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Pakala",
+    "TOTAL_CASES": 99
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Chillakur",
+    "TOTAL_CASES": 94
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Srikalahasthi I Town",
+    "TOTAL_CASES": 91
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Vadamalpet",
+    "TOTAL_CASES": 86
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Tirupathi West",
+    "TOTAL_CASES": 86
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "B.N.Kandriga",
+    "TOTAL_CASES": 77
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Thottambedu",
+    "TOTAL_CASES": 73
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Tirumala II Town",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Gudur II Town",
+    "TOTAL_CASES": 68
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Sri City",
+    "TOTAL_CASES": 67
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Ozili",
+    "TOTAL_CASES": 64
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Nagalapuram",
+    "TOTAL_CASES": 63
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Dakkili",
+    "TOTAL_CASES": 62
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Kota",
+    "TOTAL_CASES": 60
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Balayapalli",
+    "TOTAL_CASES": 60
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Satyavedu",
+    "TOTAL_CASES": 59
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Vardaiahpalem",
+    "TOTAL_CASES": 59
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Chittamuru",
+    "TOTAL_CASES": 57
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "K.V.B.Puram",
+    "TOTAL_CASES": 57
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Doravari Satram",
+    "TOTAL_CASES": 53
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Pellakur",
+    "TOTAL_CASES": 52
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Narayanavanam",
+    "TOTAL_CASES": 51
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "RC Puram ",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Gudur I Town",
+    "TOTAL_CASES": 49
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Bhakarapet",
+    "TOTAL_CASES": 45
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Vakadu",
+    "TOTAL_CASES": 43
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Tirumala I Town",
+    "TOTAL_CASES": 42
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "CCS , Tirumala",
+    "TOTAL_CASES": 40
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Pitchatoor",
+    "TOTAL_CASES": 40
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Yerravaripalem",
+    "TOTAL_CASES": 32
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Mahila UPS Tirupathi",
+    "TOTAL_CASES": 31
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "CCS , Tirupathi",
+    "TOTAL_CASES": 30
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Tirumala Traffic",
+    "TOTAL_CASES": 14
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Sriharikota",
+    "TOTAL_CASES": 11
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "UNIT_NAME": "Chandragiri",
+    "TOTAL_CASES": 1
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "PM Palem",
+    "TOTAL_CASES": 354
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Pendurthy",
+    "TOTAL_CASES": 295
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Muvvalavanipalem",
+    "TOTAL_CASES": 272
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Gajuwaka",
+    "TOTAL_CASES": 265
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Bhimunipatnam",
+    "TOTAL_CASES": 254
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Arilova",
+    "TOTAL_CASES": 249
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Kancharapalem PS",
+    "TOTAL_CASES": 218
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Duvvada",
+    "TOTAL_CASES": 214
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Gopalapatnam",
+    "TOTAL_CASES": 166
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Anandapuram",
+    "TOTAL_CASES": 144
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "IV Town",
+    "TOTAL_CASES": 139
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "III Town",
+    "TOTAL_CASES": 131
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Cyber Crime",
+    "TOTAL_CASES": 128
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Malkapuram",
+    "TOTAL_CASES": 127
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Mahila UPS, Visakhapatnam",
+    "TOTAL_CASES": 119
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "New Port",
+    "TOTAL_CASES": 118
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "II Town",
+    "TOTAL_CASES": 118
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Airport",
+    "TOTAL_CASES": 115
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Dwaraka",
+    "TOTAL_CASES": 109
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "I Town",
+    "TOTAL_CASES": 106
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Maharanipeta",
+    "TOTAL_CASES": 90
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Padmanabham",
+    "TOTAL_CASES": 86
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Gajuwaka Traffic",
+    "TOTAL_CASES": 79
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "III Town Traffic",
+    "TOTAL_CASES": 76
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Steelplant",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Harbour",
+    "TOTAL_CASES": 47
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "Kancharapalem Traffic",
+    "TOTAL_CASES": 39
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "II Town Traffic",
+    "TOTAL_CASES": 28
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "IV Town Traffic",
+    "TOTAL_CASES": 16
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "New Port Traffic",
+    "TOTAL_CASES": 12
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "UNIT_NAME": "I Town Traffic",
+    "TOTAL_CASES": 8
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Vizianagaram I Town",
+    "TOTAL_CASES": 211
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Vizianagaram II Town",
+    "TOTAL_CASES": 201
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Pusapatirega",
+    "TOTAL_CASES": 186
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Denkada",
+    "TOTAL_CASES": 168
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Bhogapuram",
+    "TOTAL_CASES": 167
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Bobbili Town",
+    "TOTAL_CASES": 142
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Vizianagaram Rural",
+    "TOTAL_CASES": 124
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Nellimarla",
+    "TOTAL_CASES": 116
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Rajam Town",
+    "TOTAL_CASES": 110
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Kothavalasa",
+    "TOTAL_CASES": 96
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Gantyada",
+    "TOTAL_CASES": 86
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "S.Kota",
+    "TOTAL_CASES": 83
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Bondapalli",
+    "TOTAL_CASES": 75
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Gurla",
+    "TOTAL_CASES": 71
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Ramabhadrapuram",
+    "TOTAL_CASES": 70
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Santhakaviti",
+    "TOTAL_CASES": 61
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Jami",
+    "TOTAL_CASES": 60
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Badangi",
+    "TOTAL_CASES": 57
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Gajapathinagaram",
+    "TOTAL_CASES": 56
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "L Kota",
+    "TOTAL_CASES": 55
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Vallampudi",
+    "TOTAL_CASES": 53
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Mahila UPS, Vizianagaram",
+    "TOTAL_CASES": 53
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Cheepurupalli",
+    "TOTAL_CASES": 52
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Therlam",
+    "TOTAL_CASES": 52
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Garividi",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Andra",
+    "TOTAL_CASES": 42
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Regidi Amudalavalsa",
+    "TOTAL_CASES": 40
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Pedamanapuram",
+    "TOTAL_CASES": 37
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Budarayavalasa",
+    "TOTAL_CASES": 33
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Burjavalasa",
+    "TOTAL_CASES": 31
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "UNIT_NAME": "Vangara",
+    "TOTAL_CASES": 26
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Tadepalligudem Town",
+    "TOTAL_CASES": 213
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Bhimavaram II Town",
+    "TOTAL_CASES": 160
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Bhimavaram I Town",
+    "TOTAL_CASES": 152
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Mogaltur",
+    "TOTAL_CASES": 150
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Tanuku Town",
+    "TOTAL_CASES": 134
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Narasapuram Town",
+    "TOTAL_CASES": 126
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Kalla",
+    "TOTAL_CASES": 124
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Tanuku Rural",
+    "TOTAL_CASES": 119
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Palakollu Town",
+    "TOTAL_CASES": 115
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Bhimavaram Rural",
+    "TOTAL_CASES": 106
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Tadepalligudem Rural",
+    "TOTAL_CASES": 102
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Undi",
+    "TOTAL_CASES": 101
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Narasapuram Rural",
+    "TOTAL_CASES": 100
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Pentapadu",
+    "TOTAL_CASES": 98
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Poduru",
+    "TOTAL_CASES": 98
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Akividu",
+    "TOTAL_CASES": 96
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Penugonda",
+    "TOTAL_CASES": 89
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Iragavaram",
+    "TOTAL_CASES": 87
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Yelamanchili",
+    "TOTAL_CASES": 86
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Attili",
+    "TOTAL_CASES": 82
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Palakollu Rural",
+    "TOTAL_CASES": 78
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Palakoderu",
+    "TOTAL_CASES": 76
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Penumantra",
+    "TOTAL_CASES": 60
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Veeravasaram",
+    "TOTAL_CASES": 51
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "UNIT_NAME": "Achanta",
+    "TOTAL_CASES": 41
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Pulivendula",
+    "TOTAL_CASES": 414
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Jammalamadugu",
+    "TOTAL_CASES": 365
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Kadapa Traffic",
+    "TOTAL_CASES": 340
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Mydukur",
+    "TOTAL_CASES": 241
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Proddatur Rural",
+    "TOTAL_CASES": 241
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Muddanur",
+    "TOTAL_CASES": 238
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Vempalli",
+    "TOTAL_CASES": 236
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Proddatur II Town",
+    "TOTAL_CASES": 210
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Badvel",
+    "TOTAL_CASES": 206
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Kadapa Rural",
+    "TOTAL_CASES": 202
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Yerraguntla",
+    "TOTAL_CASES": 188
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Proddatur I Town",
+    "TOTAL_CASES": 172
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Peddamudium",
+    "TOTAL_CASES": 171
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Rajupalem",
+    "TOTAL_CASES": 168
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Proddatur III Town",
+    "TOTAL_CASES": 163
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Porumamilla",
+    "TOTAL_CASES": 158
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Chennur",
+    "TOTAL_CASES": 148
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Kadapa II Town",
+    "TOTAL_CASES": 145
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Vemula",
+    "TOTAL_CASES": 143
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "RIMS",
+    "TOTAL_CASES": 142
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Chinna Chowk",
+    "TOTAL_CASES": 138
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Kadapa I Town",
+    "TOTAL_CASES": 133
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "B.Matam",
+    "TOTAL_CASES": 131
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Mylavaram",
+    "TOTAL_CASES": 129
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Duvvur",
+    "TOTAL_CASES": 128
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Vallur",
+    "TOTAL_CASES": 118
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Chintakomma Dinne",
+    "TOTAL_CASES": 115
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Simhadripuram",
+    "TOTAL_CASES": 115
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Kondapuram",
+    "TOTAL_CASES": 111
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Khajipet",
+    "TOTAL_CASES": 105
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Chapadu",
+    "TOTAL_CASES": 103
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Kamalapuram",
+    "TOTAL_CASES": 102
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Vontimitta",
+    "TOTAL_CASES": 100
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Lingala",
+    "TOTAL_CASES": 96
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Sidhout",
+    "TOTAL_CASES": 96
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Talamanchipatnam",
+    "TOTAL_CASES": 95
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Gangireddipalli (G.R.Palli)",
+    "TOTAL_CASES": 94
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Badvel Rural (Gopavaram)",
+    "TOTAL_CASES": 90
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Kalasapadu",
+    "TOTAL_CASES": 88
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Kalamalla",
+    "TOTAL_CASES": 88
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Thondur",
+    "TOTAL_CASES": 87
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Chekrayapet",
+    "TOTAL_CASES": 86
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Tallaproddatur",
+    "TOTAL_CASES": 83
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "SAKN PS",
+    "TOTAL_CASES": 67
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Pendlimarri",
+    "TOTAL_CASES": 59
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "B.Kodur",
+    "TOTAL_CASES": 55
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Atlur",
+    "TOTAL_CASES": 50
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Proddatur Traffic",
+    "TOTAL_CASES": 35
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Pulivendula Traffic",
+    "TOTAL_CASES": 29
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "RK Valley",
+    "TOTAL_CASES": 25
+  },
+  {
+    "DISTRICT": "YSR",
+    "UNIT_NAME": "Mahila UPS, Kadapa",
+    "TOTAL_CASES": 6
+  }
+]

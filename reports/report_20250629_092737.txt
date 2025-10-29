@@ -1,0 +1,4524 @@
+
+======================================
+     Automated Query Report
+======================================
+
+Generation Time: 2025-06-29 09:27:37
+
+---
+1. User Query
+---
+can you create a report about the trending cases in recent times
+
+---
+2. Executed SQL Query
+---
+WITH RECENT_CASES AS (
+  SELECT 
+    T1.FIR_REG_NUM,
+    T2.CRIME_CLASS,
+    T3.ACT_LONG,
+    T4.MASTER_VALUE AS GRAVE_TYPE,
+    T5.MASTER_VALUE AS FIR_STATUS
+  FROM 
+    T_FIR_REGISTRATION T1
+  LEFT JOIN 
+    M_CRIME_CLASS T2 ON T1.CRIME_CLASS_CD = T2.CRIME_CLASS_CD AND T2.LANG_CD = 99
+  LEFT JOIN 
+    T_FIR_ACT_SECTION T6 ON T1.FIR_REG_NUM = T6.FIR_REG_NUM
+  LEFT JOIN 
+    M_ACT T3 ON T6.ACT_CD = T3.ACT_CD AND T3.LANG_CD = 99
+  LEFT JOIN 
+    M_MASTER_DATA T4 ON T1.GRAVE_TYPE_CD = T4.MASTER_CD AND T4.MASTER_TYPE_CD = 139 AND T4.LANG_CD = 99
+  LEFT JOIN 
+    M_MASTER_DATA T5 ON T1.FIR_STATUS = T5.MASTER_CD AND T5.MASTER_TYPE_CD = 121 AND T5.LANG_CD = 99
+  WHERE 
+    T1.REG_DT >= SYSTIMESTAMP - INTERVAL '3' MONTH
+),
+CASE_TRENDS AS (
+  SELECT 
+    CRIME_CLASS,
+    ACT_LONG,
+    GRAVE_TYPE,
+    FIR_STATUS,
+    COUNT(*) AS CASE_COUNT
+  FROM 
+    RECENT_CASES
+  GROUP BY 
+    CRIME_CLASS, ACT_LONG, GRAVE_TYPE, FIR_STATUS
+)
+SELECT 
+  CRIME_CLASS,
+  ACT_LONG,
+  GRAVE_TYPE,
+  FIR_STATUS,
+  CASE_COUNT
+FROM 
+  CASE_TRENDS
+ORDER BY 
+  CASE_COUNT DESC
+
+---
+3. AI-Generated Summary
+---
+**Summary of Crime Data Analysis**
+
+The provided dataset contains information on various crime cases, categorized by type, act, and status. Key findings include:
+
+* **Crime Categories**: The data encompasses a wide range of crime categories, including Crime Against Women, Crime Against SC/ST, Bodily Offence, Property Offence, White-collar Crime, and Cyber Crime.
+* **Acts and Laws**: Various acts and laws are referenced, such as the Indian Penal Code, Motor Vehicles Act, Juvenile Justice Act, and The Rights of Persons with Disabilities Act, among others.
+* **Case Status**: The majority of cases have a status of "Under Investigation", indicating that they are currently being reviewed by law enforcement agencies. Other statuses include "Chargesheet Created", "Reassign", "Transfer Process Initiated", and "Pending Trial".
+* **Grave and Non-Grave Offences**: Both grave and non-grave offences are represented in the dataset, with a notable presence of non-grave offences.
+
+Overall, the data suggests that law enforcement agencies are actively investigating a diverse range of crimes, with a focus on ensuring justice for victims and upholding the rule of law. Further analysis could provide insights into trends, patterns, and areas for improvement in crime prevention and investigation.
+
+---
+4. Raw Data Result
+---
+[
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 12965
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 12918
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 7122
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 5082
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4416
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4329
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2584
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2137
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1811
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "A.P. Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1793
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1737
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1626
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1485
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1394
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 952
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 941
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Excise Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 843
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 759
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Gaming Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 720
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 661
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 651
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 631
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 622
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 586
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 574
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Narcotic Drugs And Psychotropic Substances Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 562
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 549
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 524
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 448
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 437
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 433
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 400
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 397
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 364
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 360
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 359
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 307
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "A.P. Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 303
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 298
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 297
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Gaming Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 285
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 280
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 274
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "A.P. Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 260
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 251
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 234
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 232
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Gaming Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 232
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 227
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 217
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 217
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 205
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prevention Of Cruelty To Animals Act 1960",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 197
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 191
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Immoral Traffic (Prevention) Act  (Sit Act Renamed)",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 190
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 181
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Essential Commodities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 181
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Narcotic Drugs And Psychotropic Substances Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 175
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 175
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 168
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 161
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 160
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 157
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 156
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 152
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 133
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 119
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 117
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Gaming Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 115
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 109
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 106
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 104
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 100
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 98
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 94
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 94
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 92
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Gaming Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 86
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 85
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prevention Of Cruelty To Animals Act 1960",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 83
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 82
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 81
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Mines And Minerals ( Development And Regulation) Act 1957",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 78
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 76
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE ANDHRA PRADESH FOREST ACT, 1967 ",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 73
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Electricity Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 72
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 68
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 66
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Water, Land And Trees Act 2002",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 66
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 65
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 64
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 63
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Accidental Fire",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 63
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Prohibition Of Cow Slaughter And Animal Preservation Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 62
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Excise Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 59
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 59
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 58
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 56
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 56
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prevention Of Cruelty To Animals Act 1960",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 55
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 54
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 48
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Narcotic Drugs And Psychotropic Substances Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 47
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 47
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 45
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Prohibition Of Cow Slaughter And Animal Preservation Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 44
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 44
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Essential Commodities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 43
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prevention Of Cruelty To Animals Act 1960",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 42
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 41
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 41
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 39
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 37
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 36
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Essential Commodities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 35
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Excise Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 34
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Immoral Traffic (Prevention) Act  (Sit Act Renamed)",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 33
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 33
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 33
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Excise Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 32
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "A.P. Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 31
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Immoral Traffic (Prevention) Act  (Sit Act Renamed)",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 31
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 30
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 30
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 29
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 28
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Unlawful Activities (Prevention) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 28
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prohibition of Child Marriage Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 28
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 28
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 28
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 27
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 27
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 26
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Lotteries Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 26
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 26
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "A.P. Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 26
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 25
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prevention Of Cruelty To Animals Act 1960",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 25
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 25
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 24
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 24
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 24
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 23
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 23
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 23
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 23
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 21
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Burns",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 21
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 21
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 21
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Prohibition of Child Marriage Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 21
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 20
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Narcotic Drugs And Psychotropic Substances Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 19
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 19
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Essential Commodities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 19
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 19
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 18
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "Andhra Pradesh Gaming Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 18
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 18
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Banning Of Unregulated Deposit Schemes Act-2019",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 18
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 18
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 17
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 17
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 17
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 17
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 17
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Narcotic Drugs And Psychotropic Substances Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 16
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 16
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 16
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 16
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA SAKSHYA ADHINIYAM (BSA), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 16
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "The Banning Of Unregulated Deposit Schemes Act-2019",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 15
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 15
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 15
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 14
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 14
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 14
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 14
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Water, Land And Trees Act 2002",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 14
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 14
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 14
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 14
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 13
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 13
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 13
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 13
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 13
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Animal transportation",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 13
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 13
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 12
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Prohibition Of Cow Slaughter And Animal Preservation Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 12
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 12
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Copyright Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 12
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 12
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 12
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Compounded",
+    "CASE_COUNT": 11
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 11
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Lotteries Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 11
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 11
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 11
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 11
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 11
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 11
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Electricity Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Immoral Traffic (Prevention) Act  (Sit Act Renamed)",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Maintenance And Welfare Of Parents And Senior Citizens Act,2007",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Mental Health Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE ANDHRA PRADESH FOREST ACT, 1967 ",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Essential Commodities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "CIGARETTES AND OTHER TOBACCO PRODUCTS ACT, 2003",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Child Labour (Prohibition And Regulation) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 10
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Juvenile Justice (Care And Protection Of Children) Act 2015",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 9
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 9
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 9
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 9
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Compounded",
+    "CASE_COUNT": 9
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Arms Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 9
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 9
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 9
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Prohibition of Child Marriage Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 9
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 9
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Mines And Minerals ( Development And Regulation) Act 1957",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 9
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Juvenile Justice Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Immoral Traffic (Prevention) Act  (Sit Act Renamed)",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Bonded Labour System (Abolition) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Gaming Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Animal transportation",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Water, Land And Trees Act 2002",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Arms Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 8
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 7
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 7
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 7
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Explosives Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 7
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 7
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 7
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 7
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Lotteries (Regulation ) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 7
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 7
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Police Act 1861",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 7
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Excise Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 7
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 7
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 7
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Chit Funds Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Immoral Traffic (Prevention) Act  (Sit Act Renamed)",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Gaming Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Compounded",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Copyright Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 6
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "CIGARETTES AND OTHER TOBACCO PRODUCTS ACT, 2003",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Fire Accident",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Accidental Fire",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Animal transportation",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Child Marriage Restraint Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Mines And Minerals ( Development And Regulation) Act 1957",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Water, Land And Trees Act 2002",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Essential Commodities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Explosive Substances Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Rights of Persons with Disabilities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Forest Amendment Act AP 2016",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 5
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "A.P. Prohibition Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Prohibition Of Cow Slaughter And Animal Preservation Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Immoral Traffic (Prevention) Act  (Sit Act Renamed)",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prohibition of Child Marriage Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Forest Amendment Act AP 2016",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Central Motor Vehicles Rules-1989",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Land Grabbing Act ",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Offences Relating To Elections Under The Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Electricity Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Immoral Traffic (Prevention) Act  (Sit Act Renamed)",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Rights of Persons with Disabilities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Water, Land And Trees Act 2004",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Missing Articles",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Mines And Minerals ( Development And Regulation) Act 1957",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Compounded",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Excise Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Press And Registration Of Books Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Child Marriage Restraint Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Andhra Pradesh Protection Of Depositors Of Financial Establishments Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Prize Chit And Money Circulation SChemes (Banning) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 4
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Protection of Civil Rights Act,1955",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Immoral Traffic (Prevention) Act  (Sit Act Renamed)",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Immoral Traffic (Prevention) Act  (Sit Act Renamed)",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Explosives Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "The Rights of Persons with Disabilities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Compounded",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Animal transportation",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Child Marriage Restraint Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Andhra Pradesh Gaming Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Narcotic Drugs And Psychotropic Substances Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Burns",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Indecent Representation Of Women (Prohibition) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "A.P. Public Examinstions(Prevention Of Malpractices And Unfair Means) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Rights of Persons with Disabilities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Indian Railway Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "A.P. Public Examinstions(Prevention Of Malpractices And Unfair Means) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 3
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Explosives Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reopened",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Environment (Protection) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Pre-Natal Diagnostic Techniques (Regulation And Prevention Of Misuse) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Young Persons (Harmful Publications) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Explosives Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Essential Commodities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Prize Chit And Money Circulation SChemes (Banning) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Prohibition Of Cow Slaughter And Animal Preservation Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Arms Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "Andhra Pradesh Water, Land And Trees Act 2002",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Mines And Minerals ( Development And Regulation) Act 1957",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Rules (Andhra Pradesh)",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Explosive Substances Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Juvenile Justice (Care And Protection Of Children) Act 2015",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Chit Funds Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Public Security Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Andhra Pradesh Water, Land And Trees Act 2002",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Transfer Process Pending",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "The Rights of Persons with Disabilities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Lotteries (Regulation ) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Juvenile Justice (Care And Protection Of Children) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Trade Marks Act 1999",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prize Chit And Money Circulation SChemes (Banning) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Explosives Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "A.P. Public Security Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Arms Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prohibition of Child Marriage Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Animal transportation",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Transfer Process Pending",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Seed Control Order",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "A.P. Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prohibition of Child Marriage Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Essential Commodities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prohibition of Child Marriage Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "A.P. Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Banning Of Unregulated Deposit Schemes Act-2019",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "A.P. Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Emigration Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Medicare service persons and Medicare service Institutions (prevention of violence and damage to property) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Narcotic Drugs And Psychotropic Substances Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Chit Funds Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Maintenance And Welfare Of Parents And Senior Citizens Act,2007",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Explosive Substances Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Narcotic Drugs And Psychotropic Substances Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Prohibition of Child Marriage Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Andhra Pradesh Gaming Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Prohibition of Child Marriage Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Water, Land And Trees Act 2004",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Unlawful Activities (Prevention) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prevention Of Cruelty To Animals Act 1960",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Immoral Traffic (Prevention) Act  (Sit Act Renamed)",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Narcotic Drugs And Psychotropic Substances Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Chit Funds Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Registered",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Immoral Traffic (Prevention) Act  (Sit Act Renamed)",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 2
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Arms Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Indian Passport Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Rights of Persons with Disabilities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "CIGARETTES AND OTHER TOBACCO PRODUCTS ACT, 2003",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA SAKSHYA ADHINIYAM (BSA), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Explosive Substances Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "The Factories Act, 1948",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Contempt Of Courts Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "GHMC Act 1955",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Transfer Process Pending",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "A.P. Prohibition Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Essential Commodities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Chit Funds Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Narcotic Drugs And Psychotropic Substances Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Explosives Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Offences Relating To Elections Under The Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Explosive Substances Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Probation Of Offenders Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Andhra Pradesh Gaming Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "The Rights of Persons with Disabilities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Prohibition of Child Marriage Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": null,
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Mental Health Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Pawn Brokers Act 1961",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Andhra Pradesh Gaming Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Explosives Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Mines And Minerals ( Development And Regulation) Act 1957",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Missing Articles",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "Information Technology new intermediary guidelines and digital media ethics code rules 2021",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Excise Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "A.P. Minor Mineral Concession Rules 1966",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "Juvenile Justice Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Probation Of Offenders Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Protection Of Depositors Of Financial Establishments Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Andhra Pradesh Lotteries Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Indian Passport Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Indecent Representation Of Women (Prohibition) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "SCheduled Castes And SCheduled Tribes (Prevention Of Atrocities) Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Passports Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Indian Penal Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Essential Commodities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Information Technology Act  2000 And Information Technology Ammenment Act 2008",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Prohibition of Child Marriage Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prevention Of Insults To National Honour Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "A.P. Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Indecent Representation Of Women (Prohibition) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Essential Commodities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Juvenile Justice (Care And Protection Of Children) Act 2015",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Mental Health Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Dowry Prohibition Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Explosives Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Arms Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": null,
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Explosives Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Prevention Of Corruption Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Excise Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Juvenile Justice (Care And Protection Of Children) Act 2015",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Indian Treasure Trove Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Child Labour (Prohibition And Regulation) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": null,
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Registration Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Burns",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Transfer Process Initiated",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Andhra Pradesh Excise Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Registration Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Accidental Fire",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "Prohibition of Child Marriage Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "The Protection of Children From Sexual Offences Act 2012",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "A.P. Cinemas (Regulation) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Transfer Process Initiated",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Missing Person",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheeted",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Juvenile Justice (Care And Protection Of Children) Act 2015",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "ACT_LONG": "Mines And Minerals ( Development And Regulation) Act 1957",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Aadhar act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Protection Of Depositors Of Financial Establishments Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Indecent Representation Of Women (Prohibition) Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Juvenile Justice (Care And Protection Of Children) Act 2015",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Criminal Procedure Code",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Gaming Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Andhra Pradesh Chit Funds Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "A P Prevention Of Disfigurement Of Open Places And Prohibition Of Obscene And Objectionable Posters And Advertisements A",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Andhra Pradesh Propagation of other religion in the places of worship or prayer (Prohibition) Act, 2007",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "The Rights of Persons with Disabilities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": null,
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Police Act 1861",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Juvenile Justice (Care And Protection Of Children) Act 2015",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "THE BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS), 2023",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "The Rights of Persons with Disabilities Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Pending Trial",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Prevention Of Damage To Public Property Act",
+    "GRAVE_TYPE": "Special Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "ACT_LONG": "THE BHARATIYA NYAYA SANHITA (BNS), 2023",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reopened",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Maintenance And Welfare Of Parents And Senior Citizens Act,2007",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Chargesheet Created",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "ACT_LONG": "Bonded Labour System (Abolition) Act",
+    "GRAVE_TYPE": "Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "A.P. Minor Mineral Concession Rules 1966",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Other",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Reassign",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "ACT_LONG": "Police Firing",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "ACT_LONG": "Motor Vehicles Act",
+    "GRAVE_TYPE": "Non Grave",
+    "FIR_STATUS": "Under Investigation",
+    "CASE_COUNT": 1
+  }
+]

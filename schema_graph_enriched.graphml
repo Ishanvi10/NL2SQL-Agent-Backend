@@ -1,0 +1,3875 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d3" for="edge" attr.name="relationship" attr.type="string"/>
+<key id="d2" for="node" attr.name="dtype" attr.type="string"/>
+<key id="d1" for="node" attr.name="description" attr.type="string"/>
+<key id="d0" for="node" attr.name="type" attr.type="string"/>
+<graph edgedefault="directed"><node id="T_FIR_REGISTRATION">
+  <data key="d0">table</data>
+  <data key="d1">T_FIR_REGISTRATION Table
+Primary table for FIR Registration. All the metadata related to any FIRs registered in CCTNS will be stored in this table.
+Fields:
+FIR_REG_NUM: NUMBER(24,0), NOT NULL, PRIMARY KEY
+Purpose: Primary Key - FIR number encoded as PS Code + Year + Serial
+DataType: NUMBER(24,0)
+Attributes: NOT NULL, PRIMARY KEY
+PETITION_ID: NUMBER(24,0), NULL
+Purpose: Reference to petition id in petition table
+DataType: NUMBER(24,0)
+Attributes: NULL
+LANG_CD: NUMBER(10,0), NOT NULL
+Purpose: Language code (e.g., 99 = English)
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+STATE_CD: NUMBER(10,0), NOT NULL
+Purpose: Code representing the state (e.g., 2= Andhra Pradesh)
+Linked to M_STATE Master table (STATE_CD- 2; STATE - Andhra  Pradesh)
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+DISTRICT_CD: NUMBER(10,0), NOT NULL
+Purpose: District code  (e.g., 2043= Guntur)
+Linked to M_DISTRICT Master table (DISTRICT_CD- 2043; DISTRICT- Guntur)
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+WARD_VILLAGE_CD: NUMBER(10,0), NOT NULL
+Purpose: Code of ward or village(Not used)
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+PS_CD: NUMBER(10,0), NOT NULL
+Purpose: Police station code (e.g., 2043035=Mangalagiri Town)
+Linked to M_POLICE_UNITS Master table (UNIT_CD = 2043035; DISTRICT- Mangalagiri Town)
+PS_CD IN T_FIR_REGISTRATION CAN BE MAPPED TO UNIT_CD IN M_POLICE_UNITS
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+REG_YEAR: NUMBER(4,0), NOT NULL
+Purpose: Year of FIR registration
+DataType: NUMBER(4,0)
+Attributes: NOT NULL
+FIR_SRNO: NUMBER(10,0), NOT NULL
+Purpose: Serial number of FIR in that year 
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+REG_DT: DATE, NOT NULL
+Purpose: Registration date
+DataType: DATE
+Attributes: NOT NULL
+FIR_STATUS: VARCHAR2(100 BYTE), NOT NULL
+Purpose: Current status of FIR (e.g., 2743 = Under Investigation)
+Linked to M_MASTER_DATA Master table (MASTER_CD = 2743; MASTER_VALUE = Under Investigation)
+FIR_STATUS IN T_FIR_REGISTRATION CAN BE MAPPED TO MASTER_CD IN M_MASTER_DATA TO GET THE ACTUAL VALUE OF STATUS
+MASTER_TYPE_CD=121 will contain all types FIR status codes and values in M_MASTER_DATA table
+DataType: VARCHAR2(100 BYTE)
+Attributes: NOT NULL
+FIR_STATUS_UPDATE_DT: DATE, NOT NULL
+Purpose: Date of last FIR status update
+DataType: DATE
+Attributes: NOT NULL
+BRIEF_FACTS_LANG: NUMBER(10,0), NOT NULL
+Purpose: Language used in FIR brief (E- ENGLISH ; T- TELUGU)
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+FIR_CONTENTS: CLOB, NOT NULL
+Purpose: Content/details of FIR , Contains Incident brief entered by police officer who registered the case
+DataType: CLOB
+Attributes: NOT NULL
+IS_ADDITIONAL_DONE: CHAR(1 BYTE), NOT NULL
+Purpose: Indicates if additional FIR is filed
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+FIR_ISSUED_BY: VARCHAR2(100 BYTE), NOT NULL
+Purpose: Officer who issued the FIR
+DataType: VARCHAR2(100 BYTE)
+Attributes: NOT NULL
+IS_FIR_TRANSFERED: CHAR(1 BYTE), NOT NULL
+Purpose: Indicates if FIR is transferred
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+IS_ALTERATION_DONE: CHAR(1 BYTE), NOT NULL
+Purpose: Indicates if any alterations are done
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+IS_MAJ_MIN_MODIFIED: CHAR(1 BYTE), NOT NULL
+Purpose: Major/Minor modified flag 
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+IS_ACTS_SEC_MODIFIED: CHAR(1 BYTE), NOT NULL
+Purpose: Indicates change in applied acts or sections
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+IS_TRANSFER_RE_REGISTERED: CHAR(1 BYTE), NOT NULL
+Purpose: FIR re-registered after transfer
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+IS_TRANSFER_AFTER_REG: CHAR(1 BYTE), NOT NULL
+Purpose: Indicates post-registration transfer
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+IS_FIR_SECRET: CHAR(1 BYTE), NOT NULL
+Purpose: Secret FIR flag
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+IS_FIR_FREEZED: CHAR(1 BYTE), NOT NULL
+Purpose: Freeze status of FIR
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+ASSIGNED_IO_CD: NUMBER(10,0), NOT NULL
+Purpose: Assigned Investigating Officer Code 
+Actual Details of Investigation officer can be found in T_STAFF_INFO 
+ASSIGNED_IO_CD Can be mapped to STAFF_CD in T_STAFF_INFO 
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+ACTION_TAKEN_CD: NUMBER(10,0), NOT NULL
+Purpose: Code indicating action taken
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+IS_FIR_LINKED: CHAR(1 BYTE), NOT NULL
+Purpose: Indicates if FIR is linked with other cases
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+ANY_PROP_OF_INTEREST: CHAR(1 BYTE), NOT NULL
+Purpose: Any property of interest involved
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+CASE_RELATED_LICENSE_NO_CHK: CHAR(1 BYTE), NOT NULL
+Purpose: License number checkbox status
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+UNKNOWN_ACCUSED_CHK: CHAR(1 BYTE), NOT NULL
+Purpose: Unknown accused checkbox
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+NO_ACCUSED_CHK: CHAR(1 BYTE), NOT NULL
+Purpose: No accused checkbox
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+PROP_LOST_NOT_KNOWN: CHAR(1 BYTE), NOT NULL
+Purpose: Indicates unknown lost property
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+PROP_INVOLVE_OR_NOT_CHK: CHAR(1 BYTE), NOT NULL
+Purpose: Checkbox for property involvement
+DataType: CHAR(1 BYTE)
+Attributes: NOT NULL
+NATURE_OF_OFFENCE: VARCHAR2(100 BYTE), NOT NULL
+Purpose: Brief about offence nature
+DataType: VARCHAR2(100 BYTE)
+Attributes: NOT NULL
+GRAVE_TYPE_CD: NUMBER(10,0), NOT NULL
+Purpose: Grave offence classification (e.g., Grave/Non-Grave/Special-Grave)
+Linked to M_MASTER_DATA Master table (MASTER_CD = 3037; MASTER_VALUE = Grave)
+GRAVE_TYPE_CD IN T_FIR_REGISTRATION CAN BE MAPPED TO MASTER_CD IN M_MASTER_DATA TO GET THE ACTUAL VALUE OF GRAVE TYPE
+MASTER_TYPE_CD=139 will contain all types FIR Grave type codes and values in M_MASTER_DATA table
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+CRIME_CLASS_CD: NUMBER(10,0), NOT NULL
+Purpose: Crime classicfication code (e.g.,1 - Bodily Offence)
+Linked to M_CRIME_CLASS Master table (CRIME_CLASS_CD = 1; CRIME_CLASS = Bodily Offence)
+CRIME_CLASS_CD IN T_FIR_REGISTRATION CAN BE MAPPED TO CRIME_CLASS_CD IN M_CRIME_CLASS TO GET THE ACTUAL VALUE OF CRIME CLASSIFICATION
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+FIR_ACTION: VARCHAR2(100 BYTE), NOT NULL
+Purpose: Action taken at FIR stage
+DataType: VARCHAR2(100 BYTE)
+Attributes: NOT NULL
+RECORD_CREATED_BY: VARCHAR2(50 BYTE), NOT NULL
+Purpose: User who created the record
+DataType: VARCHAR2(50 BYTE)
+Attributes: NOT NULL
+RECORD_CREATED_ON: DATE, NOT NULL
+Purpose: Creation timestamp
+DataType: DATE
+Attributes: NOT NULL
+RECORD_UPDATED_BY: VARCHAR2(50 BYTE), NOT NULL
+Purpose: User who updated the record
+DataType: VARCHAR2(50 BYTE)
+Attributes: NOT NULL
+RECORD_UPDATED_ON: DATE, NOT NULL
+Purpose: Last updated timestamp
+DataType: DATE
+Attributes: NOT NULL
+ACTION_TAKEN_REASON: VARCHAR2(1000), NULL 
+Purpose: Reason provided for the action taken on FIR
+DataType: VARCHAR2(1000)
+Attributes: NULL
+AFTER_REG_TRANSFER_DT: DATE, NULL
+Purpose: Date when FIR was transferred after registration
+DataType: DATE
+Attributes: NULL
+AFTER_REG_TRANSFER_REASON: VARCHAR2(1000), NULL
+Purpose: Reason for transferring FIR after registration
+DataType: VARCHAR2(1000)
+Attributes: NULL
+BOY_CNT: NUMBER(10,0), NULL
+Purpose: Number of male child victims recorded in the FIR
+DataType: NUMBER(10,0)
+Attributes: NULL
+CASE_RELATED_LICENSE_NO: VARCHAR2(50), NULL
+Purpose: License number related to the case if applicable
+DataType: VARCHAR2(50)
+Attributes: NULL
+COMPLAINT_PERSON_CD: NUMBER(24,0), NULL
+Purpose: Code identifying the complainant person
+DataType: NUMBER(24,0)
+Attributes: NULL
+COMPL_REG_NUM: NUMBER(24,0), NULL
+Purpose: Complaint registration number
+DataType: NUMBER(24,0)
+Attributes: NULL
+COMPL_SRC: NUMBER(10,0), NULL
+Purpose: Source code of the complaint
+DataType: NUMBER(10,0)
+Attributes: NULL
+COURT_CD: NUMBER(10,0), NULL
+Purpose: Court code associated with the FIR
+DataType: NUMBER(10,0)
+Attributes: NULL
+CRIME_CLASS_CD_FIR: NUMBER(5,0), NULL
+Purpose: Alternate crime classification code for FIR mapping (Not Used)
+DataType: NUMBER(5,0)
+Attributes: NULL
+DATE_TIME_DISPATCH_TO_COURT: DATE, NULL
+Purpose: Date and time when FIR was dispatched to court
+DataType: DATE
+Attributes: NULL
+DECEASED_PERSON_COUNT: NUMBER(10,0), NULL
+Purpose: Total number of deceased persons in the case
+DataType: NUMBER(10,0)
+Attributes: NULL
+DELAY_REASON_COMPL: VARCHAR2(1000), NULL
+Purpose: Reason for delay in receiving complaint
+DataType: VARCHAR2(1000)
+Attributes: NULL
+FIR_ASSIGN_IO_CD: NUMBER(24,0), NULL
+Purpose: Assigned IO Code (optional; can differ from main IO)
+DataType: NUMBER(24,0)
+Attributes: NULL
+FIR_REG_OFFICER_CD: NUMBER(24,0), NOT NULL
+Purpose: Officer code of the FIR registering officer
+DataType: NUMBER(24,0)
+Attributes: NOT NULL
+FIR_SECRET_DT: DATE, NULL
+Purpose: Date when FIR was marked secret
+DataType: DATE
+Attributes: NULL
+GD_ENTRY_DT: DATE, NULL
+Purpose: Date of General Diary (GD) entry
+DataType: DATE
+Attributes: NULL
+GD_NUM: NUMBER(25,0), NULL
+Purpose: General Diary number for FIR
+DataType: NUMBER(25,0)
+Attributes: NULL
+GIRL_CNT: NUMBER(10,0), NULL
+Purpose: Number of female child victims recorded in the FIR
+DataType: NUMBER(10,0)
+Attributes: NULL
+INFORM_RECV_DT: DATE, NULL
+Purpose: Date when information was received
+DataType: DATE
+Attributes: NULL
+INFORM_TYPE: NUMBER(10,0), NULL
+Purpose: Type of information received (e.g., verbal/written)
+DataType: NUMBER(10,0)
+Attributes: NULL
+INFOR_RECV_DESC: VARCHAR2(1000), NULL
+Purpose: Description of information received
+DataType: VARCHAR2(1000)
+Attributes: NULL
+INQUEST_NUMBER: VARCHAR2(200), NULL
+Purpose: Inquest number if inquest is done
+DataType: VARCHAR2(200)
+Attributes: NULL
+IO_DISTRICT: NUMBER(10,0), NULL
+Purpose: District of Investigating Officer
+DataType: NUMBER(10,0)
+Attributes: NULL
+IO_PS: NUMBER(10,0), NULL
+Purpose: Police Station of Investigating Officer
+DataType: NUMBER(10,0)
+Attributes: NULL
+IRAD_ACCDNT_ID: VARCHAR2(30), NULL
+Purpose: IRAD accident identifier (external reference)
+DataType: VARCHAR2(30)
+Attributes: NULL
+IRAD_CONSUME_FLG: VARCHAR2(4), NULL
+Purpose: Flag indicating FIR consumed from IRAD
+DataType: VARCHAR2(4)
+Attributes: NULL
+LINKED_TO_CASE_NUM: NUMBER(24,0), NULL
+Purpose: Case number to which this FIR is linked
+DataType: NUMBER(24,0)
+Attributes: NULL
+MAN_CNT: NUMBER(10,0), NULL
+Purpose: Number of adult male victims
+DataType: NUMBER(10,0)
+Attributes: NULL
+MEMO_DATE: DATE, NULL
+Purpose: Date of issued memo in FIR
+DataType: DATE
+Attributes: NULL
+MEMO_REF_DOWRY_DTH_SCST: VARCHAR2(100), NULL
+Purpose: Memo reference in Dowry/Death/SC-ST cases
+DataType: VARCHAR2(100)
+Attributes: NULL
+NON_INJURED_COUNT: NUMBER(10,0), NULL
+Purpose: Number of non-injured persons in FIR
+DataType: NUMBER(10,0)
+Attributes: NULL
+NO_OF_VICTIMS_ENTRD: NUMBER(4,0), NULL
+Purpose: Number of victims entered in FIR
+DataType: NUMBER(4,0)
+Attributes: NULL
+OTH_CRIME_CLASS: VARCHAR2(100), NULL
+Purpose: Other crime classification (textual)
+DataType: VARCHAR2(100)
+Attributes: NULL
+PERSONS_DEAD_COUNT: NUMBER(10,0), NULL
+Purpose: Total number of dead persons recorded
+DataType: NUMBER(10,0)
+Attributes: NULL
+PROPERTY_STOLEN_DETAILS: VARCHAR2(1000), NULL
+Purpose: Details about stolen property
+DataType: VARCHAR2(1000)
+Attributes: NULL
+PROPERTY_TYPE_CD: NUMBER(10,0), NULL
+Purpose: Code representing property type
+DataType: NUMBER(10,0)
+Attributes: NULL
+PROPERTY_VALUE: NUMBER(14,0), NULL
+Purpose: Estimated value of the property involved
+DataType: NUMBER(14,0)
+Attributes: NULL
+RE_REGISTERED_FIR_REG: NUMBER(24,0), NULL
+Purpose: Re-registered FIR number if applicable
+DataType: NUMBER(24,0)
+Attributes: NULL
+REFUSAL_REASON: VARCHAR2(1000), NULL
+Purpose: Reason for refusing FIR registration
+DataType: VARCHAR2(1000)
+Attributes: NULL
+REFUSED_SECTION_CD: VARCHAR2(80), NULL
+Purpose: Sections refused during FIR registration
+DataType: VARCHAR2(80)
+Attributes: NULL
+RECORD_STATUS: CHAR(4), NULL
+Purpose: Status of the record (e.g., A = Active)
+DataType: CHAR(4)
+Attributes: NULL
+SERIOUSLY_HURT_COUNT: NUMBER(10,0), NULL
+Purpose: Number of seriously hurt persons
+DataType: NUMBER(10,0)
+Attributes: NULL
+SIMPLY_HURT_COUNT: NUMBER(10,0), NULL
+Purpose: Number of simply injured persons
+DataType: NUMBER(10,0)
+Attributes: NULL
+SRC_COURT_NAME: VARCHAR2(400), NULL
+Purpose: Name of court from which FIR was referred
+DataType: VARCHAR2(400)
+Attributes: NULL
+SRC_COURT_ORDER_NO: VARCHAR2(100), NULL
+Purpose: Order number of referred court
+DataType: VARCHAR2(100)
+Attributes: NULL
+STATUS_REASON: VARCHAR2(4000), NULL
+Purpose: Additional reason for FIR status
+DataType: VARCHAR2(4000)
+Attributes: NULL
+TRANSFER_COURT_REF_NUM: VARCHAR2(100), NULL
+Purpose: Reference number of transferring court
+DataType: VARCHAR2(100)
+Attributes: NULL
+TRANSFER_DSTRICT: NUMBER(10,0), NULL
+Purpose: District code of FIR transfer
+DataType: NUMBER(10,0)
+Attributes: NULL
+TRANSFER_PS: NUMBER(10,0), NULL
+Purpose: Police station code where FIR was transferred
+DataType: NUMBER(10,0)
+Attributes: NULL
+TRANSFER_STATE: NUMBER(10,0), NULL
+Purpose: State code where FIR was transferred
+DataType: NUMBER(10,0)
+Attributes: NULL
+TRANSGENDER_CNT: NUMBER(10,0), NULL
+Purpose: Number of transgender victims recorded
+DataType: NUMBER(10,0)
+Attributes: NULL
+VICTIM_FLG_CHECK: VARCHAR2(20), NULL
+Purpose: Victim flag check text
+DataType: VARCHAR2(20)
+Attributes: NULL
+WOMAN_CNT: NUMBER(10,0), NULL
+Purpose: Number of adult female victims
+DataType: NUMBER(10,0)
+Attributes: NULL
+Constraints:
+Primary Key Constraint
+PK_T_FIR_REGISTRATION: Ensures that each record in the T_FIR_REGISTRATION table has a unique and non-null value for the primary key column (likely FIR_REG_NUM).
+Unique Constraint
+UK_FIR_SRNO_PS_CD_YEAR: Ensures that the combination of FIR_SRNO, PS_CD, and REG_YEAR is unique. This means no two FIRs can have the same serial number (FIR_SRNO) within the same police station and year.</data>
+</node>
+<node id="T_FIR_REGISTRATION.FIR_REG_NUM">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">Primary Key - Registration Number - PS Code + Last 2 digits of year + 4 digit Sr.No</data>
+</node>
+<node id="T_FIR_REGISTRATION.PETITION_ID">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">99 - English - Can be considered by default</data>
+</node>
+<node id="T_FIR_REGISTRATION.STATE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">STATE NAME CAN BE FOUND IN M_STATE MASTER TABLE</data>
+</node>
+<node id="T_FIR_REGISTRATION.DISTRICT_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">DISTRICT NAME CAN BE FOUND IN M_DISTRICT MASTER TABLE</data>
+</node>
+<node id="T_FIR_REGISTRATION.WARD_VILLAGE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.PS_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">PS NAME CAN BE FOUND IN M_POLICE_UNITS MASTER TABLE WITH UNIT_CD =PS_CD</data>
+</node>
+<node id="T_FIR_REGISTRATION.FIR_SRNO">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.REG_YEAR">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.REG_DT">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.FIR_ACTION">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.STATUS_REASON">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(4000 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.GD_NUM">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(25,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.GD_ENTRY_DT">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.CRIME_CLASS_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">CRIME_CLASS VALUE CAN BE FOUND FROM M_CRIME_CLASS BASED ON CRIME_CLASS_CD</data>
+</node>
+<node id="T_FIR_REGISTRATION.OTH_CRIME_CLASS">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.GRAVE_TYPE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">M_MASTER_DATA TABLE - MASTER_TYPE_CD=139</data>
+</node>
+<node id="T_FIR_REGISTRATION.NATURE_OF_OFFENCE">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.PROP_INVOLVE_OR_NOT_CHK">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.PROP_LOST_NOT_KNOWN">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.NO_ACCUSED_CHK">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.UNKNOWN_ACCUSED_CHK">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.CASE_RELATED_LICENSE_NO_CHK">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.CASE_RELATED_LICENSE_NO">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(50 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.IO_DISTRICT">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.IO_PS">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.MEMO_REF_DOWRY_DTH_SCST">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.MEMO_DATE">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.COMPL_REG_NUM">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.COMPLAINT_PERSON_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.COMPL_SRC">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.INFORM_TYPE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.INFORM_RECV_DT">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.INFOR_RECV_DESC">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(1000 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.DELAY_REASON_COMPL">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(1000 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.COURT_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.SRC_COURT_NAME">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(400 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.SRC_COURT_ORDER_NO">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.PERSONS_DEAD_COUNT">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.SERIOUSLY_HURT_COUNT">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.SIMPLY_HURT_COUNT">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.NON_INJURED_COUNT">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.DECEASED_PERSON_COUNT">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.ANY_PROP_OF_INTEREST">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.PROPERTY_STOLEN_DETAILS">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(1000 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.PROPERTY_TYPE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.PROPERTY_VALUE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(14,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.IS_FIR_LINKED">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.LINKED_TO_CASE_NUM">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.ACTION_TAKEN_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.ACTION_TAKEN_REASON">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(1000 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.TRANSFER_COURT_REF_NUM">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.TRANSFER_STATE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.TRANSFER_DSTRICT">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.TRANSFER_PS">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.REFUSED_SECTION_CD">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(80 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.REFUSAL_REASON">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(1000 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.ASSIGNED_IO_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.IS_FIR_FREEZED">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.FIR_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">M_MASTER_DATA TABLE - MASTER_TYPE_CD=121</data>
+</node>
+<node id="T_FIR_REGISTRATION.IS_FIR_SECRET">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.FIR_SECRET_DT">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.FIR_REG_OFFICER_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.RECORD_CREATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.RECORD_CREATED_BY">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.RECORD_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.RECORD_UPDATED_BY">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.IS_TRANSFER_AFTER_REG">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.IS_TRANSFER_RE_REGISTERED">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.AFTER_REG_TRANSFER_REASON">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(1000 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.AFTER_REG_TRANSFER_DT">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.IS_ACTS_SEC_MODIFIED">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.IS_MAJ_MIN_MODIFIED">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.IS_ALTERATION_DONE">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.IS_FIR_TRANSFERED">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.FIR_STATUS_UPDATE_DT">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.FIR_ISSUED_BY">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.DATE_TIME_DISPATCH_TO_COURT">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.INQUEST_NUMBER">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.IS_ADDITIONAL_DONE">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.RE_REGISTERED_FIR_REG">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.FIR_CONTENTS">
+  <data key="d0">column</data>
+  <data key="d2">CLOB</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.BRIEF_FACTS_LANG">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 BYTE)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.VICTIM_FLG_CHECK">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(20 BYTE)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.NO_OF_VICTIMS_ENTRD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(4,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.MAN_CNT">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.WOMAN_CNT">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.BOY_CNT">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.GIRL_CNT">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.FIR_ASSIGN_IO_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.IRAD_ACCDNT_ID">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(30 BYTE)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.CRIME_CLASS_CD_FIR">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(5,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.IRAD_CONSUME_FLG">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(4 BYTE)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_REGISTRATION.TRANSGENDER_CNT">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_ACT_SECTION">
+  <data key="d0">table</data>
+  <data key="d1">T_FIR_ACT_SECTION  Table
+Links FIRs to relevant legal Acts and Sections entered by officer at the time of FIR registration
+Fields:
+FIR_ACT_SRNO: NUMBER(24,0), NOT NULL, PRIMARY KEY
+Purpose: Primary key serial number for each Act-Section record
+DataType: NUMBER(24,0)
+Attributes: NOT NULL, PRIMARY KEY
+LANG_CD: NUMBER(10,0), NOT NULL
+Purpose: Language code (e.g., 99 = English)
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+FIR_REG_NUM: NUMBER(24,0), NOT NULL
+Purpose: FIR number in T_FIR_REGISTRATION that linked to the Act and Section
+DataType: NUMBER(24,0)
+Attributes: NOT NULL
+ACT_CD: NUMBER(10,0), NOT NULL
+Purpose: Code representing the Act applied for the FIR ( e.g., 4375 = THE BHARATIYA NYAYA SANHITA (BNS), 2023)
+Linked to M_ACT Master table (ACT_CD- 2043; ACT_SHORT- BNS ; ACT_LONG - THE BHARATIYA NYAYA SANHITA (BNS), 2023 )
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+SECTION_CD: NUMBER(10,0), NULL
+Purpose: Code representing the Section under the Act ( e.g., 10857 - 116(a) - Emasculation )
+Linked to M_SECTION Master table (SECTION_CD- 10857 ; SECTION - 116(a); SHORT_DESC - Emasculation )
+Section is sub type of ACT. Under One particular Act, multiple sections will be there.
+ACT_CD IN M_ACT Can be mapped to ACT_SEC_CD in M_SECTION.
+DataType: NUMBER(10,0)
+Attributes: NULL
+READ_WITH_FLG: CHAR(1), NOT NULL
+Purpose: Flag to indicate if this section is to be read with others
+Definition of Read With 
+It means two or more legal provisions are to be interpreted or applied together.
+This is common when a main offense is supplemented by another procedural or enabling section
+DataType: CHAR(1)
+Attributes: NOT NULL
+FIR_ALTER_STATUS: CHAR(4), NOT NULL
+Purpose: Status of FIR alteration
+DataType: CHAR(4)
+Attributes: NOT NULL
+RECORD_STATUS: CHAR(4), NULL
+Purpose: Status of the record (e.g., C= Active; D= Soft Delete)
+DataType: CHAR(4)
+Attributes: NULL
+RECORD_CREATED_ON: DATE, NOT NULL
+Purpose: Timestamp of record creation
+DataType: DATE
+Attributes: NOT NULL
+RECORD_CREATED_BY: VARCHAR2(200), NOT NULL
+Purpose: User who created the record
+DataType: VARCHAR2(200)
+Attributes: NOT NULL
+RECORD_UPDATED_ON: DATE, NOT NULL
+Purpose: Timestamp of record update
+DataType: DATE
+Attributes: NOT NULL
+RECORD_UPDATED_BY: VARCHAR2(200), NOT NULL
+Purpose: User who updated the record
+DataType: VARCHAR2(200)
+Attributes: NOT NULL
+MODULE_NAME: VARCHAR2(200), NOT NULL
+Purpose: Module which created this entry
+DataType: VARCHAR2(200)
+Attributes: NOT NULL
+FIR_ALTERATION_SRNO: NUMBER(24,0), NULL
+Purpose: Alteration serial number if applicable
+DataType: NUMBER(24,0)
+Attributes: NULL
+OPERATION_FLAG: CHAR(1), NOT NULL
+Purpose: Flag indicating insert/update/delete operation
+DataType: CHAR(1)
+Attributes: NOT NULL
+CS_FR_SRNO: NUMBER(25,0), NULL
+Purpose: ChargeSheet/FinalReport serial number if linked
+DataType: NUMBER(25,0)
+Attributes: NULL
+Constraints:
+PK_FIR_ACT_SEC:
+PRIMARY KEY on LANG_CD, FIR_ACT_SRNO
+Ensures that each combination of LANG_CD (language code) and FIR_ACT_SRNO (FIR Act serial number) is unique and not null, meaning no duplicate or null entries are allowed for this pair.
+FK_T_FIR_ACT_T_FIR_ALT:
+FOREIGN KEY on FIR_ALTERATION_SRNO, LANG_CD
+Ensures that the values in FIR_ALTERATION_SRNO and LANG_CD must exist in the referenced table (likely T_FIR_ALTERATION), maintaining referential integrity between the FIR Act Section and its associated alteration details.</data>
+</node>
+<node id="T_FIR_ACT_SECTION.FIR_ACT_SRNO">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">Primary Key</data>
+</node>
+<node id="T_FIR_ACT_SECTION.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">99 - English - Can be considered by default</data>
+</node>
+<node id="T_FIR_ACT_SECTION.FIR_REG_NUM">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">Foreign Key from T_FIR_REGISTRATION table</data>
+</node>
+<node id="T_FIR_ACT_SECTION.ACT_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">Act Value can be extracted from M_ACT - ACT_LONG &amp; ACT_SHORT
+COLUMNS for given ACT_CD</data>
+</node>
+<node id="T_FIR_ACT_SECTION.SECTION_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">Section Value can be extracted from M_SECTION - SHORT_DESC &amp; DESCRIPTION COLUMNS for given SECTION_CD</data>
+</node>
+<node id="T_FIR_ACT_SECTION.READ_WITH_FLG">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_ACT_SECTION.FIR_ALTER_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_ACT_SECTION.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_ACT_SECTION.RECORD_CREATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_ACT_SECTION.RECORD_CREATED_BY">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_ACT_SECTION.RECORD_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_ACT_SECTION.RECORD_UPDATED_BY">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_ACT_SECTION.MODULE_NAME">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_ACT_SECTION.FIR_ALTERATION_SRNO">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_ACT_SECTION.OPERATION_FLAG">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_ACT_SECTION.CS_FR_SRNO">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(25,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS">
+  <data key="d0">table</data>
+  <data key="d1">T_FIR_MAJOR_MINOR_HEADS Table
+Links FIRs to relevant crime major and minor heads (e.g, Murder, Rape, Theft etc.)  entered by officer at the time of FIR registration.
+Fields:
+FIR_MJMN_SRNO: NUMBER(24,0), NOT NULL, PRIMARY KEY
+Purpose: Serial number (Primary Key) to uniquely identify each major/minor head entry.
+DataType: NUMBER(24,0)
+Attributes: NOT NULL, PRIMARY KEY
+LANG_CD: NUMBER(22,0), NOT NULL
+Purpose: Language code (e.g., 99 = English).
+DataType: NUMBER(22,0)
+Attributes: NOT NULL
+FIR_REG_NUM: NUMBER(24,0), NOT NULL
+Purpose: FIR registration number (foreign key to T_FIR_REGISTRATION).
+DataType: NUMBER(24,0)
+Attributes: NOT NULL
+MAJOR_HEAD_CODE: NUMBER(22,0), NULLABLE
+Purpose: Code representing the major head classification. (e.g., 207= Murder For Gain).
+Linked to M_MAJOR_HEAD Master table (MAJOR_HEAD_CODE- 207; MAJOR_HEAD- Murder For Gain)
+DataType: NUMBER(22,0)
+Attributes: NULLABLE
+OTH_MAJOR_HEAD: VARCHAR2(100), NULLABLE
+Purpose: Text for specifying any other major head not covered by MAJOR_HEAD_CODE.
+DataType: VARCHAR2(100)
+Attributes: NULLABLE
+MINOR_HEAD_CD: NUMBER(10,0), NULLABLE
+Purpose: Code representing the minor head classification (e.g.,355 - Attempt To Commit)
+Linked to M_MINOR_HEAD Master table (MINOR_HEAD_CODE- 1142; MINOR_HEAD- Murder For Gain)
+MINOR_HEAD is sub type of MAJOR_HEAD. Under One particular MAJOR_HEAD, multiple MINOR_HEADS will be there.
+MAJOR_HEAD_CODE in M_MINOR_HEAD refers to major head.
+DataType: NUMBER(10,0)
+Attributes: NULLABLE
+FIR_ALTER_STATUS: CHAR(4), NULLABLE
+Purpose: Status of FIR alteration (e.g., A = Added, M = Modified, D = Deleted).
+DataType: CHAR(4)
+Attributes: NULLABLE
+RECORD_STATUS: CHAR(4), NULLABLE
+Purpose: Status of the record (e.g., C = Current, D = Deleted).
+DataType: CHAR(4)
+Attributes: NULLABLE
+RECORD_CREATED_ON: DATE, NOT NULL
+Purpose: Date when the record was created.
+DataType: DATE
+Attributes: NOT NULL
+RECORD_CREATED_BY: VARCHAR2(200), NOT NULL
+Purpose: User who created the record.
+DataType: VARCHAR2(200)
+Attributes: NOT NULL
+RECORD_UPDATED_ON: DATE, NOT NULL
+Purpose: Last update date.
+DataType: DATE
+Attributes: NOT NULL
+RECORD_UPDATED_BY: VARCHAR2(200), NOT NULL
+Purpose: User who updated the record.
+DataType: VARCHAR2(200)
+Attributes: NOT NULL
+IS_MAJOR_PRIMARY_CHK: CHAR(1), NOT NULL
+Purpose: Flag indicating if this major head is marked as primary (Y/N).
+DataType: CHAR(1)
+Attributes: NOT NULL
+FIR_ALTERATION_SRNO: NUMBER(24,0), NULLABLE
+Purpose: Reference to FIR alteration serial number (if altered).
+DataType: NUMBER(24,0)
+Attributes: NULLABLE
+OPERATION_FLAG: CHAR(1), NULLABLE
+Purpose: Indicates the operation (I/U/D).
+DataType: CHAR(1)
+Attributes: NULLABLE
+Constraints:
+PK_FIR_MAJOR_MINOR_HEADS:
+PRIMARY KEY on FIR_MJMN_SRNO
+Ensures each record in the table is uniquely identified by its FIR major/minor serial number.
+NOT NULL constraints on:
+FIR_MJMN_SRNO, LANG_CD, FIR_REG_NUM, RECORD_CREATED_ON, RECORD_CREATED_BY, RECORD_UPDATED_ON, RECORD_UPDATED_BY, IS_MAJOR_PRIMARY_CHK
+FK_T_FIR_MAJ_MIN_T_FIR_ALT:
+FOREIGN KEY on FIR_ALTERATION_SRNO, LANG_CD
+Ensures alteration references must exist in the alteration memo table (T_FIR_ALTERATION_MEMO).
+FK_T_FIR_HEAD_T_FIR_REG:
+FOREIGN KEY on FIR_REG_NUM
+Ensures FIRs referenced in this table exist in the main FIR registration table (T_FIR_REGISTRATION).</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.FIR_MJMN_SRNO">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">Primary Key</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">99 - English - Can be considered by default</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.FIR_REG_NUM">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">Foreign Key from T_FIR_REGISTRATION table</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.MAJOR_HEAD_CODE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">MAJOR_HEAD Value can be extracted from M_MAJOR_HEAD for given MAJOR_HEAD_CODE</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.OTH_MAJOR_HEAD">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.MINOR_HEAD_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">MINOR_HEAD Value can be extracted from M_MAJOR_HEAD for given MINOR_HEAD_CD</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.FIR_ALTER_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.RECORD_CREATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.RECORD_CREATED_BY">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.RECORD_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.RECORD_UPDATED_BY">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.IS_MAJOR_PRIMARY_CHK">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">Y or N for primary major or not</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.FIR_ALTERATION_SRNO">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_MAJOR_MINOR_HEADS.OPERATION_FLAG">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO">
+  <data key="d0">table</data>
+  <data key="d1">T_PERSON_INFO Table
+Captures comprehensive details of persons involved in FIRs such as victims, accused, complainants, witnesses, etc. Used for demographic, identification, contact, and case tracking.
+Fields:
+PERSON_CODE: NUMBER(24,0), NOT NULL, PRIMARY KEY
+Purpose: Unique identifier for each person.
+DataType: NUMBER(24,0)
+Attributes: NOT NULL, PRIMARY KEY
+LANG_CD: NUMBER(10,0), NOT NULL
+Purpose: Language code (e.g., 99 = English).
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+PERSON_TYPE_CD: NUMBER(10,0), NOT NULL
+Purpose: Type of person (e.g., Accused, Victim, Witness).
+Linked to M_PERSON_TYPES Master table (PERSON_TYPE_CD- 2; PERSON_TYPE- FIR Complainant )
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+FIRST_NAME: VARCHAR2(640), NOT NULL
+Purpose: Person's first name.
+DataType: VARCHAR2(640)
+Attributes: NOT NULL
+GENDER_CD: NUMBER(10,0), NOT NULL
+Purpose: Gender code (e.g., 3036 = Male, 3035 = Female).
+Linked to M_MASTER_DATA Master table (MASTER_CD- 3035 ; MASTER_VALUE - Female)
+GENDER_CD IN T_FIR_REGISTRATION CAN BE MAPPED TO MASTER_CD IN M_MASTER_DATA TO GET THE ACTUAL VALUE OF GENDER_
+MASTER_TYPE_CD=138 will contain all types of Gender codes and values in M_MASTER_DATA table
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+FULL_NAME: VARCHAR2(350), NOT NULL
+Purpose: Full name, derived or entered directly.
+DataType: VARCHAR2(350)
+Attributes: NOT NULL
+RECORD_STATUS: CHAR(4), NOT NULL
+Purpose: Status of record (C = Current, D = Deleted).
+DataType: CHAR(4)
+Attributes: NOT NULL
+RECORD_CREATED_ON: DATE, NOT NULL
+Purpose: Date when the record was created.
+DataType: DATE
+Attributes: NOT NULL
+RECORD_CREATED_BY: VARCHAR2(200), NOT NULL
+Purpose: User who created the record.
+DataType: VARCHAR2(200)
+Attributes: NOT NULL
+RECORD_UPDATED_ON: DATE, NOT NULL
+Purpose: Date when the record was last updated.
+DataType: DATE
+Attributes: NOT NULL
+RECORD_UPDATED_BY: VARCHAR2(200), NOT NULL
+Purpose: User who updated the record.
+DataType: VARCHAR2(200)
+Attributes: NOT NULL
+REG_YEAR: NUMBER, NULLABLE
+Purpose: Year the person was registered in the system.
+DataType: NUMBER
+Attributes: NULLABLE
+MIDDLE_NAME: VARCHAR2, NULLABLE
+Purpose: Person’s middle name.
+DataType: VARCHAR2
+Attributes: NULLABLE
+LAST_NAME: VARCHAR2, NULLABLE
+
+Purpose: Person’s last/surname.
+DataType: VARCHAR2
+Attributes: NULLABLE
+DOB: DATE, NULLABLE
+Purpose: Date of birth.
+DataType: DATE
+Attributes: NULLABLE
+AGE: NUMBER, NULLABLE
+
+Purpose: Current age of the person.
+DataType: NUMBER
+Attributes: NULLABLE
+FATHER_NAME: VARCHAR2, NULLABLE
+Purpose: Name of father or guardian.
+DataType: VARCHAR2
+Attributes: NULLABLE
+RELATION_TYPE_CD: NUMBER, NULLABLE
+Purpose: Code for type of relation (e.g., father, husband).
+DataType: NUMBER
+Attributes: NULLABLE
+OCCUPATION_CD: NUMBER, NULLABLE
+Purpose: Code representing occupation.
+Linked to M_MASTER_DATA Master table (MASTER_CD-3927 ; MASTER_VALUE -Fireman)
+OCCUPATION_CD IN T_FIR_REGISTRATION CAN BE MAPPED TO MASTER_CD IN M_MASTER_DATA TO GET THE ACTUAL VALUE OF Occupation
+MASTER_TYPE_CD=200 will contain all types of Occupation codes and values in M_MASTER_DATA table
+DataType: NUMBER
+Attributes: NULLABLE
+OTH_OCCUPATION: VARCHAR2, NULLABLE
+Purpose: If occupation is not in master list.
+DataType: VARCHAR2
+Attributes: NULLABLE
+CASTE_TRIBE_CD: NUMBER, NULLABLE
+Purpose: Code for caste or tribe.
+DataType: NUMBER
+Attributes: NULLABLE
+SUB_CASTE_CD: NUMBER, NULLABLE
+Purpose: Code for sub-caste.
+DataType: NUMBER
+Attributes: NULLABLE
+RELIGION_CD: NUMBER, NULLABLE
+Purpose: Code representing religion.
+DataType: NUMBER
+Attributes: NULLABLE
+NATIONALITY_CD: NUMBER, NULLABLE
+Purpose: Nationality code.
+Linked to M_MASTER_DATA Master table (MASTER_CD- 3606; MASTER_VALUE - India)
+NATIONALITY_CD IN T_FIR_REGISTRATION CAN BE MAPPED TO MASTER_CD IN M_MASTER_DATA TO GET THE ACTUAL VALUE OF Country
+MASTER_TYPE_CD=190 will contain all types of Country codes and values in M_MASTER_DATA table
+DataType: NUMBER
+Attributes: NULLABLE
+EDU_QUAL_CD: NUMBER, NULLABLE
+Purpose: Code for educational qualification.
+Linked to M_MASTER_DATA Master table (MASTER_CD- 2395; MASTER_VALUE - Post Graduate)
+EDU_QUAL_CD IN T_FIR_REGISTRATION CAN BE MAPPED TO MASTER_CD IN M_MASTER_DATA TO GET THE ACTUAL VALUE OF Qualification
+MASTER_TYPE_CD=101 will contain all types of Qualification codes and values in M_MASTER_DATA table
+DataType: NUMBER
+Attributes: NULLABLE
+OTH_EDU_QUALI: VARCHAR2, NULLABLE
+Purpose: Other educational qualification if not in list.
+DataType: VARCHAR2
+Attributes: NULLABLE
+TELEPHONE_OFF: NUMBER, NULLABLE
+Purpose: Office telephone number.
+DataType: NUMBER
+Attributes: NULLABLE
+TELEPHONE_RESIDENCE: NUMBER, NULLABLE
+Purpose: Residence telephone number.
+DataType: NUMBER
+Attributes: NULLABLE
+MOBILE_1: NUMBER, NULLABLE
+Purpose: Primary mobile number.
+DataType: NUMBER
+Attributes: NULLABLE
+FAX_NO: NUMBER, NULLABLE
+Purpose: Fax number.
+DataType: NUMBER
+Attributes: NULLABLE
+EMAIL: VARCHAR2, NULLABLE
+Purpose: Primary email ID.
+DataType: VARCHAR2
+Attributes: NULLABLE
+ALTERNATIVE_EMAIL: VARCHAR2, NULLABLE
+Purpose: Secondary email ID.
+DataType: VARCHAR2
+Attributes: NULLABLE
+INJURY_TYPE_CD: NUMBER, NULLABLE
+Purpose: Type of injury (if any).
+DataType: NUMBER
+Attributes: NULLABLE
+INJURY_CLASS_CD: NUMBER, NULLABLE
+Purpose: Injury classification.
+DataType: NUMBER
+Attributes: NULLABLE
+TYPE_OF_INJURY_CD: NUMBER, NULLABLE
+Purpose: Detailed injury code.
+DataType: NUMBER
+Attributes: NULLABLE
+IS_VICTIM_POLICE: CHAR, NULLABLE
+Purpose: Indicates if victim is a police personnel.
+DataType: CHAR
+Attributes: NULLABLE
+DESIGNATION_CD: NUMBER, NULLABLE
+Purpose: Designation code (for police).
+DataType: NUMBER
+Attributes: NULLABLE
+IS_ON_DUTY: CHAR, NULLABLE
+Purpose: Whether the person was on duty.
+DataType: CHAR
+Attributes: NULLABLE
+TYPE_OF_DUTY_CD: NUMBER, NULLABLE
+Purpose: Type of duty (e.g., official, personal).
+DataType: NUMBER
+Attributes: NULLABLE
+STATE_CD: NUMBER, NULLABLE
+Purpose: State code of person’s address.
+Linked to M_STATE Master table (STATE_CD- 2; STATE - Andhra  Pradesh)
+DataType: NUMBER
+Attributes: NULLABLE
+DISTRICT_CD: NUMBER, NULLABLE
+Purpose: District code.
+Linked to M_DISTRICT Master table (DISTRICT_CD- 2043; DISTRICT- Guntur)
+DataType: NUMBER
+Attributes: NULLABLE
+PS_CD: NUMBER, NULLABLE
+Purpose: Police Station code.
+Linked to M_POLICE_UNITS Master table (UNIT_CD = 2043035; DISTRICT- Mangalagiri Town)
+PS_CD IN T_PERSON_INFO CAN BE MAPPED TO UNIT_CD IN M_POLICE_UNITS
+DataType: NUMBER
+Attributes: NULLABLE
+RELATIVE_NAME: VARCHAR2, NULLABLE
+Purpose: Name of related person.
+DataType: VARCHAR2
+Attributes: NULLABLE
+RELATIVE_ALIAS: VARCHAR2, NULLABLE
+Purpose: Alias of related person.
+DataType: VARCHAR2
+Attributes: NULLABLE
+YOB: NUMBER, NULLABLE
+Purpose: Year of birth.
+DataType: NUMBER
+Attributes: NULLABLE
+MOBILE_2: NUMBER, NULLABLE
+Purpose: Secondary mobile number.
+DataType: NUMBER
+Attributes: NULLABLE
+AGE_PROOF_REQ: CHAR, NULLABLE
+Purpose: Indicates if age proof required.
+DataType: CHAR
+Attributes: NULLABLE
+AGE_FROM_YRS: NUMBER, NULLABLE
+Purpose: Age range start.
+DataType: NUMBER
+Attributes: NULLABLE
+AGE_TO_YRS: NUMBER, NULLABLE
+Purpose: Age range end.
+DataType: NUMBER
+Attributes: NULLABLE
+LANG_DIALECT_CD: NUMBER, NULLABLE
+Purpose: Code for dialect.
+DataType: NUMBER
+Attributes: NULLABLE
+CATEGORY_CD: NUMBER, NULLABLE
+Purpose: Category code (e.g., SC/ST/OBC).
+DataType: NUMBER
+Attributes: NULLABLE
+LIVING_STATUS_CD: NUMBER, NULLABLE
+Purpose: Living status (e.g., alive/deceased).
+DataType: NUMBER
+Attributes: NULLABLE
+MARITAL_STATUS_CD: NUMBER, NULLABLE
+Purpose: Marital status code.
+DataType: NUMBER
+Attributes: NULLABLE
+INCOME_GROUP_CD: NUMBER, NULLABLE
+Purpose: Income group code.
+DataType: NUMBER
+Attributes: NULLABLE
+AGE_PROOF_TYPE_CD: NUMBER, NULLABLE
+Purpose: Type of age proof submitted.
+DataType: NUMBER
+Attributes: NULLABLE
+BLOOD_GROUP_CD: NUMBER, NULLABLE
+Purpose: Blood group code.
+DataType: NUMBER
+Attributes: NULLABLE
+CONFIRMED_STATUS: CHAR, NULLABLE
+Purpose: Confirmation flag (Y/N).
+DataType: CHAR
+Attributes: NULLABLE
+IS_KNOWN: CHAR, NULLABLE
+Purpose: Whether the person is known to the complainant.
+DataType: CHAR
+Attributes: NULLABLE
+ALIAS_NAME: VARCHAR2, NULLABLE
+Purpose: Alias or nickname.
+DataType: VARCHAR2
+Attributes: NULLABLE
+EEECOPS_ID: NUMBER, NULLABLE
+Purpose: e-COPS system ID (external linkage).
+DataType: NUMBER
+Attributes: NULLABLE
+MOBILE_COUNTRY_CODE: NUMBER, NULLABLE
+Purpose: Country code of mobile number.
+DataType: NUMBER
+Attributes: NULLABLE
+RESIDENCE: NUMBER, NULLABLE
+Purpose: Residence locality code.
+DataType: NUMBER
+Attributes: NULLABLE
+FIR_NUM: NUMBER, NULLABLE
+Purpose: FIR number this person is linked to.
+DataType: NUMBER
+Attributes: NULLABLE
+PET_ID_NEW: VARCHAR2, NULLABLE
+Purpose: New petition ID (if mapped).
+DataType: VARCHAR2
+Attributes: NULLABLE
+IRAD_ACCDNT_ID: VARCHAR2, NULLABLE
+Purpose: IRAD accident reference ID.
+DataType: VARCHAR2
+Attributes: NULLABLE
+IRAD_CONSUME_FLG: VARCHAR2, NULLABLE
+Purpose: Flag indicating consumption by IRAD.
+DataType: VARCHAR2
+Attributes: NULLABLE
+BANK_NAME: VARCHAR2, NULLABLE
+Purpose: Bank name (if payment is involved).
+DataType: VARCHAR2
+Attributes: NULLABLE
+BANK_ACC_NUM: NUMBER, NULLABLE
+Purpose: Bank account number.
+DataType: NUMBER
+Attributes: NULLABLE
+BANK_IFSC_CODE: VARCHAR2, NULLABLE
+Purpose: IFSC code of bank branch.
+DataType: VARCHAR2
+Attributes: NULLABLE
+BANK_ACC_TYPE: VARCHAR2, NULLABLE
+Purpose: Account type (Savings, Current, etc.).
+DataType: VARCHAR2
+Attributes: NULLABLE
+FB_ID: VARCHAR2, NULLABLE
+Purpose: Facebook ID.
+DataType: VARCHAR2
+Attributes: NULLABLE
+WHATSAPP_NUM: NUMBER, NULLABLE
+Purpose: WhatsApp number.
+DataType: NUMBER
+Attributes: NULLABLE
+INSTA_ID: VARCHAR2, NULLABLE
+Purpose: Instagram handle.
+DataType: VARCHAR2
+Attributes: NULLABLE
+TWITTER_ID: VARCHAR2, NULLABLE
+
+Purpose: Twitter handle.
+DataType: VARCHAR2
+Attributes: NULLABLE
+LINKDIN_ID: VARCHAR2, NULLABLE
+Purpose: LinkedIn profile ID.
+DataType: VARCHAR2
+Attributes: NULLABLE
+Constraints:
+PK_T_PERSON_INFO_PER_CODE:
+PRIMARY KEY on PERSON_CODE
+Ensures each person has a unique and non-null identifier.
+NOT NULL constraints on:
+PERSON_CODE, LANG_CD, PERSON_TYPE_CD, FIRST_NAME, GENDER_CD, FULL_NAME, RECORD_STATUS, RECORD_CREATED_ON, RECORD_CREATED_BY, RECORD_UPDATED_ON, RECORD_UPDATED_BY</data>
+</node>
+<node id="T_PERSON_INFO.PERSON_CODE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">Primary Key</data>
+</node>
+<node id="T_PERSON_INFO.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.PERSON_TYPE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">Actual value of PERSON_TYPE can be extracted M_PERSON_TYPES for given person_type_cd</data>
+</node>
+<node id="T_PERSON_INFO.REG_YEAR">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.FIRST_NAME">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(640 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.MIDDLE_NAME">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.LAST_NAME">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.DOB">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.AGE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.FATHER_NAME">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.RELATION_TYPE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.OCCUPATION_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">M_MASTER_DATA TABLE - MASTER_TYPE_CD=200</data>
+</node>
+<node id="T_PERSON_INFO.OTH_OCCUPATION">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(50 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.GENDER_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">M_MASTER_DATA TABLE - MASTER_TYPE_CD=138</data>
+</node>
+<node id="T_PERSON_INFO.CASTE_TRIBE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.SUB_CASTE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.RELIGION_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.NATIONALITY_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">M_MASTER_DATA TABLE - MASTER_TYPE_CD=190</data>
+</node>
+<node id="T_PERSON_INFO.EDU_QUAL_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">M_MASTER_DATA TABLE - MASTER_TYPE_CD=101</data>
+</node>
+<node id="T_PERSON_INFO.OTH_EDU_QUALI">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(50 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.TELEPHONE_OFF">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(20,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.TELEPHONE_RESIDENCE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(20,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.MOBILE_1">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.FAX_NO">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.EMAIL">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.ALTERNATIVE_EMAIL">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.INJURY_TYPE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.INJURY_CLASS_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.TYPE_OF_INJURY_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.IS_VICTIM_POLICE">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.DESIGNATION_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.IS_ON_DUTY">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.TYPE_OF_DUTY_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.STATE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">STATE NAME CAN BE FOUND IN M_STATE MASTER TABLE</data>
+</node>
+<node id="T_PERSON_INFO.DISTRICT_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">DISTRICT NAME CAN BE FOUND IN M_DISTRICT MASTER TABLE</data>
+</node>
+<node id="T_PERSON_INFO.PS_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">PS NAME CAN BE FOUND IN M_POLICE_UNITS MASTER TABLE WITH UNIT_CD =PS_CD</data>
+</node>
+<node id="T_PERSON_INFO.RELATIVE_NAME">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(160 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.RELATIVE_ALIAS">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.YOB">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.MOBILE_2">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.AGE_PROOF_REQ">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.AGE_FROM_YRS">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.AGE_TO_YRS">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.LANG_DIALECT_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.CATEGORY_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.FULL_NAME">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(350 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.LIVING_STATUS_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.MARITAL_STATUS_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.INCOME_GROUP_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.AGE_PROOF_TYPE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.BLOOD_GROUP_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.CONFIRMED_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.RECORD_CREATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.RECORD_CREATED_BY">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.RECORD_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.RECORD_UPDATED_BY">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.IS_KNOWN">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.ALIAS_NAME">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.EEECOPS_ID">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(25,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.MOBILE_COUNTRY_CODE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(3,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.RESIDENCE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.FIR_NUM">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER</data>
+  <data key="d1">Foreign Key from T_FIR_REGISTRATION table</data>
+</node>
+<node id="T_PERSON_INFO.PET_ID_NEW">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(64 BYTE)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.IRAD_ACCDNT_ID">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(30 BYTE)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.IRAD_CONSUME_FLG">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(4 BYTE)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.BANK_NAME">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.BANK_ACC_NUM">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.BANK_IFSC_CODE">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(50 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.BANK_ACC_TYPE">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.FB_ID">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.WHATSAPP_NUM">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.INSTA_ID">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.TWITTER_ID">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_PERSON_INFO.LINKDIN_ID">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_COMPLAINANT_INFO">
+  <data key="d0">table</data>
+  <data key="d1">T_FIR_COMPLAINANT_INFO Table
+Captures details of complainants linked to an FIR. This table helps map individuals who initiate or are associated with the registration of an FIR.
+Fields:
+COMPL_SRNO: NUMBER(24,0), NOT NULL, PRIMARY KEY
+Purpose: Serial number uniquely identifying each complainant entry in a given FIR.
+DataType: NUMBER(24,0)
+Attributes: NOT NULL, PRIMARY KEY
+FIR_REG_NUM: NUMBER(24,0), NOT NULL
+Purpose: FIR registration number to which the complainant is linked. (Foreign key to T_FIR_REGISTRATION)
+DataType: NUMBER(24,0)
+Attributes: NOT NULL
+LANG_CD: NUMBER(10,0), NOT NULL
+Purpose: Language code of the entry (e.g., 99 = English).
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+TIME_DELAY_CD: NUMBER(10,0), NOT NULL
+Purpose: Code indicating delay between occurrence and registration of FIR (linked to master M_TIME_DELAY).
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+PERSON_CODE: NUMBER(24,0), NULLABLE
+Purpose: Foreign key reference to the person involved (linked to T_PERSON_INFO).
+DataType: NUMBER(24,0)
+Attributes: NULLABLE
+VICTIM_COMPLAINANT_CHK: CHAR(1), NULLABLE
+Purpose: Flag indicating if complainant is also a victim (Y/N).
+DataType: CHAR(1)
+Attributes: NULLABLE
+RECORD_STATUS: CHAR(4), NULLABLE
+Purpose: Status of record (e.g., C = Current, D = Deleted).
+DataType: CHAR(4)
+Attributes: NULLABLE
+RECORD_CREATED_ON: DATE, NULLABLE
+Purpose: Timestamp when the record was created.
+DataType: DATE
+Attributes: NULLABLE
+RECORD_CREATED_BY: VARCHAR2(200), NULLABLE
+Purpose: User ID or name of creator.
+DataType: VARCHAR2(200)
+Attributes: NULLABLE
+RECORD_UPDATED_ON: DATE, NULLABLE
+Purpose: Timestamp of last update.
+DataType: DATE
+Attributes: NULLABLE
+RECORD_UPDATED_BY: VARCHAR2(200), NULLABLE
+Purpose: User ID or name of the last updater.
+DataType: VARCHAR2(200)
+Attributes: NULLABLE
+Constraints:
+PK_T_FIR_CMPLNT:
+PRIMARY KEY on COMPL_SRNO
+Ensures uniqueness of each complainant record.
+FK_T_FIR_CMPLNT_T_FIR_REG:
+FOREIGN KEY on FIR_REG_NUM
+Ensures the FIR exists in T_FIR_REGISTRATION.
+FK_T_FIR_CMPLNT_T_PERSON_INFO:
+FOREIGN KEY on PERSON_CODE
+Ensures that the complainant refers to a valid person in T_PERSON_INFO.
+UK_T_FIR_COMPLAINANT_INFO:
+UNIQUE constraint (FIR_REG_NUM)
+Enforces uniqueness of complainant records in context (specific design-dependent).</data>
+</node>
+<node id="T_FIR_COMPLAINANT_INFO.FIR_REG_NUM">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">Foreign Key from T_FIR_REGISTRATION table</data>
+</node>
+<node id="T_FIR_COMPLAINANT_INFO.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_COMPLAINANT_INFO.TIME_DELAY_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_COMPLAINANT_INFO.PERSON_CODE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">Foreign Key from T_PERSON_INFO table</data>
+</node>
+<node id="T_FIR_COMPLAINANT_INFO.VICTIM_COMPLAINANT_CHK">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_COMPLAINANT_INFO.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_COMPLAINANT_INFO.RECORD_CREATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_COMPLAINANT_INFO.RECORD_CREATED_BY">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_COMPLAINANT_INFO.RECORD_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_FIR_COMPLAINANT_INFO.RECORD_UPDATED_BY">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO">
+  <data key="d0">table</data>
+  <data key="d1">T_ACCUSED_INFO Table
+Contains detailed information about the accused individuals involved in FIRs, including identification, status, arrest information, and linkage to FIRs and persons.
+Fields:
+ACCUSED_SRNO: NUMBER(24,0), NOT NULL, PRIMARY KEY
+Purpose: Serial number uniquely identifying the accused entry.
+DataType: NUMBER(24,0)
+Attributes: NOT NULL, PRIMARY KEY
+LANG_CD: NUMBER(10,0), NOT NULL
+Purpose: Language code of the entry (e.g., 99 = English).
+DataType: NUMBER(10,0)
+Attributes: NOT NULL
+FIR_REG_NUM: NUMBER(24,0), NOT NULL
+Purpose: FIR registration number associated with the accused (Foreign Key to T_FIR_REGISTRATION).
+DataType: NUMBER(24,0)
+Attributes: NOT NULL
+PERSON_CODE: NUMBER(24,0), NULLABLE
+Purpose: Person reference linked from T_PERSON_INFO.
+DataType: NUMBER(24,0)
+Attributes: NULLABLE
+ACCUSED_TYPE_FLG: CHAR(1), NOT NULL
+Purpose: Type of accused flag (Accused; Suspect ; Respondent).
+DataType: CHAR(1)
+Attributes: NOT NULL
+IS_ACCUSED_POLICE: CHAR(4), NOT NULL
+Purpose: Flag to indicate if accused is a police officer.
+DataType: CHAR(4)
+Attributes: NOT NULL
+ACC_POLICE_CD: NUMBER(25,0), NULLABLE
+Purpose: Code for accused police officer.
+DataType: NUMBER(25,0)
+Attributes: NULLABLE
+ACCUSED_PHOTO: VARCHAR2(100), NULLABLE
+Purpose: Path or identifier for accused's photo.
+DataType: VARCHAR2(100)
+Attributes: NULLABLE
+YET_TO_BE_ARRESTED: CHAR(1), NULLABLE
+Purpose: Flag indicating if accused is yet to be arrested.
+DataType: CHAR(1)
+Attributes: NULLABLE
+ACCUSED_KNOWN: CHAR(4), NULLABLE
+Purpose: Flag indicating if accused is known to the complainant.
+DataType: CHAR(4)
+Attributes: NULLABLE
+ACCUSED_SUSPECT: CHAR(4), NULLABLE
+Purpose: Flag indicating if person is a suspect.
+DataType: CHAR(4)
+Attributes: NULLABLE
+ACCUSED_STATUS_CD: NUMBER(10,0), NULLABLE - Not Used
+Purpose: Code representing status of the accused.
+DataType: NUMBER(10,0)
+Attributes: NULLABLE
+IS_JUVENILE: CHAR(1), NULLABLE - 
+Purpose: Flag indicating if accused is a juvenile.
+Juvenile: A minor, typically someone under the age of 18 (Accused whose age is less than 18)
+DataType: CHAR(1)
+Attributes: NULLABLE
+CHRGSHRT_OR_NOT: CHAR(1), NULLABLE
+Purpose: Charge sheet or Notice of Investigation flag.
+DataType: CHAR(1)
+Attributes: NULLABLE
+ACC_KNOWN_CRIMINAL: CHAR(1), NULLABLE
+Purpose: Flag indicating if accused is a known criminal.
+DataType: CHAR(1)
+Attributes: NULLABLE
+RECORD_STATUS: CHAR(1), NULLABLE
+Purpose: Record status (C = Current, D = Deleted).
+DataType: CHAR(1)
+Attributes: NULLABLE
+INTERRO_SRNO: NUMBER(24,0), NULLABLE
+Purpose: Interrogation reference serial number.
+DataType: NUMBER(24,0)
+Attributes: NULLABLE
+IS_FROM_FIR: CHAR(1), NOT NULL
+Purpose: Flag indicating if record is from FIR.
+DataType: CHAR(1)
+Attributes: NOT NULL
+ACCUSED_STATUS_UPDATED_DATE: DATE, NULLABLE
+Purpose: Date of latest accused status update.
+DataType: DATE
+Attributes: NULLABLE
+ARREST_SURREND: CHAR(1), NULLABLE
+Purpose: Flag indicating if accused surrendered or was arrested.
+DataType: CHAR(1)
+Attributes: NULLABLE
+ACCUSED_ALPHANUM: VARCHAR2(40), NULLABLE
+Purpose: Alpha-numeric identifier for accused.
+DataType: VARCHAR2(40)
+Attributes: NULLABLE
+PHOTO: BLOB, NULLABLE
+Purpose: Binary photo of the accused.
+DataType: BLOB
+Attributes: NULLABLE
+RECORD_CREATED_ON: DATE, NULLABLE
+Purpose: Date of record creation.
+DataType: DATE
+Attributes: NULLABLE
+RECORD_CREATED_BY: VARCHAR2(500), NULLABLE
+Purpose: User who created the record.
+DataType: VARCHAR2(500)
+Attributes: NULLABLE
+RECORD_UPDATED_ON: DATE, NULLABLE
+Purpose: Date of last update.
+DataType: DATE
+Attributes: NULLABLE
+RECORD_UPDATED_BY: VARCHAR2(500), NULLABLE
+Purpose: User who last updated the record.
+DataType: VARCHAR2(500)
+Attributes: NULLABLE
+RCN_NUM: VARCHAR2(22), NULLABLE
+Purpose: Regular Criminal Number reference.
+DataType: VARCHAR2(22)
+Attributes: NULLABLE
+PCN_NUM: VARCHAR2(22), NULLABLE
+Purpose: Provisional Criminal Number reference.
+DataType: VARCHAR2(22)
+Attributes: NULLABLE
+MODULE: NUMBER(15,0), NULLABLE
+Purpose: Module identifier.
+DataType: NUMBER(15,0)
+Attributes: NULLABLE
+ID_PROOF_NA: VARCHAR2(20), NULLABLE
+Purpose: ID proof not available remark.
+DataType: VARCHAR2(20)
+Attributes: NULLABLE
+IRAD_ACCDNT_ID: VARCHAR2(30), NULLABLE
+Purpose: IRAD accident reference ID.
+DataType: VARCHAR2(30)
+Attributes: NULLABLE
+IRAD_CONSUME_FLG: VARCHAR2(4), NULLABLE
+Purpose: IRAD data consumed flag.
+DataType: VARCHAR2(4)
+Attributes: NULLABLE
+Constraints:
+PK_T_ACCU_IN_ACCU_SRNO:
+PRIMARY KEY on ACCUSED_SRNO
+Ensures each accused record is uniquely identified.
+FK_ACCUSED_FIR_REG_NUM:
+FOREIGN KEY on FIR_REG_NUM
+Links the accused to a valid FIR in T_FIR_REGISTRATION.</data>
+</node>
+<node id="T_ACCUSED_INFO.ACCUSED_SRNO">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">Primary Key</data>
+</node>
+<node id="T_ACCUSED_INFO.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">99 - English - Can be considered by default</data>
+</node>
+<node id="T_ACCUSED_INFO.FIR_REG_NUM">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">Foreign Key from T_FIR_REGISTRATION table</data>
+</node>
+<node id="T_ACCUSED_INFO.PERSON_CODE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">Foreign Key from T_PERSON_INFO table</data>
+</node>
+<node id="T_ACCUSED_INFO.ACCUSED_TYPE_FLG">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 BYTE)</data>
+  <data key="d1">A- Accused, S-Suspect, R-Respondent</data>
+</node>
+<node id="T_ACCUSED_INFO.IS_ACCUSED_POLICE">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">Y or N</data>
+</node>
+<node id="T_ACCUSED_INFO.ACC_POLICE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(25,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.ACCUSED_PHOTO">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.YET_TO_BE_ARRESTED">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.ACCUSED_KNOWN">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.ACCUSED_SUSPECT">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(4 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.ACCUSED_STATUS_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.IS_JUVENILE">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">Y or N (Age less than 18)</data>
+</node>
+<node id="T_ACCUSED_INFO.CHRGSHT_OR_NOT">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.ACC_KNOWN_CRIMINAL">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.INTERRO_SRNO">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(24,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.IS_FROM_FIR">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.ACCUSED_STATUS_UPDATED_DATE">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.ARREST_SURREND">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.ACCUSED_ALPHANUM">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(40 CHAR)</data>
+  <data key="d1">A1,A2,A3 ….. (J1,J2,J3…. IN CASE OF JUVENILE)</data>
+</node>
+<node id="T_ACCUSED_INFO.PHOTO">
+  <data key="d0">column</data>
+  <data key="d2">BLOB</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.RECORD_CREATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.RECORD_CREATED_BY">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(500 BYTE)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.RECORD_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.RECORD_UPDATED_BY">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(500 BYTE)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.RCN_NUM">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(80 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.PCN_NUM">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(80 CHAR)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.MODULE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(15,0)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.ID_PROOF_NA">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(20 BYTE)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.IRAD_ACCDNT_ID">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(30 BYTE)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="T_ACCUSED_INFO.IRAD_CONSUME_FLG">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(4 BYTE)</data>
+  <data key="d1">nan</data>
+</node>
+<node id="M_PERSON_TYPES">
+  <data key="d0">table</data>
+  <data key="d1">Table containing m_person_types data.</data>
+</node>
+<node id="M_PERSON_TYPES.PERSON_TYPE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_PERSON_TYPES.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_PERSON_TYPES.PERSON_TYPE">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_PERSON_TYPES.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_PERSON_TYPES.LAST_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1"></data>
+</node>
+<node id="M_PERSON_TYPES.IS_REQ_FOR_CIS">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(1,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MINOR_HEAD">
+  <data key="d0">table</data>
+  <data key="d1">Table containing m_minor_head data.</data>
+</node>
+<node id="M_MINOR_HEAD.MINOR_HEAD_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MINOR_HEAD.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MINOR_HEAD.MAJOR_HEAD_CODE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MINOR_HEAD.MINOR_HEAD">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MINOR_HEAD.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MINOR_HEAD.LAST_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MAJOR_HEAD">
+  <data key="d0">table</data>
+  <data key="d1">Table containing m_major_head data.</data>
+</node>
+<node id="M_MAJOR_HEAD.MAJOR_HEAD_CODE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MAJOR_HEAD.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MAJOR_HEAD.MAJOR_HEAD">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MAJOR_HEAD.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MAJOR_HEAD.LAST_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION">
+  <data key="d0">table</data>
+  <data key="d1">Table containing m_section data.</data>
+</node>
+<node id="M_SECTION.SECTION_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.SECTION_CODE">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.ACT_SEC_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.SECTION">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(400 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.SHORT_DESC">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(50 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.DESCRIPTION">
+  <data key="d0">column</data>
+  <data key="d2">CLOB</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.OFFENCE">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(4000 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.PUNISHMENT">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(4000 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.ISVALID">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.ISPUNISHABLE">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.ISBAILABLE">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.ISCOGNIZABLE">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.ISGRAVE">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.AMEND_YEAR">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(4,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(1 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.LAST_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1"></data>
+</node>
+<node id="M_SECTION.PNSH_GT_7YRS">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(1 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MASTER_DATA">
+  <data key="d0">table</data>
+  <data key="d1">Table containing m_master_data data.</data>
+</node>
+<node id="M_MASTER_DATA.MASTER_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(15,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MASTER_DATA.MASTER_TYPE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MASTER_DATA.MASTER_PARENT_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MASTER_DATA.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MASTER_DATA.MASTER_VALUE">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(3200 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MASTER_DATA.IS_ACTIVE">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MASTER_DATA.CAS_MASTER_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MASTER_DATA.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_MASTER_DATA.LAST_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS">
+  <data key="d0">table</data>
+  <data key="d1">Table containing m_police_units data.</data>
+</node>
+<node id="M_POLICE_UNITS.UNIT_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.STATE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.DISTRICT_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.UNIT_NAME">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.UNIT_TYPE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.REPORTING_UNIT_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.LAST_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.LATITUDE">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.LONGITUDE">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.LOCALITY">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(80 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.STREET_ROAD_NO">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.LANDMARK_MILESTONE">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.PINCODE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.COUNTRY_CODE">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.LAND_LINE2">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(15,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.LAND_LINE3">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(15,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.FAX_NO">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.LAND_LINE1">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(15,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_POLICE_UNITS.UNIT_SHORT_FORM">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_ACT">
+  <data key="d0">table</data>
+  <data key="d1">Table containing m_act data.</data>
+</node>
+<node id="M_ACT.ACT_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_ACT.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_ACT.ACT_LONG">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(1000 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_ACT.ACT_SHORT">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_ACT.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_ACT.LAST_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1"></data>
+</node>
+<node id="M_ACT.DISPLAY_SEQ">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_ACT.AMENDMENT_YEAR">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(4,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_ACT.INGREDIENTS">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(1000 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_ACT.SUPREM_COURT_ORDER_DTLS">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(1000 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_ACT.JUDGMENT">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(1000 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_ACT.ICJS_NAT_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(38,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_STATE">
+  <data key="d0">table</data>
+  <data key="d1">Table containing m_state data.</data>
+</node>
+<node id="M_STATE.STATE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_STATE.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_STATE.STATE">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_STATE.OFFICIAL_LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_STATE.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_STATE.LAST_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1"></data>
+</node>
+<node id="M_STATE.STATE_VEH_REG_CD">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(2 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_CRIME_CLASS">
+  <data key="d0">table</data>
+  <data key="d1">Table containing m_crime_class data.</data>
+</node>
+<node id="M_CRIME_CLASS.CRIME_CLASS_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_CRIME_CLASS.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_CRIME_CLASS.CRIME_CLASS">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(150 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_CRIME_CLASS.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_CRIME_CLASS.LAST_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1"></data>
+</node>
+<node id="M_DISTRICT">
+  <data key="d0">table</data>
+  <data key="d1">Table containing m_district data.</data>
+</node>
+<node id="M_DISTRICT.DISTRICT_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_DISTRICT.LANG_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_DISTRICT.STATE_CD">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_DISTRICT.DISTRICT">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(100 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_DISTRICT.RECORD_STATUS">
+  <data key="d0">column</data>
+  <data key="d2">CHAR(1 CHAR)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_DISTRICT.LAST_UPDATED_ON">
+  <data key="d0">column</data>
+  <data key="d2">DATE</data>
+  <data key="d1"></data>
+</node>
+<node id="M_DISTRICT.DIST_SHORT_FORM">
+  <data key="d0">column</data>
+  <data key="d2">VARCHAR2(200 BYTE)</data>
+  <data key="d1"></data>
+</node>
+<node id="M_DISTRICT.SEB_FLAG">
+  <data key="d0">column</data>
+  <data key="d2">NUMBER(10,0)</data>
+  <data key="d1"></data>
+</node>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.FIR_REG_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.PETITION_ID">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.STATE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.DISTRICT_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.WARD_VILLAGE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.PS_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.FIR_SRNO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.REG_YEAR">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.REG_DT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.FIR_ACTION">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.STATUS_REASON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.GD_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.GD_ENTRY_DT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.CRIME_CLASS_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.OTH_CRIME_CLASS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.GRAVE_TYPE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.NATURE_OF_OFFENCE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.PROP_INVOLVE_OR_NOT_CHK">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.PROP_LOST_NOT_KNOWN">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.NO_ACCUSED_CHK">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.UNKNOWN_ACCUSED_CHK">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.CASE_RELATED_LICENSE_NO_CHK">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.CASE_RELATED_LICENSE_NO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IO_DISTRICT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IO_PS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.MEMO_REF_DOWRY_DTH_SCST">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.MEMO_DATE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.COMPL_REG_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.COMPLAINT_PERSON_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.COMPL_SRC">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.INFORM_TYPE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.INFORM_RECV_DT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.INFOR_RECV_DESC">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.DELAY_REASON_COMPL">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.COURT_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.SRC_COURT_NAME">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.SRC_COURT_ORDER_NO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.PERSONS_DEAD_COUNT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.SERIOUSLY_HURT_COUNT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.SIMPLY_HURT_COUNT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.NON_INJURED_COUNT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.DECEASED_PERSON_COUNT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.ANY_PROP_OF_INTEREST">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.PROPERTY_STOLEN_DETAILS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.PROPERTY_TYPE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.PROPERTY_VALUE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IS_FIR_LINKED">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.LINKED_TO_CASE_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.ACTION_TAKEN_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.ACTION_TAKEN_REASON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.TRANSFER_COURT_REF_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.TRANSFER_STATE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.TRANSFER_DSTRICT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.TRANSFER_PS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.REFUSED_SECTION_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.REFUSAL_REASON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.ASSIGNED_IO_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IS_FIR_FREEZED">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.FIR_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IS_FIR_SECRET">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.FIR_SECRET_DT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.FIR_REG_OFFICER_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.RECORD_CREATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.RECORD_CREATED_BY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.RECORD_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.RECORD_UPDATED_BY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IS_TRANSFER_AFTER_REG">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IS_TRANSFER_RE_REGISTERED">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.AFTER_REG_TRANSFER_REASON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.AFTER_REG_TRANSFER_DT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IS_ACTS_SEC_MODIFIED">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IS_MAJ_MIN_MODIFIED">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IS_ALTERATION_DONE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IS_FIR_TRANSFERED">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.FIR_STATUS_UPDATE_DT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.FIR_ISSUED_BY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.DATE_TIME_DISPATCH_TO_COURT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.INQUEST_NUMBER">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IS_ADDITIONAL_DONE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.RE_REGISTERED_FIR_REG">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.FIR_CONTENTS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.BRIEF_FACTS_LANG">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.VICTIM_FLG_CHECK">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.NO_OF_VICTIMS_ENTRD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.MAN_CNT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.WOMAN_CNT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.BOY_CNT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.GIRL_CNT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.FIR_ASSIGN_IO_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IRAD_ACCDNT_ID">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.CRIME_CLASS_CD_FIR">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.IRAD_CONSUME_FLG">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_REGISTRATION" target="T_FIR_REGISTRATION.TRANSGENDER_CNT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.FIR_ACT_SRNO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.FIR_REG_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.ACT_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.SECTION_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.READ_WITH_FLG">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.FIR_ALTER_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.RECORD_CREATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.RECORD_CREATED_BY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.RECORD_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.RECORD_UPDATED_BY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.MODULE_NAME">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.FIR_ALTERATION_SRNO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.OPERATION_FLAG">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_ACT_SECTION" target="T_FIR_ACT_SECTION.CS_FR_SRNO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.FIR_MJMN_SRNO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.FIR_REG_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.MAJOR_HEAD_CODE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.OTH_MAJOR_HEAD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.MINOR_HEAD_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.FIR_ALTER_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.RECORD_CREATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.RECORD_CREATED_BY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.RECORD_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.RECORD_UPDATED_BY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.IS_MAJOR_PRIMARY_CHK">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.FIR_ALTERATION_SRNO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_MAJOR_MINOR_HEADS" target="T_FIR_MAJOR_MINOR_HEADS.OPERATION_FLAG">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.PERSON_CODE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.PERSON_TYPE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.REG_YEAR">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.FIRST_NAME">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.MIDDLE_NAME">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.LAST_NAME">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.DOB">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.AGE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.FATHER_NAME">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.RELATION_TYPE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.OCCUPATION_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.OTH_OCCUPATION">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.GENDER_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.CASTE_TRIBE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.SUB_CASTE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.RELIGION_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.NATIONALITY_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.EDU_QUAL_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.OTH_EDU_QUALI">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.TELEPHONE_OFF">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.TELEPHONE_RESIDENCE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.MOBILE_1">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.FAX_NO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.EMAIL">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.ALTERNATIVE_EMAIL">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.INJURY_TYPE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.INJURY_CLASS_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.TYPE_OF_INJURY_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.IS_VICTIM_POLICE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.DESIGNATION_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.IS_ON_DUTY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.TYPE_OF_DUTY_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.STATE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.DISTRICT_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.PS_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.RELATIVE_NAME">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.RELATIVE_ALIAS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.YOB">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.MOBILE_2">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.AGE_PROOF_REQ">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.AGE_FROM_YRS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.AGE_TO_YRS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.LANG_DIALECT_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.CATEGORY_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.FULL_NAME">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.LIVING_STATUS_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.MARITAL_STATUS_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.INCOME_GROUP_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.AGE_PROOF_TYPE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.BLOOD_GROUP_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.CONFIRMED_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.RECORD_CREATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.RECORD_CREATED_BY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.RECORD_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.RECORD_UPDATED_BY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.IS_KNOWN">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.ALIAS_NAME">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.EEECOPS_ID">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.MOBILE_COUNTRY_CODE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.RESIDENCE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.FIR_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.PET_ID_NEW">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.IRAD_ACCDNT_ID">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.IRAD_CONSUME_FLG">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.BANK_NAME">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.BANK_ACC_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.BANK_IFSC_CODE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.BANK_ACC_TYPE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.FB_ID">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.WHATSAPP_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.INSTA_ID">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.TWITTER_ID">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_PERSON_INFO" target="T_PERSON_INFO.LINKDIN_ID">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_COMPLAINANT_INFO" target="T_FIR_COMPLAINANT_INFO.FIR_REG_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_COMPLAINANT_INFO" target="T_FIR_COMPLAINANT_INFO.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_COMPLAINANT_INFO" target="T_FIR_COMPLAINANT_INFO.TIME_DELAY_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_COMPLAINANT_INFO" target="T_FIR_COMPLAINANT_INFO.PERSON_CODE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_COMPLAINANT_INFO" target="T_FIR_COMPLAINANT_INFO.VICTIM_COMPLAINANT_CHK">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_COMPLAINANT_INFO" target="T_FIR_COMPLAINANT_INFO.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_COMPLAINANT_INFO" target="T_FIR_COMPLAINANT_INFO.RECORD_CREATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_COMPLAINANT_INFO" target="T_FIR_COMPLAINANT_INFO.RECORD_CREATED_BY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_COMPLAINANT_INFO" target="T_FIR_COMPLAINANT_INFO.RECORD_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_FIR_COMPLAINANT_INFO" target="T_FIR_COMPLAINANT_INFO.RECORD_UPDATED_BY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.ACCUSED_SRNO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.FIR_REG_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.PERSON_CODE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.ACCUSED_TYPE_FLG">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.IS_ACCUSED_POLICE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.ACC_POLICE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.ACCUSED_PHOTO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.YET_TO_BE_ARRESTED">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.ACCUSED_KNOWN">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.ACCUSED_SUSPECT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.ACCUSED_STATUS_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.IS_JUVENILE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.CHRGSHT_OR_NOT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.ACC_KNOWN_CRIMINAL">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.INTERRO_SRNO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.IS_FROM_FIR">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.ACCUSED_STATUS_UPDATED_DATE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.ARREST_SURREND">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.ACCUSED_ALPHANUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.PHOTO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.RECORD_CREATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.RECORD_CREATED_BY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.RECORD_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.RECORD_UPDATED_BY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.RCN_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.PCN_NUM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.MODULE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.ID_PROOF_NA">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.IRAD_ACCDNT_ID">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="T_ACCUSED_INFO" target="T_ACCUSED_INFO.IRAD_CONSUME_FLG">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_PERSON_TYPES" target="M_PERSON_TYPES.PERSON_TYPE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_PERSON_TYPES" target="M_PERSON_TYPES.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_PERSON_TYPES" target="M_PERSON_TYPES.PERSON_TYPE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_PERSON_TYPES" target="M_PERSON_TYPES.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_PERSON_TYPES" target="M_PERSON_TYPES.LAST_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_PERSON_TYPES" target="M_PERSON_TYPES.IS_REQ_FOR_CIS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MINOR_HEAD" target="M_MINOR_HEAD.MINOR_HEAD_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MINOR_HEAD" target="M_MINOR_HEAD.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MINOR_HEAD" target="M_MINOR_HEAD.MAJOR_HEAD_CODE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MINOR_HEAD" target="M_MINOR_HEAD.MINOR_HEAD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MINOR_HEAD" target="M_MINOR_HEAD.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MINOR_HEAD" target="M_MINOR_HEAD.LAST_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MAJOR_HEAD" target="M_MAJOR_HEAD.MAJOR_HEAD_CODE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MAJOR_HEAD" target="M_MAJOR_HEAD.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MAJOR_HEAD" target="M_MAJOR_HEAD.MAJOR_HEAD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MAJOR_HEAD" target="M_MAJOR_HEAD.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MAJOR_HEAD" target="M_MAJOR_HEAD.LAST_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.SECTION_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.SECTION_CODE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.ACT_SEC_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.SECTION">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.SHORT_DESC">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.DESCRIPTION">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.OFFENCE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.PUNISHMENT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.ISVALID">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.ISPUNISHABLE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.ISBAILABLE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.ISCOGNIZABLE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.ISGRAVE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.AMEND_YEAR">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.LAST_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_SECTION" target="M_SECTION.PNSH_GT_7YRS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MASTER_DATA" target="M_MASTER_DATA.MASTER_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MASTER_DATA" target="M_MASTER_DATA.MASTER_TYPE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MASTER_DATA" target="M_MASTER_DATA.MASTER_PARENT_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MASTER_DATA" target="M_MASTER_DATA.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MASTER_DATA" target="M_MASTER_DATA.MASTER_VALUE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MASTER_DATA" target="M_MASTER_DATA.IS_ACTIVE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MASTER_DATA" target="M_MASTER_DATA.CAS_MASTER_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MASTER_DATA" target="M_MASTER_DATA.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_MASTER_DATA" target="M_MASTER_DATA.LAST_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.UNIT_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.STATE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.DISTRICT_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.UNIT_NAME">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.UNIT_TYPE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.REPORTING_UNIT_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.LAST_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.LATITUDE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.LONGITUDE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.LOCALITY">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.STREET_ROAD_NO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.LANDMARK_MILESTONE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.PINCODE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.COUNTRY_CODE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.LAND_LINE2">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.LAND_LINE3">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.FAX_NO">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.LAND_LINE1">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_POLICE_UNITS" target="M_POLICE_UNITS.UNIT_SHORT_FORM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_ACT" target="M_ACT.ACT_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_ACT" target="M_ACT.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_ACT" target="M_ACT.ACT_LONG">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_ACT" target="M_ACT.ACT_SHORT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_ACT" target="M_ACT.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_ACT" target="M_ACT.LAST_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_ACT" target="M_ACT.DISPLAY_SEQ">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_ACT" target="M_ACT.AMENDMENT_YEAR">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_ACT" target="M_ACT.INGREDIENTS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_ACT" target="M_ACT.SUPREM_COURT_ORDER_DTLS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_ACT" target="M_ACT.JUDGMENT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_ACT" target="M_ACT.ICJS_NAT_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_STATE" target="M_STATE.STATE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_STATE" target="M_STATE.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_STATE" target="M_STATE.STATE">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_STATE" target="M_STATE.OFFICIAL_LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_STATE" target="M_STATE.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_STATE" target="M_STATE.LAST_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_STATE" target="M_STATE.STATE_VEH_REG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_CRIME_CLASS" target="M_CRIME_CLASS.CRIME_CLASS_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_CRIME_CLASS" target="M_CRIME_CLASS.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_CRIME_CLASS" target="M_CRIME_CLASS.CRIME_CLASS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_CRIME_CLASS" target="M_CRIME_CLASS.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_CRIME_CLASS" target="M_CRIME_CLASS.LAST_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_DISTRICT" target="M_DISTRICT.DISTRICT_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_DISTRICT" target="M_DISTRICT.LANG_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_DISTRICT" target="M_DISTRICT.STATE_CD">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_DISTRICT" target="M_DISTRICT.DISTRICT">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_DISTRICT" target="M_DISTRICT.RECORD_STATUS">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_DISTRICT" target="M_DISTRICT.LAST_UPDATED_ON">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_DISTRICT" target="M_DISTRICT.DIST_SHORT_FORM">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+<edge source="M_DISTRICT" target="M_DISTRICT.SEB_FLAG">
+  <data key="d3">HAS_COLUMN</data>
+</edge>
+</graph></graphml>

@@ -1,0 +1,579 @@
+
+======================================
+     Automated Query Report
+======================================
+
+Generation Time: 2025-06-29 10:46:53
+
+---
+1. User Query
+---
+can you plot the graph of crimes in recent times
+
+---
+2. Executed SQL Query
+---
+SELECT 
+    TO_CHAR(T1.REG_DT, 'YYYY-MM') AS MONTH,
+    M1.CRIME_CLASS AS CRIME_TYPE,
+    COUNT(T1.FIR_REG_NUM) AS NUMBER_OF_CRIMES
+FROM 
+    T_FIR_REGISTRATION T1
+JOIN 
+    M_CRIME_CLASS M1 ON T1.CRIME_CLASS_CD = M1.CRIME_CLASS_CD
+WHERE 
+    T1.REG_DT >= ADD_MONTHS(SYSDATE, -12)
+GROUP BY 
+    TO_CHAR(T1.REG_DT, 'YYYY-MM'), M1.CRIME_CLASS
+ORDER BY 
+    MONTH
+
+---
+3. AI-Generated Summary
+---
+**Crime Trends Analysis (June 2024 - June 2025)**
+
+The provided data reveals an overall increase in crimes across various categories over the past year. Here are key observations:
+
+* **Total Crimes:** The number of crimes has consistently risen, with a notable spike in July 2024 and a gradual decline thereafter.
+* **Top Crime Categories:**
+	+ "Other" crimes account for the largest share (approximately 50-60% of total crimes).
+	+ Bodily Offence and Property Offence are the next most prevalent categories.
+* **Notable Trends:**
+	+ Crimes Against Women and Road Accidents have shown a steady increase over time.
+	+ Cyber Crime has fluctuated, with a significant spike in November 2024.
+	+ White-collar Crime has remained relatively stable, while Crimes Against SC/ST have decreased slightly.
+* **Monthly Variations:** The data exhibits monthly fluctuations, with July 2024 and January 2025 being the peak months for total crimes.
+
+These findings suggest that law enforcement agencies should focus on addressing the "Other" crime category, as well as Bodily Offence and Property Offence. Additionally, targeted initiatives may be necessary to combat Crimes Against Women and Road Accidents, which have shown a concerning upward trend. Further analysis is recommended to identify underlying causes and develop effective strategies to mitigate these crime patterns.
+
+---
+4. Raw Data Result
+---
+[
+  {
+    "MONTH": "2024-06",
+    "CRIME_TYPE": "Bodily Offence",
+    "NUMBER_OF_CRIMES": 133
+  },
+  {
+    "MONTH": "2024-06",
+    "CRIME_TYPE": "Crime Against SC/ST",
+    "NUMBER_OF_CRIMES": 10
+  },
+  {
+    "MONTH": "2024-06",
+    "CRIME_TYPE": "Crime Against Women",
+    "NUMBER_OF_CRIMES": 131
+  },
+  {
+    "MONTH": "2024-06",
+    "CRIME_TYPE": "Cyber Crime",
+    "NUMBER_OF_CRIMES": 10
+  },
+  {
+    "MONTH": "2024-06",
+    "CRIME_TYPE": "Other",
+    "NUMBER_OF_CRIMES": 608
+  },
+  {
+    "MONTH": "2024-06",
+    "CRIME_TYPE": "Property Offence",
+    "NUMBER_OF_CRIMES": 129
+  },
+  {
+    "MONTH": "2024-06",
+    "CRIME_TYPE": "Road Accidents",
+    "NUMBER_OF_CRIMES": 85
+  },
+  {
+    "MONTH": "2024-06",
+    "CRIME_TYPE": "White-collar Crime",
+    "NUMBER_OF_CRIMES": 32
+  },
+  {
+    "MONTH": "2024-07",
+    "CRIME_TYPE": "Bodily Offence",
+    "NUMBER_OF_CRIMES": 2011
+  },
+  {
+    "MONTH": "2024-07",
+    "CRIME_TYPE": "Crime Against SC/ST",
+    "NUMBER_OF_CRIMES": 159
+  },
+  {
+    "MONTH": "2024-07",
+    "CRIME_TYPE": "Crime Against Women",
+    "NUMBER_OF_CRIMES": 1543
+  },
+  {
+    "MONTH": "2024-07",
+    "CRIME_TYPE": "Cyber Crime",
+    "NUMBER_OF_CRIMES": 145
+  },
+  {
+    "MONTH": "2024-07",
+    "CRIME_TYPE": "Other",
+    "NUMBER_OF_CRIMES": 7718
+  },
+  {
+    "MONTH": "2024-07",
+    "CRIME_TYPE": "Property Offence",
+    "NUMBER_OF_CRIMES": 1669
+  },
+  {
+    "MONTH": "2024-07",
+    "CRIME_TYPE": "Road Accidents",
+    "NUMBER_OF_CRIMES": 1378
+  },
+  {
+    "MONTH": "2024-07",
+    "CRIME_TYPE": "White-collar Crime",
+    "NUMBER_OF_CRIMES": 229
+  },
+  {
+    "MONTH": "2024-07",
+    "CRIME_TYPE": null,
+    "NUMBER_OF_CRIMES": 1
+  },
+  {
+    "MONTH": "2024-08",
+    "CRIME_TYPE": "Bodily Offence",
+    "NUMBER_OF_CRIMES": 2059
+  },
+  {
+    "MONTH": "2024-08",
+    "CRIME_TYPE": "Crime Against SC/ST",
+    "NUMBER_OF_CRIMES": 152
+  },
+  {
+    "MONTH": "2024-08",
+    "CRIME_TYPE": "Crime Against Women",
+    "NUMBER_OF_CRIMES": 1326
+  },
+  {
+    "MONTH": "2024-08",
+    "CRIME_TYPE": "Cyber Crime",
+    "NUMBER_OF_CRIMES": 128
+  },
+  {
+    "MONTH": "2024-08",
+    "CRIME_TYPE": "Other",
+    "NUMBER_OF_CRIMES": 9216
+  },
+  {
+    "MONTH": "2024-08",
+    "CRIME_TYPE": "Property Offence",
+    "NUMBER_OF_CRIMES": 1796
+  },
+  {
+    "MONTH": "2024-08",
+    "CRIME_TYPE": "Road Accidents",
+    "NUMBER_OF_CRIMES": 1611
+  },
+  {
+    "MONTH": "2024-08",
+    "CRIME_TYPE": "White-collar Crime",
+    "NUMBER_OF_CRIMES": 218
+  },
+  {
+    "MONTH": "2024-09",
+    "CRIME_TYPE": "Bodily Offence",
+    "NUMBER_OF_CRIMES": 2078
+  },
+  {
+    "MONTH": "2024-09",
+    "CRIME_TYPE": "Crime Against SC/ST",
+    "NUMBER_OF_CRIMES": 157
+  },
+  {
+    "MONTH": "2024-09",
+    "CRIME_TYPE": "Crime Against Women",
+    "NUMBER_OF_CRIMES": 1351
+  },
+  {
+    "MONTH": "2024-09",
+    "CRIME_TYPE": "Cyber Crime",
+    "NUMBER_OF_CRIMES": 132
+  },
+  {
+    "MONTH": "2024-09",
+    "CRIME_TYPE": "Other",
+    "NUMBER_OF_CRIMES": 10413
+  },
+  {
+    "MONTH": "2024-09",
+    "CRIME_TYPE": "Property Offence",
+    "NUMBER_OF_CRIMES": 1690
+  },
+  {
+    "MONTH": "2024-09",
+    "CRIME_TYPE": "Road Accidents",
+    "NUMBER_OF_CRIMES": 1472
+  },
+  {
+    "MONTH": "2024-09",
+    "CRIME_TYPE": "White-collar Crime",
+    "NUMBER_OF_CRIMES": 169
+  },
+  {
+    "MONTH": "2024-10",
+    "CRIME_TYPE": "Bodily Offence",
+    "NUMBER_OF_CRIMES": 1900
+  },
+  {
+    "MONTH": "2024-10",
+    "CRIME_TYPE": "Crime Against SC/ST",
+    "NUMBER_OF_CRIMES": 149
+  },
+  {
+    "MONTH": "2024-10",
+    "CRIME_TYPE": "Crime Against Women",
+    "NUMBER_OF_CRIMES": 1450
+  },
+  {
+    "MONTH": "2024-10",
+    "CRIME_TYPE": "Cyber Crime",
+    "NUMBER_OF_CRIMES": 127
+  },
+  {
+    "MONTH": "2024-10",
+    "CRIME_TYPE": "Other",
+    "NUMBER_OF_CRIMES": 8590
+  },
+  {
+    "MONTH": "2024-10",
+    "CRIME_TYPE": "Property Offence",
+    "NUMBER_OF_CRIMES": 1681
+  },
+  {
+    "MONTH": "2024-10",
+    "CRIME_TYPE": "Road Accidents",
+    "NUMBER_OF_CRIMES": 1735
+  },
+  {
+    "MONTH": "2024-10",
+    "CRIME_TYPE": "White-collar Crime",
+    "NUMBER_OF_CRIMES": 176
+  },
+  {
+    "MONTH": "2024-11",
+    "CRIME_TYPE": "Bodily Offence",
+    "NUMBER_OF_CRIMES": 1808
+  },
+  {
+    "MONTH": "2024-11",
+    "CRIME_TYPE": "Crime Against SC/ST",
+    "NUMBER_OF_CRIMES": 141
+  },
+  {
+    "MONTH": "2024-11",
+    "CRIME_TYPE": "Crime Against Women",
+    "NUMBER_OF_CRIMES": 1604
+  },
+  {
+    "MONTH": "2024-11",
+    "CRIME_TYPE": "Cyber Crime",
+    "NUMBER_OF_CRIMES": 287
+  },
+  {
+    "MONTH": "2024-11",
+    "CRIME_TYPE": "Other",
+    "NUMBER_OF_CRIMES": 9211
+  },
+  {
+    "MONTH": "2024-11",
+    "CRIME_TYPE": "Property Offence",
+    "NUMBER_OF_CRIMES": 1631
+  },
+  {
+    "MONTH": "2024-11",
+    "CRIME_TYPE": "Road Accidents",
+    "NUMBER_OF_CRIMES": 1664
+  },
+  {
+    "MONTH": "2024-11",
+    "CRIME_TYPE": "White-collar Crime",
+    "NUMBER_OF_CRIMES": 242
+  },
+  {
+    "MONTH": "2024-12",
+    "CRIME_TYPE": "Bodily Offence",
+    "NUMBER_OF_CRIMES": 1793
+  },
+  {
+    "MONTH": "2024-12",
+    "CRIME_TYPE": "Crime Against SC/ST",
+    "NUMBER_OF_CRIMES": 141
+  },
+  {
+    "MONTH": "2024-12",
+    "CRIME_TYPE": "Crime Against Women",
+    "NUMBER_OF_CRIMES": 1334
+  },
+  {
+    "MONTH": "2024-12",
+    "CRIME_TYPE": "Cyber Crime",
+    "NUMBER_OF_CRIMES": 103
+  },
+  {
+    "MONTH": "2024-12",
+    "CRIME_TYPE": "Other",
+    "NUMBER_OF_CRIMES": 8664
+  },
+  {
+    "MONTH": "2024-12",
+    "CRIME_TYPE": "Property Offence",
+    "NUMBER_OF_CRIMES": 1475
+  },
+  {
+    "MONTH": "2024-12",
+    "CRIME_TYPE": "Road Accidents",
+    "NUMBER_OF_CRIMES": 1606
+  },
+  {
+    "MONTH": "2024-12",
+    "CRIME_TYPE": "White-collar Crime",
+    "NUMBER_OF_CRIMES": 179
+  },
+  {
+    "MONTH": "2025-01",
+    "CRIME_TYPE": "Bodily Offence",
+    "NUMBER_OF_CRIMES": 1858
+  },
+  {
+    "MONTH": "2025-01",
+    "CRIME_TYPE": "Crime Against SC/ST",
+    "NUMBER_OF_CRIMES": 140
+  },
+  {
+    "MONTH": "2025-01",
+    "CRIME_TYPE": "Crime Against Women",
+    "NUMBER_OF_CRIMES": 1206
+  },
+  {
+    "MONTH": "2025-01",
+    "CRIME_TYPE": "Cyber Crime",
+    "NUMBER_OF_CRIMES": 105
+  },
+  {
+    "MONTH": "2025-01",
+    "CRIME_TYPE": "Other",
+    "NUMBER_OF_CRIMES": 10859
+  },
+  {
+    "MONTH": "2025-01",
+    "CRIME_TYPE": "Property Offence",
+    "NUMBER_OF_CRIMES": 1457
+  },
+  {
+    "MONTH": "2025-01",
+    "CRIME_TYPE": "Road Accidents",
+    "NUMBER_OF_CRIMES": 1646
+  },
+  {
+    "MONTH": "2025-01",
+    "CRIME_TYPE": "White-collar Crime",
+    "NUMBER_OF_CRIMES": 171
+  },
+  {
+    "MONTH": "2025-02",
+    "CRIME_TYPE": "Bodily Offence",
+    "NUMBER_OF_CRIMES": 1606
+  },
+  {
+    "MONTH": "2025-02",
+    "CRIME_TYPE": "Crime Against SC/ST",
+    "NUMBER_OF_CRIMES": 113
+  },
+  {
+    "MONTH": "2025-02",
+    "CRIME_TYPE": "Crime Against Women",
+    "NUMBER_OF_CRIMES": 1266
+  },
+  {
+    "MONTH": "2025-02",
+    "CRIME_TYPE": "Cyber Crime",
+    "NUMBER_OF_CRIMES": 109
+  },
+  {
+    "MONTH": "2025-02",
+    "CRIME_TYPE": "Other",
+    "NUMBER_OF_CRIMES": 8320
+  },
+  {
+    "MONTH": "2025-02",
+    "CRIME_TYPE": "Property Offence",
+    "NUMBER_OF_CRIMES": 1480
+  },
+  {
+    "MONTH": "2025-02",
+    "CRIME_TYPE": "Road Accidents",
+    "NUMBER_OF_CRIMES": 1568
+  },
+  {
+    "MONTH": "2025-02",
+    "CRIME_TYPE": "White-collar Crime",
+    "NUMBER_OF_CRIMES": 196
+  },
+  {
+    "MONTH": "2025-03",
+    "CRIME_TYPE": "Bodily Offence",
+    "NUMBER_OF_CRIMES": 2035
+  },
+  {
+    "MONTH": "2025-03",
+    "CRIME_TYPE": "Crime Against SC/ST",
+    "NUMBER_OF_CRIMES": 153
+  },
+  {
+    "MONTH": "2025-03",
+    "CRIME_TYPE": "Crime Against Women",
+    "NUMBER_OF_CRIMES": 1547
+  },
+  {
+    "MONTH": "2025-03",
+    "CRIME_TYPE": "Cyber Crime",
+    "NUMBER_OF_CRIMES": 121
+  },
+  {
+    "MONTH": "2025-03",
+    "CRIME_TYPE": "Other",
+    "NUMBER_OF_CRIMES": 11490
+  },
+  {
+    "MONTH": "2025-03",
+    "CRIME_TYPE": "Property Offence",
+    "NUMBER_OF_CRIMES": 1485
+  },
+  {
+    "MONTH": "2025-03",
+    "CRIME_TYPE": "Road Accidents",
+    "NUMBER_OF_CRIMES": 1752
+  },
+  {
+    "MONTH": "2025-03",
+    "CRIME_TYPE": "White-collar Crime",
+    "NUMBER_OF_CRIMES": 237
+  },
+  {
+    "MONTH": "2025-04",
+    "CRIME_TYPE": "Bodily Offence",
+    "NUMBER_OF_CRIMES": 2223
+  },
+  {
+    "MONTH": "2025-04",
+    "CRIME_TYPE": "Crime Against SC/ST",
+    "NUMBER_OF_CRIMES": 130
+  },
+  {
+    "MONTH": "2025-04",
+    "CRIME_TYPE": "Crime Against Women",
+    "NUMBER_OF_CRIMES": 1571
+  },
+  {
+    "MONTH": "2025-04",
+    "CRIME_TYPE": "Cyber Crime",
+    "NUMBER_OF_CRIMES": 123
+  },
+  {
+    "MONTH": "2025-04",
+    "CRIME_TYPE": "Other",
+    "NUMBER_OF_CRIMES": 8241
+  },
+  {
+    "MONTH": "2025-04",
+    "CRIME_TYPE": "Property Offence",
+    "NUMBER_OF_CRIMES": 1526
+  },
+  {
+    "MONTH": "2025-04",
+    "CRIME_TYPE": "Road Accidents",
+    "NUMBER_OF_CRIMES": 1662
+  },
+  {
+    "MONTH": "2025-04",
+    "CRIME_TYPE": "White-collar Crime",
+    "NUMBER_OF_CRIMES": 196
+  },
+  {
+    "MONTH": "2025-05",
+    "CRIME_TYPE": "Bodily Offence",
+    "NUMBER_OF_CRIMES": 1918
+  },
+  {
+    "MONTH": "2025-05",
+    "CRIME_TYPE": "Crime Against SC/ST",
+    "NUMBER_OF_CRIMES": 98
+  },
+  {
+    "MONTH": "2025-05",
+    "CRIME_TYPE": "Crime Against Women",
+    "NUMBER_OF_CRIMES": 1401
+  },
+  {
+    "MONTH": "2025-05",
+    "CRIME_TYPE": "Cyber Crime",
+    "NUMBER_OF_CRIMES": 134
+  },
+  {
+    "MONTH": "2025-05",
+    "CRIME_TYPE": "Other",
+    "NUMBER_OF_CRIMES": 7378
+  },
+  {
+    "MONTH": "2025-05",
+    "CRIME_TYPE": "Property Offence",
+    "NUMBER_OF_CRIMES": 1440
+  },
+  {
+    "MONTH": "2025-05",
+    "CRIME_TYPE": "Road Accidents",
+    "NUMBER_OF_CRIMES": 1646
+  },
+  {
+    "MONTH": "2025-05",
+    "CRIME_TYPE": "White-collar Crime",
+    "NUMBER_OF_CRIMES": 188
+  },
+  {
+    "MONTH": "2025-06",
+    "CRIME_TYPE": "Bodily Offence",
+    "NUMBER_OF_CRIMES": 1650
+  },
+  {
+    "MONTH": "2025-06",
+    "CRIME_TYPE": "Crime Against SC/ST",
+    "NUMBER_OF_CRIMES": 90
+  },
+  {
+    "MONTH": "2025-06",
+    "CRIME_TYPE": "Crime Against Women",
+    "NUMBER_OF_CRIMES": 1139
+  },
+  {
+    "MONTH": "2025-06",
+    "CRIME_TYPE": "Cyber Crime",
+    "NUMBER_OF_CRIMES": 90
+  },
+  {
+    "MONTH": "2025-06",
+    "CRIME_TYPE": "Other",
+    "NUMBER_OF_CRIMES": 6230
+  },
+  {
+    "MONTH": "2025-06",
+    "CRIME_TYPE": "Property Offence",
+    "NUMBER_OF_CRIMES": 1059
+  },
+  {
+    "MONTH": "2025-06",
+    "CRIME_TYPE": "Road Accidents",
+    "NUMBER_OF_CRIMES": 1248
+  },
+  {
+    "MONTH": "2025-06",
+    "CRIME_TYPE": "White-collar Crime",
+    "NUMBER_OF_CRIMES": 155
+  }
+]

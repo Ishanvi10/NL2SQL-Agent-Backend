@@ -1,0 +1,82 @@
+
+======================================
+     Automated Query Report
+======================================
+
+Generation Time: 2025-06-29 10:25:32
+
+---
+1. User Query
+---
+can you create a report about the trending cases in recent times in descending order
+
+---
+2. Executed SQL Query
+---
+SELECT 
+  T1.CRIME_CLASS,
+  COUNT(T2.FIR_REG_NUM) AS NUMBER_OF_CASES
+FROM 
+  M_CRIME_CLASS T1
+  JOIN T_FIR_REGISTRATION T2 ON T1.CRIME_CLASS_CD = T2.CRIME_CLASS_CD
+WHERE 
+  T2.REG_DT >= ADD_MONTHS(SYSDATE, -6)
+GROUP BY 
+  T1.CRIME_CLASS
+ORDER BY 
+  NUMBER_OF_CASES DESC
+
+---
+3. AI-Generated Summary
+---
+**Trending Cases Report**
+
+Based on recent data, the top trending cases in descending order are:
+
+1. **Other**: 53,213 cases
+2. **Bodily Offence**: 11,473 cases
+3. **Road Accidents**: 9,661 cases
+4. **Property Offence**: 8,558 cases
+5. **Crime Against Women**: 8,241 cases
+
+These five categories account for the majority of recent cases, with "Other" being the most prominent. The remaining categories, including White-collar Crime, Crime Against SC/ST, and Cyber Crime, have significantly lower case numbers.
+
+**Key Insight**: The high number of "Other" cases suggests a need for further categorization or investigation to understand the underlying trends and patterns.
+
+---
+4. Raw Data Result
+---
+[
+  {
+    "CRIME_CLASS": "Other",
+    "NUMBER_OF_CASES": 53213
+  },
+  {
+    "CRIME_CLASS": "Bodily Offence",
+    "NUMBER_OF_CASES": 11473
+  },
+  {
+    "CRIME_CLASS": "Road Accidents",
+    "NUMBER_OF_CASES": 9661
+  },
+  {
+    "CRIME_CLASS": "Property Offence",
+    "NUMBER_OF_CASES": 8558
+  },
+  {
+    "CRIME_CLASS": "Crime Against Women",
+    "NUMBER_OF_CASES": 8241
+  },
+  {
+    "CRIME_CLASS": "White-collar Crime",
+    "NUMBER_OF_CASES": 1153
+  },
+  {
+    "CRIME_CLASS": "Crime Against SC/ST",
+    "NUMBER_OF_CASES": 737
+  },
+  {
+    "CRIME_CLASS": "Cyber Crime",
+    "NUMBER_OF_CASES": 693
+  }
+]

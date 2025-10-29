@@ -1,0 +1,4833 @@
+
+======================================
+     Automated Query Report
+======================================
+
+Generation Time: 2025-06-29 12:40:01
+
+---
+1. User Query
+---
+District wise police stations and total cases registered in those police stations in the year 2025 generate a table output
+
+---
+2. Executed SQL Query
+---
+SELECT 
+    M_DISTRICT.DISTRICT, 
+    M_POLICE_UNITS.UNIT_NAME AS POLICE_STATION, 
+    COUNT(T_FIR_REGISTRATION.FIR_REG_NUM) AS TOTAL_CASES_REGISTERED
+FROM 
+    T_FIR_REGISTRATION
+INNER JOIN 
+    M_DISTRICT ON T_FIR_REGISTRATION.DISTRICT_CD = M_DISTRICT.DISTRICT_CD
+INNER JOIN 
+    M_POLICE_UNITS ON T_FIR_REGISTRATION.PS_CD = M_POLICE_UNITS.UNIT_CD
+WHERE 
+    TO_CHAR(T_FIR_REGISTRATION.REG_DT, 'YYYY') = '2025'
+GROUP BY 
+    M_DISTRICT.DISTRICT, M_POLICE_UNITS.UNIT_NAME
+ORDER BY 
+    M_DISTRICT.DISTRICT, M_POLICE_UNITS.UNIT_NAME
+
+---
+3. AI-Generated Summary
+---
+**Crime Statistics Summary**
+
+The provided data presents crime statistics across various districts and police stations in a region. The dataset comprises a total of 156 entries, each representing a police station, with the number of registered cases (TOTAL_CASES_REGISTERED) ranging from 6 to 414.
+
+**Key Observations:**
+
+1. **Highest Crime Rates:** The top three police stations with the highest number of registered cases are Pulivendula (414), Jammalamadugu (365), and Proddatur Rural (241).
+2. **District-wise Distribution:** YSR district has the most police stations (34) with a significant range of crime rates, while West Godavari and Vizianagaram districts have relatively fewer police stations (22 and 18, respectively).
+3. **Lowest Crime Rates:** The police stations with the lowest number of registered cases are Mahila UPS, Kadapa (6), RK Valley (25), and Vangara (26).
+
+**Recommendations:**
+
+1. **Targeted Interventions:** Focus on high-crime areas like Pulivendula and Jammalamadugu to implement targeted interventions and allocate resources effectively.
+2. **Resource Allocation:** Consider allocating more resources to districts with a higher number of police stations, such as YSR, to address the varying crime rates.
+3. **Further Analysis:** Conduct in-depth analysis to identify underlying causes of high crime rates in specific areas and develop strategies to mitigate them.
+
+This summary provides an overview of the crime statistics, highlighting key trends and observations. Further analysis and research can help inform evidence-based decisions to address crime and improve public safety in the region.
+
+---
+4. Raw Data Result
+---
+[
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Addateegala",
+    "TOTAL_CASES_REGISTERED": 33
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Anantagiri",
+    "TOTAL_CASES_REGISTERED": 24
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Annavaram",
+    "TOTAL_CASES_REGISTERED": 8
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Araku",
+    "TOTAL_CASES_REGISTERED": 39
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Chinthapalli",
+    "TOTAL_CASES_REGISTERED": 25
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Chintoor",
+    "TOTAL_CASES_REGISTERED": 40
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Devipatnam",
+    "TOTAL_CASES_REGISTERED": 38
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Donkarai",
+    "TOTAL_CASES_REGISTERED": 6
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Dumbriguda",
+    "TOTAL_CASES_REGISTERED": 16
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Dutcherthi",
+    "TOTAL_CASES_REGISTERED": 12
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Gangaraju Madugula(G.Madugula)",
+    "TOTAL_CASES_REGISTERED": 25
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Gangavaram",
+    "TOTAL_CASES_REGISTERED": 56
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Gudemkothaveedi (G.K.Veedhi)",
+    "TOTAL_CASES_REGISTERED": 12
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Gurthedu",
+    "TOTAL_CASES_REGISTERED": 4
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Hukumpeta",
+    "TOTAL_CASES_REGISTERED": 33
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Jaddangi",
+    "TOTAL_CASES_REGISTERED": 23
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Koyyuru",
+    "TOTAL_CASES_REGISTERED": 26
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Kunavaram",
+    "TOTAL_CASES_REGISTERED": 23
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Mampa",
+    "TOTAL_CASES_REGISTERED": 7
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Maredumilli",
+    "TOTAL_CASES_REGISTERED": 36
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Moothugudem",
+    "TOTAL_CASES_REGISTERED": 17
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Munchingiput",
+    "TOTAL_CASES_REGISTERED": 36
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Paderu",
+    "TOTAL_CASES_REGISTERED": 46
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Pedabayalu",
+    "TOTAL_CASES_REGISTERED": 27
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Rajavommangi",
+    "TOTAL_CASES_REGISTERED": 23
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Rampachodavaram",
+    "TOTAL_CASES_REGISTERED": 67
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Sileru",
+    "TOTAL_CASES_REGISTERED": 9
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Vara Ramachandrapuram",
+    "TOTAL_CASES_REGISTERED": 27
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Y. Ramavaram",
+    "TOTAL_CASES_REGISTERED": 19
+  },
+  {
+    "DISTRICT": "Alluri Sitharama Raju",
+    "POLICE_STATION": "Yetapaka",
+    "TOTAL_CASES_REGISTERED": 40
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "A.Koduru",
+    "TOTAL_CASES_REGISTERED": 46
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Anakapalli Rural",
+    "TOTAL_CASES_REGISTERED": 124
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Anakapalli Town",
+    "TOTAL_CASES_REGISTERED": 141
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Anakapalli Traffic",
+    "TOTAL_CASES_REGISTERED": 45
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Atchutapuram",
+    "TOTAL_CASES_REGISTERED": 120
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Butchiyyapeta",
+    "TOTAL_CASES_REGISTERED": 78
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Cheedikada",
+    "TOTAL_CASES_REGISTERED": 56
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Chodavaram",
+    "TOTAL_CASES_REGISTERED": 123
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Devarapalli",
+    "TOTAL_CASES_REGISTERED": 82
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Golugonda",
+    "TOTAL_CASES_REGISTERED": 55
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "K.D.Peta",
+    "TOTAL_CASES_REGISTERED": 46
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "K.Kotapadu",
+    "TOTAL_CASES_REGISTERED": 40
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Kasimkota",
+    "TOTAL_CASES_REGISTERED": 125
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Kotavurtla",
+    "TOTAL_CASES_REGISTERED": 56
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Kothakota",
+    "TOTAL_CASES_REGISTERED": 43
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Mahila UPS, Anakapalli",
+    "TOTAL_CASES_REGISTERED": 37
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Makavarapalem",
+    "TOTAL_CASES_REGISTERED": 77
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Munagapaka",
+    "TOTAL_CASES_REGISTERED": 103
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Nakkapalli",
+    "TOTAL_CASES_REGISTERED": 108
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Narsipatnam Rural",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Narsipatnam Town",
+    "TOTAL_CASES_REGISTERED": 115
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Nathavaram",
+    "TOTAL_CASES_REGISTERED": 59
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Parawada",
+    "TOTAL_CASES_REGISTERED": 154
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Payakaraopeta",
+    "TOTAL_CASES_REGISTERED": 147
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Rambilli",
+    "TOTAL_CASES_REGISTERED": 95
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Ravikamatham",
+    "TOTAL_CASES_REGISTERED": 46
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Rolugunta",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "S.Rayavaram",
+    "TOTAL_CASES_REGISTERED": 108
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Sabbavaram",
+    "TOTAL_CASES_REGISTERED": 111
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "V.Madugula",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Yelamanchili Rural",
+    "TOTAL_CASES_REGISTERED": 72
+  },
+  {
+    "DISTRICT": "Anakapalli",
+    "POLICE_STATION": "Yelamanchili Town",
+    "TOTAL_CASES_REGISTERED": 52
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Anantapur I Town",
+    "TOTAL_CASES_REGISTERED": 162
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Anantapur II Town",
+    "TOTAL_CASES_REGISTERED": 113
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Anantapur III Town",
+    "TOTAL_CASES_REGISTERED": 115
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Anantapur IV Town",
+    "TOTAL_CASES_REGISTERED": 126
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Anantapur Rural",
+    "TOTAL_CASES_REGISTERED": 148
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Anantapur Traffic",
+    "TOTAL_CASES_REGISTERED": 27
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Atmakur",
+    "TOTAL_CASES_REGISTERED": 53
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Beluguppa",
+    "TOTAL_CASES_REGISTERED": 62
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Bommanahal",
+    "TOTAL_CASES_REGISTERED": 77
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Brahamasamudram",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Bukkaraya Samudram",
+    "TOTAL_CASES_REGISTERED": 113
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "D.Hirehal",
+    "TOTAL_CASES_REGISTERED": 92
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Garladinne",
+    "TOTAL_CASES_REGISTERED": 106
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Gooty",
+    "TOTAL_CASES_REGISTERED": 122
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Gummagatta",
+    "TOTAL_CASES_REGISTERED": 61
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Guntakal I Town",
+    "TOTAL_CASES_REGISTERED": 71
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Guntakal II Town",
+    "TOTAL_CASES_REGISTERED": 45
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Guntakal Rural",
+    "TOTAL_CASES_REGISTERED": 53
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Itukalapalli",
+    "TOTAL_CASES_REGISTERED": 63
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Kalyandurg Rural",
+    "TOTAL_CASES_REGISTERED": 87
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Kalyandurg Town",
+    "TOTAL_CASES_REGISTERED": 106
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Kambadur",
+    "TOTAL_CASES_REGISTERED": 51
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Kanekal",
+    "TOTAL_CASES_REGISTERED": 52
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Kasapuram",
+    "TOTAL_CASES_REGISTERED": 51
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Kuderu",
+    "TOTAL_CASES_REGISTERED": 90
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Kundurpi",
+    "TOTAL_CASES_REGISTERED": 34
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Mahila UPS, Anantapur",
+    "TOTAL_CASES_REGISTERED": 58
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Narpala",
+    "TOTAL_CASES_REGISTERED": 58
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Palthur",
+    "TOTAL_CASES_REGISTERED": 37
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Pamidi",
+    "TOTAL_CASES_REGISTERED": 105
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Peddapappur",
+    "TOTAL_CASES_REGISTERED": 52
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Peddavadugur",
+    "TOTAL_CASES_REGISTERED": 97
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Putlur",
+    "TOTAL_CASES_REGISTERED": 64
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Rapthadu",
+    "TOTAL_CASES_REGISTERED": 101
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Rayadurg",
+    "TOTAL_CASES_REGISTERED": 113
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Settur",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Singanamala",
+    "TOTAL_CASES_REGISTERED": 64
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Tadipathri Rural",
+    "TOTAL_CASES_REGISTERED": 117
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Tadipathri Town",
+    "TOTAL_CASES_REGISTERED": 145
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Uravakonda",
+    "TOTAL_CASES_REGISTERED": 98
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Vajrakarur",
+    "TOTAL_CASES_REGISTERED": 65
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Vidapanakal",
+    "TOTAL_CASES_REGISTERED": 37
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Yadiki",
+    "TOTAL_CASES_REGISTERED": 103
+  },
+  {
+    "DISTRICT": "Ananthapuram",
+    "POLICE_STATION": "Yellanur",
+    "TOTAL_CASES_REGISTERED": 60
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "B.Kothakota",
+    "TOTAL_CASES_REGISTERED": 86
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Chinnamandem",
+    "TOTAL_CASES_REGISTERED": 80
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Chitvel",
+    "TOTAL_CASES_REGISTERED": 100
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Galiveedu",
+    "TOTAL_CASES_REGISTERED": 79
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Gurramkonda",
+    "TOTAL_CASES_REGISTERED": 56
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "K.V.Palli",
+    "TOTAL_CASES_REGISTERED": 58
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Kalakada",
+    "TOTAL_CASES_REGISTERED": 59
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Kalikiri",
+    "TOTAL_CASES_REGISTERED": 84
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Kodur",
+    "TOTAL_CASES_REGISTERED": 215
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Lakkireddipalli",
+    "TOTAL_CASES_REGISTERED": 67
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Madanapalle I Town",
+    "TOTAL_CASES_REGISTERED": 72
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Madanapalle II Town",
+    "TOTAL_CASES_REGISTERED": 108
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Madanapalle Rural",
+    "TOTAL_CASES_REGISTERED": 159
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Mannur",
+    "TOTAL_CASES_REGISTERED": 167
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Mudiveedu",
+    "TOTAL_CASES_REGISTERED": 98
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Mulakalacheruvu",
+    "TOTAL_CASES_REGISTERED": 51
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Nandalur",
+    "TOTAL_CASES_REGISTERED": 64
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Nimmanapalle",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Obulavaripalli",
+    "TOTAL_CASES_REGISTERED": 150
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "P.T.Samudram (PTM)",
+    "TOTAL_CASES_REGISTERED": 32
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Peddamandayam",
+    "TOTAL_CASES_REGISTERED": 48
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Penagalur",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Piler",
+    "TOTAL_CASES_REGISTERED": 156
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Pullampeta",
+    "TOTAL_CASES_REGISTERED": 81
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Rajampet",
+    "TOTAL_CASES_REGISTERED": 184
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Ramapuram",
+    "TOTAL_CASES_REGISTERED": 73
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Ramasamudram",
+    "TOTAL_CASES_REGISTERED": 58
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Rayachoty",
+    "TOTAL_CASES_REGISTERED": 343
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Rayachoty Traffic",
+    "TOTAL_CASES_REGISTERED": 144
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Sambepalli",
+    "TOTAL_CASES_REGISTERED": 83
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "T. Sundupalli",
+    "TOTAL_CASES_REGISTERED": 126
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Thamballapalli",
+    "TOTAL_CASES_REGISTERED": 34
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Veeraballi",
+    "TOTAL_CASES_REGISTERED": 53
+  },
+  {
+    "DISTRICT": "Annamayya",
+    "POLICE_STATION": "Voyalpad",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Adavuladeevi",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Addanki",
+    "TOTAL_CASES_REGISTERED": 103
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Amruthalur",
+    "TOTAL_CASES_REGISTERED": 33
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Ballikurava",
+    "TOTAL_CASES_REGISTERED": 43
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Bapatla Rural",
+    "TOTAL_CASES_REGISTERED": 87
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Bapatla Town",
+    "TOTAL_CASES_REGISTERED": 227
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Bhattiprole",
+    "TOTAL_CASES_REGISTERED": 83
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Cherukupalli",
+    "TOTAL_CASES_REGISTERED": 71
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Chinaganjam",
+    "TOTAL_CASES_REGISTERED": 53
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Chirala I Town",
+    "TOTAL_CASES_REGISTERED": 95
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Chirala II Town",
+    "TOTAL_CASES_REGISTERED": 105
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Chirala Rural",
+    "TOTAL_CASES_REGISTERED": 111
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Inkollu",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "J.Pangulur",
+    "TOTAL_CASES_REGISTERED": 52
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Karamchedu",
+    "TOTAL_CASES_REGISTERED": 28
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Karlapalem",
+    "TOTAL_CASES_REGISTERED": 98
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Kolluru",
+    "TOTAL_CASES_REGISTERED": 78
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Korisapadu",
+    "TOTAL_CASES_REGISTERED": 20
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Martur",
+    "TOTAL_CASES_REGISTERED": 94
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Medarametla",
+    "TOTAL_CASES_REGISTERED": 36
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Nagaram",
+    "TOTAL_CASES_REGISTERED": 48
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Nizampatnam",
+    "TOTAL_CASES_REGISTERED": 35
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Parchur",
+    "TOTAL_CASES_REGISTERED": 44
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Repalle",
+    "TOTAL_CASES_REGISTERED": 139
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Santhamagulur",
+    "TOTAL_CASES_REGISTERED": 69
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "T. Sandole",
+    "TOTAL_CASES_REGISTERED": 39
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "T. Sodayapalem",
+    "TOTAL_CASES_REGISTERED": 15
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "T. Sundur",
+    "TOTAL_CASES_REGISTERED": 45
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Vedullapalli",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Vemuru",
+    "TOTAL_CASES_REGISTERED": 58
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Vetapalem",
+    "TOTAL_CASES_REGISTERED": 120
+  },
+  {
+    "DISTRICT": "Bapatla",
+    "POLICE_STATION": "Yaddanapudi",
+    "TOTAL_CASES_REGISTERED": 21
+  },
+  {
+    "DISTRICT": "CID1",
+    "POLICE_STATION": "ECONOMIC OFFENCES ",
+    "TOTAL_CASES_REGISTERED": 5
+  },
+  {
+    "DISTRICT": "CID2",
+    "POLICE_STATION": "CYBER CRIMES",
+    "TOTAL_CASES_REGISTERED": 11
+  },
+  {
+    "DISTRICT": "CID2",
+    "POLICE_STATION": "GENERAL OFFENCES",
+    "TOTAL_CASES_REGISTERED": 6
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Baireddypalle",
+    "TOTAL_CASES_REGISTERED": 57
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Bangarupalem UPS",
+    "TOTAL_CASES_REGISTERED": 114
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "CCS Chittoor UPS",
+    "TOTAL_CASES_REGISTERED": 3
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Chittoor I Town UPS",
+    "TOTAL_CASES_REGISTERED": 80
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Chittoor II Town UPS",
+    "TOTAL_CASES_REGISTERED": 76
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Chittoor Taluk PS",
+    "TOTAL_CASES_REGISTERED": 88
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Chittoor Traffic UPS",
+    "TOTAL_CASES_REGISTERED": 42
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Chowdepalli",
+    "TOTAL_CASES_REGISTERED": 63
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "G.D.Nellore UPS",
+    "TOTAL_CASES_REGISTERED": 74
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Gangavaram UPS",
+    "TOTAL_CASES_REGISTERED": 101
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Gudipala",
+    "TOTAL_CASES_REGISTERED": 58
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Gudipalli",
+    "TOTAL_CASES_REGISTERED": 49
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Irala",
+    "TOTAL_CASES_REGISTERED": 45
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "K. Nagar",
+    "TOTAL_CASES_REGISTERED": 81
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Kallur",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Kanipakam",
+    "TOTAL_CASES_REGISTERED": 27
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Kuppam UPS",
+    "TOTAL_CASES_REGISTERED": 148
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Mahila UPS, Chittoor",
+    "TOTAL_CASES_REGISTERED": 20
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Nagari UPS",
+    "TOTAL_CASES_REGISTERED": 121
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Narsingarayanipet(N.R.Pet)",
+    "TOTAL_CASES_REGISTERED": 20
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Nindra",
+    "TOTAL_CASES_REGISTERED": 37
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Palamaner UPS",
+    "TOTAL_CASES_REGISTERED": 148
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Palasamudram",
+    "TOTAL_CASES_REGISTERED": 26
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Panjani",
+    "TOTAL_CASES_REGISTERED": 76
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Penumur ",
+    "TOTAL_CASES_REGISTERED": 53
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Punganur UPS",
+    "TOTAL_CASES_REGISTERED": 164
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Puthalapattu UPS",
+    "TOTAL_CASES_REGISTERED": 56
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Rallabudugur",
+    "TOTAL_CASES_REGISTERED": 82
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Ramakuppam",
+    "TOTAL_CASES_REGISTERED": 85
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Rompicherla",
+    "TOTAL_CASES_REGISTERED": 16
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "S.R.Puram",
+    "TOTAL_CASES_REGISTERED": 61
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Sodam",
+    "TOTAL_CASES_REGISTERED": 47
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Somala",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Thavanampalle",
+    "TOTAL_CASES_REGISTERED": 48
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "V.Kota UPS",
+    "TOTAL_CASES_REGISTERED": 96
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Vedurukuppam",
+    "TOTAL_CASES_REGISTERED": 85
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Vijayapuram",
+    "TOTAL_CASES_REGISTERED": 40
+  },
+  {
+    "DISTRICT": "Chittoor",
+    "POLICE_STATION": "Yadamari",
+    "TOTAL_CASES_REGISTERED": 64
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Alamuru",
+    "TOTAL_CASES_REGISTERED": 184
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Allavaram",
+    "TOTAL_CASES_REGISTERED": 121
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Amalapuram Rural",
+    "TOTAL_CASES_REGISTERED": 161
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Amalapuram Town",
+    "TOTAL_CASES_REGISTERED": 250
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Ambajipeta",
+    "TOTAL_CASES_REGISTERED": 85
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Angara",
+    "TOTAL_CASES_REGISTERED": 86
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Athreyapuram",
+    "TOTAL_CASES_REGISTERED": 114
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Draksharama",
+    "TOTAL_CASES_REGISTERED": 216
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "I. Polavaram",
+    "TOTAL_CASES_REGISTERED": 416
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Inavilli",
+    "TOTAL_CASES_REGISTERED": 73
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Katrenikona",
+    "TOTAL_CASES_REGISTERED": 201
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Kothapeta",
+    "TOTAL_CASES_REGISTERED": 149
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Malkipuram",
+    "TOTAL_CASES_REGISTERED": 112
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Mandapeta Rural",
+    "TOTAL_CASES_REGISTERED": 126
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Mandapeta Town",
+    "TOTAL_CASES_REGISTERED": 186
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Mummidivaram",
+    "TOTAL_CASES_REGISTERED": 356
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Nagaram",
+    "TOTAL_CASES_REGISTERED": 121
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "P.Gannavaram",
+    "TOTAL_CASES_REGISTERED": 113
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Pamarru",
+    "TOTAL_CASES_REGISTERED": 128
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Ramachandrapuram",
+    "TOTAL_CASES_REGISTERED": 187
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Ravulapalem",
+    "TOTAL_CASES_REGISTERED": 207
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Rayavaram",
+    "TOTAL_CASES_REGISTERED": 101
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Razole",
+    "TOTAL_CASES_REGISTERED": 177
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Sakhinetipalli",
+    "TOTAL_CASES_REGISTERED": 129
+  },
+  {
+    "DISTRICT": "Dr. B R Ambedkar Konaseema",
+    "POLICE_STATION": "Uppalaguptam",
+    "TOTAL_CASES_REGISTERED": 111
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Anaparthi",
+    "TOTAL_CASES_REGISTERED": 156
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Biccavole",
+    "TOTAL_CASES_REGISTERED": 108
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Bommuru",
+    "TOTAL_CASES_REGISTERED": 212
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Chagallu",
+    "TOTAL_CASES_REGISTERED": 80
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Devarapalli",
+    "TOTAL_CASES_REGISTERED": 115
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Dowaleswaram",
+    "TOTAL_CASES_REGISTERED": 84
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Gokavaram",
+    "TOTAL_CASES_REGISTERED": 149
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Gopalapuram",
+    "TOTAL_CASES_REGISTERED": 94
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Kadiam",
+    "TOTAL_CASES_REGISTERED": 159
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Korukonda",
+    "TOTAL_CASES_REGISTERED": 131
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Kovvur Rural",
+    "TOTAL_CASES_REGISTERED": 76
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Kovvur Town",
+    "TOTAL_CASES_REGISTERED": 165
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Mahila UPS, East Godavari",
+    "TOTAL_CASES_REGISTERED": 76
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Nallajerla",
+    "TOTAL_CASES_REGISTERED": 99
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Nidadavole Town",
+    "TOTAL_CASES_REGISTERED": 81
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Peravalli",
+    "TOTAL_CASES_REGISTERED": 127
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Prakash Nagar",
+    "TOTAL_CASES_REGISTERED": 99
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Rajahmundry I Town",
+    "TOTAL_CASES_REGISTERED": 154
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Rajahmundry II Town",
+    "TOTAL_CASES_REGISTERED": 134
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Rajahmundry III Town",
+    "TOTAL_CASES_REGISTERED": 275
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Rajanagaram",
+    "TOTAL_CASES_REGISTERED": 251
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Rangampeta",
+    "TOTAL_CASES_REGISTERED": 94
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Samisrigudem",
+    "TOTAL_CASES_REGISTERED": 73
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Seethanagaram",
+    "TOTAL_CASES_REGISTERED": 111
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Tallapudi",
+    "TOTAL_CASES_REGISTERED": 85
+  },
+  {
+    "DISTRICT": "East Godavari",
+    "POLICE_STATION": "Undrajavaram",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Agiripalli",
+    "TOTAL_CASES_REGISTERED": 91
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Bhimadole",
+    "TOTAL_CASES_REGISTERED": 143
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Buttaigudem",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Chatrai",
+    "TOTAL_CASES_REGISTERED": 91
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Chebrole",
+    "TOTAL_CASES_REGISTERED": 137
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Chintalapudi",
+    "TOTAL_CASES_REGISTERED": 181
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Denduluru",
+    "TOTAL_CASES_REGISTERED": 137
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Dharmajigudem",
+    "TOTAL_CASES_REGISTERED": 106
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Dwaraka Tirumala",
+    "TOTAL_CASES_REGISTERED": 145
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Eluru I Town",
+    "TOTAL_CASES_REGISTERED": 97
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Eluru II Town",
+    "TOTAL_CASES_REGISTERED": 139
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Eluru III Town",
+    "TOTAL_CASES_REGISTERED": 152
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Eluru Rural",
+    "TOTAL_CASES_REGISTERED": 187
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Ganapavaram",
+    "TOTAL_CASES_REGISTERED": 9
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Jangareddygudem",
+    "TOTAL_CASES_REGISTERED": 205
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Jeelugumilli",
+    "TOTAL_CASES_REGISTERED": 51
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Kaikaluru Rural",
+    "TOTAL_CASES_REGISTERED": 62
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Kaikaluru Town",
+    "TOTAL_CASES_REGISTERED": 71
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Kalidindi",
+    "TOTAL_CASES_REGISTERED": 110
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Koyyalagudem",
+    "TOTAL_CASES_REGISTERED": 77
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Kukunoor",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Lakkavaram",
+    "TOTAL_CASES_REGISTERED": 58
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Mahila UPS, Eluru",
+    "TOTAL_CASES_REGISTERED": 72
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Mandavalli",
+    "TOTAL_CASES_REGISTERED": 97
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Mudinepalli",
+    "TOTAL_CASES_REGISTERED": 133
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Musunuru",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Nidamarru",
+    "TOTAL_CASES_REGISTERED": 66
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Nuzvid Rural",
+    "TOTAL_CASES_REGISTERED": 158
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Nuzvid Town",
+    "TOTAL_CASES_REGISTERED": 128
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Pedapadu",
+    "TOTAL_CASES_REGISTERED": 160
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Pedavegi",
+    "TOTAL_CASES_REGISTERED": 159
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Polavaram",
+    "TOTAL_CASES_REGISTERED": 49
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "T.Narasapuram",
+    "TOTAL_CASES_REGISTERED": 74
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Tadikalapudi",
+    "TOTAL_CASES_REGISTERED": 143
+  },
+  {
+    "DISTRICT": "Eluru",
+    "POLICE_STATION": "Velerupadu",
+    "TOTAL_CASES_REGISTERED": 22
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Adoni",
+    "TOTAL_CASES_REGISTERED": 23
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Anantapur",
+    "TOTAL_CASES_REGISTERED": 35
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Chirala",
+    "TOTAL_CASES_REGISTERED": 47
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Chittoor",
+    "TOTAL_CASES_REGISTERED": 39
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Dharmavaram",
+    "TOTAL_CASES_REGISTERED": 25
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Gooty",
+    "TOTAL_CASES_REGISTERED": 42
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Gudur",
+    "TOTAL_CASES_REGISTERED": 78
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Guntakal",
+    "TOTAL_CASES_REGISTERED": 43
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Hindupur",
+    "TOTAL_CASES_REGISTERED": 39
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Kadapa",
+    "TOTAL_CASES_REGISTERED": 39
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Kadiri",
+    "TOTAL_CASES_REGISTERED": 12
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Kavali",
+    "TOTAL_CASES_REGISTERED": 45
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Kurnool",
+    "TOTAL_CASES_REGISTERED": 56
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Nandyal",
+    "TOTAL_CASES_REGISTERED": 37
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Nellore",
+    "TOTAL_CASES_REGISTERED": 79
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Ongole",
+    "TOTAL_CASES_REGISTERED": 71
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Renigunta",
+    "TOTAL_CASES_REGISTERED": 69
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Thirupathi",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "GRP Guntakal",
+    "POLICE_STATION": "Yerraguntla",
+    "TOTAL_CASES_REGISTERED": 14
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Bhimavaram",
+    "TOTAL_CASES_REGISTERED": 28
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Eluru",
+    "TOTAL_CASES_REGISTERED": 42
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Gudiwada",
+    "TOTAL_CASES_REGISTERED": 26
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Guntur",
+    "TOTAL_CASES_REGISTERED": 49
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Nadikudi",
+    "TOTAL_CASES_REGISTERED": 41
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Narasaraopet",
+    "TOTAL_CASES_REGISTERED": 23
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Palasa",
+    "TOTAL_CASES_REGISTERED": 130
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Rajahmundry",
+    "TOTAL_CASES_REGISTERED": 69
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Samalkot",
+    "TOTAL_CASES_REGISTERED": 65
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Tadepalligudem",
+    "TOTAL_CASES_REGISTERED": 28
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Tenali",
+    "TOTAL_CASES_REGISTERED": 58
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Tuni",
+    "TOTAL_CASES_REGISTERED": 52
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Vijayawada",
+    "TOTAL_CASES_REGISTERED": 252
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Visakhapatnam",
+    "TOTAL_CASES_REGISTERED": 270
+  },
+  {
+    "DISTRICT": "GRP Vijayawada",
+    "POLICE_STATION": "Vizianagaram",
+    "TOTAL_CASES_REGISTERED": 121
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Arundalpet",
+    "TOTAL_CASES_REGISTERED": 371
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Chebrolu",
+    "TOTAL_CASES_REGISTERED": 143
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Duggirala",
+    "TOTAL_CASES_REGISTERED": 96
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Guntur Traffic",
+    "TOTAL_CASES_REGISTERED": 114
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Kakumanu",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Kollipara",
+    "TOTAL_CASES_REGISTERED": 71
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Kothapet",
+    "TOTAL_CASES_REGISTERED": 145
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Lalapet",
+    "TOTAL_CASES_REGISTERED": 176
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Mahila UPS, Guntur",
+    "TOTAL_CASES_REGISTERED": 128
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Mangalagiri Rural",
+    "TOTAL_CASES_REGISTERED": 266
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Mangalagiri Town",
+    "TOTAL_CASES_REGISTERED": 185
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Medikonduru",
+    "TOTAL_CASES_REGISTERED": 120
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Nagarampalem",
+    "TOTAL_CASES_REGISTERED": 234
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Nallapadu",
+    "TOTAL_CASES_REGISTERED": 659
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Old guntur",
+    "TOTAL_CASES_REGISTERED": 204
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Pattabhipuram",
+    "TOTAL_CASES_REGISTERED": 262
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Pedakakani",
+    "TOTAL_CASES_REGISTERED": 252
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Pedanandipadu",
+    "TOTAL_CASES_REGISTERED": 59
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Phirangipuram PS",
+    "TOTAL_CASES_REGISTERED": 94
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Ponnur Rural",
+    "TOTAL_CASES_REGISTERED": 132
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Ponnur Town",
+    "TOTAL_CASES_REGISTERED": 126
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Prathipadu",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Tadepalli",
+    "TOTAL_CASES_REGISTERED": 382
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Tadikonda",
+    "TOTAL_CASES_REGISTERED": 107
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Tenali I Town",
+    "TOTAL_CASES_REGISTERED": 110
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Tenali II Town",
+    "TOTAL_CASES_REGISTERED": 74
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Tenali III Town",
+    "TOTAL_CASES_REGISTERED": 155
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Tenali Rural",
+    "TOTAL_CASES_REGISTERED": 157
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Thulluru",
+    "TOTAL_CASES_REGISTERED": 119
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Thulluru Traffic",
+    "TOTAL_CASES_REGISTERED": 14
+  },
+  {
+    "DISTRICT": "Guntur",
+    "POLICE_STATION": "Vatticherukuru",
+    "TOTAL_CASES_REGISTERED": 69
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Annavaram",
+    "TOTAL_CASES_REGISTERED": 138
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Coringa",
+    "TOTAL_CASES_REGISTERED": 121
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Gandepalli",
+    "TOTAL_CASES_REGISTERED": 153
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Gollapalem",
+    "TOTAL_CASES_REGISTERED": 79
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Gollaprole",
+    "TOTAL_CASES_REGISTERED": 123
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Indrapalem",
+    "TOTAL_CASES_REGISTERED": 129
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Jaggampeta",
+    "TOTAL_CASES_REGISTERED": 171
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Kakinada I Town",
+    "TOTAL_CASES_REGISTERED": 196
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Kakinada II Town",
+    "TOTAL_CASES_REGISTERED": 150
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Kakinada III Town",
+    "TOTAL_CASES_REGISTERED": 85
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Kakinada Port",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Karapa",
+    "TOTAL_CASES_REGISTERED": 120
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Kirlampudi",
+    "TOTAL_CASES_REGISTERED": 100
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Kotananduru",
+    "TOTAL_CASES_REGISTERED": 128
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Mahila UPS, Kakinada",
+    "TOTAL_CASES_REGISTERED": 27
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Pedapudi",
+    "TOTAL_CASES_REGISTERED": 101
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Peddapuram",
+    "TOTAL_CASES_REGISTERED": 192
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Pithapuram Rural",
+    "TOTAL_CASES_REGISTERED": 114
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Pithapuram Town",
+    "TOTAL_CASES_REGISTERED": 131
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Prathipadu",
+    "TOTAL_CASES_REGISTERED": 110
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Samalkot",
+    "TOTAL_CASES_REGISTERED": 209
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Sarpavaram",
+    "TOTAL_CASES_REGISTERED": 260
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Thimmapuram",
+    "TOTAL_CASES_REGISTERED": 98
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Thondangi",
+    "TOTAL_CASES_REGISTERED": 118
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Tuni Rural",
+    "TOTAL_CASES_REGISTERED": 154
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Tuni Town",
+    "TOTAL_CASES_REGISTERED": 92
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "U. Kothapalli",
+    "TOTAL_CASES_REGISTERED": 105
+  },
+  {
+    "DISTRICT": "Kakinada",
+    "POLICE_STATION": "Yeleswaram",
+    "TOTAL_CASES_REGISTERED": 84
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Atkuru",
+    "TOTAL_CASES_REGISTERED": 72
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Avanigadda",
+    "TOTAL_CASES_REGISTERED": 73
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Bandar Taluk PS",
+    "TOTAL_CASES_REGISTERED": 124
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Bantumilli",
+    "TOTAL_CASES_REGISTERED": 119
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Challapalli",
+    "TOTAL_CASES_REGISTERED": 193
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Chilakalapudi UPS",
+    "TOTAL_CASES_REGISTERED": 118
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Gannavaram UPS",
+    "TOTAL_CASES_REGISTERED": 164
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Ghantasala",
+    "TOTAL_CASES_REGISTERED": 79
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Gudivada I Town UPS",
+    "TOTAL_CASES_REGISTERED": 91
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Gudivada II Town UPS",
+    "TOTAL_CASES_REGISTERED": 94
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Gudivada Rural",
+    "TOTAL_CASES_REGISTERED": 116
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Gudlavalleru",
+    "TOTAL_CASES_REGISTERED": 129
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Guduru",
+    "TOTAL_CASES_REGISTERED": 99
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Hanuman Junction",
+    "TOTAL_CASES_REGISTERED": 106
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Inaguduru UPS",
+    "TOTAL_CASES_REGISTERED": 114
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Kankipadu",
+    "TOTAL_CASES_REGISTERED": 162
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Koduru",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Kruthivennu",
+    "TOTAL_CASES_REGISTERED": 128
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Kuchipudi",
+    "TOTAL_CASES_REGISTERED": 98
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Machilipatnam Town",
+    "TOTAL_CASES_REGISTERED": 58
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Mahila UPS, Machilipatnam",
+    "TOTAL_CASES_REGISTERED": 36
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Nagayalanka",
+    "TOTAL_CASES_REGISTERED": 75
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Nandivada",
+    "TOTAL_CASES_REGISTERED": 90
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Pamarru",
+    "TOTAL_CASES_REGISTERED": 122
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Pamidimukkala",
+    "TOTAL_CASES_REGISTERED": 58
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Pedana",
+    "TOTAL_CASES_REGISTERED": 110
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Pedaparupudi",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Penamaluru UPS",
+    "TOTAL_CASES_REGISTERED": 361
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Robertsonpet",
+    "TOTAL_CASES_REGISTERED": 60
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Thotlavalluru",
+    "TOTAL_CASES_REGISTERED": 88
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Unguturu",
+    "TOTAL_CASES_REGISTERED": 46
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Veeravalli",
+    "TOTAL_CASES_REGISTERED": 80
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Vuyyuru Rural",
+    "TOTAL_CASES_REGISTERED": 73
+  },
+  {
+    "DISTRICT": "Krishna",
+    "POLICE_STATION": "Vuyyuru Town UPS",
+    "TOTAL_CASES_REGISTERED": 88
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Adoni I Town",
+    "TOTAL_CASES_REGISTERED": 93
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Adoni II Town",
+    "TOTAL_CASES_REGISTERED": 91
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Adoni III Town",
+    "TOTAL_CASES_REGISTERED": 47
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Adoni Rural",
+    "TOTAL_CASES_REGISTERED": 46
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Adoni Traffic",
+    "TOTAL_CASES_REGISTERED": 56
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Alur",
+    "TOTAL_CASES_REGISTERED": 81
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Aspari",
+    "TOTAL_CASES_REGISTERED": 84
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "C.Belgal",
+    "TOTAL_CASES_REGISTERED": 93
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Chippagiri",
+    "TOTAL_CASES_REGISTERED": 47
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Devanakonda",
+    "TOTAL_CASES_REGISTERED": 82
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Gonegandla",
+    "TOTAL_CASES_REGISTERED": 146
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Gudur",
+    "TOTAL_CASES_REGISTERED": 84
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Halaharvi",
+    "TOTAL_CASES_REGISTERED": 38
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Holagunda",
+    "TOTAL_CASES_REGISTERED": 46
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Isvi",
+    "TOTAL_CASES_REGISTERED": 72
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Jonnagiri",
+    "TOTAL_CASES_REGISTERED": 38
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "K.Nagalapuram",
+    "TOTAL_CASES_REGISTERED": 58
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Kodumur",
+    "TOTAL_CASES_REGISTERED": 115
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Kosigi",
+    "TOTAL_CASES_REGISTERED": 96
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Kowthalam",
+    "TOTAL_CASES_REGISTERED": 76
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Krishnagiri",
+    "TOTAL_CASES_REGISTERED": 46
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Kurnool I Town",
+    "TOTAL_CASES_REGISTERED": 119
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Kurnool II Town",
+    "TOTAL_CASES_REGISTERED": 146
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Kurnool III Town",
+    "TOTAL_CASES_REGISTERED": 209
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Kurnool IV Town",
+    "TOTAL_CASES_REGISTERED": 188
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Kurnool Taluk",
+    "TOTAL_CASES_REGISTERED": 229
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Kurnool Traffic",
+    "TOTAL_CASES_REGISTERED": 147
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Maddikera",
+    "TOTAL_CASES_REGISTERED": 47
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Madhavaram",
+    "TOTAL_CASES_REGISTERED": 47
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Mahila UPS, Kurnool",
+    "TOTAL_CASES_REGISTERED": 49
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Manthralayam",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Nandavaram",
+    "TOTAL_CASES_REGISTERED": 93
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Oravakal",
+    "TOTAL_CASES_REGISTERED": 124
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Pathikonda",
+    "TOTAL_CASES_REGISTERED": 107
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Peddakadubur",
+    "TOTAL_CASES_REGISTERED": 81
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Peddathumbalam",
+    "TOTAL_CASES_REGISTERED": 62
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Tuggali",
+    "TOTAL_CASES_REGISTERED": 58
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Ulindakonda",
+    "TOTAL_CASES_REGISTERED": 97
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Veldurthi",
+    "TOTAL_CASES_REGISTERED": 82
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Yemmiganur Rural",
+    "TOTAL_CASES_REGISTERED": 99
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Yemmiganur Town",
+    "TOTAL_CASES_REGISTERED": 150
+  },
+  {
+    "DISTRICT": "Kurnool",
+    "POLICE_STATION": "Yemmiganur Traffic",
+    "TOTAL_CASES_REGISTERED": 33
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "A. Konduru",
+    "TOTAL_CASES_REGISTERED": 93
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Ajith Singh Nagar",
+    "TOTAL_CASES_REGISTERED": 247
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Bhavanipuram",
+    "TOTAL_CASES_REGISTERED": 302
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Chandarlapadu",
+    "TOTAL_CASES_REGISTERED": 88
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Chillakallu",
+    "TOTAL_CASES_REGISTERED": 153
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Cyber Crime",
+    "TOTAL_CASES_REGISTERED": 48
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "G. Konduru",
+    "TOTAL_CASES_REGISTERED": 106
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Gampalagudem",
+    "TOTAL_CASES_REGISTERED": 95
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Governorpet",
+    "TOTAL_CASES_REGISTERED": 60
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Gunadala",
+    "TOTAL_CASES_REGISTERED": 83
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Ibrahimpatnam",
+    "TOTAL_CASES_REGISTERED": 298
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Jaggaiahpet",
+    "TOTAL_CASES_REGISTERED": 142
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Kanchikacherla",
+    "TOTAL_CASES_REGISTERED": 134
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Krishnalanka",
+    "TOTAL_CASES_REGISTERED": 102
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Machavaram",
+    "TOTAL_CASES_REGISTERED": 243
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Mahila UPS, Vijayawada",
+    "TOTAL_CASES_REGISTERED": 53
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Mylavaram",
+    "TOTAL_CASES_REGISTERED": 184
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Nandigama",
+    "TOTAL_CASES_REGISTERED": 221
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Nunna",
+    "TOTAL_CASES_REGISTERED": 264
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Patamata",
+    "TOTAL_CASES_REGISTERED": 333
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Penuganchiprolu",
+    "TOTAL_CASES_REGISTERED": 116
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Reddigudem",
+    "TOTAL_CASES_REGISTERED": 94
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Satyanarayanapuram",
+    "TOTAL_CASES_REGISTERED": 187
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Suryaraopet",
+    "TOTAL_CASES_REGISTERED": 80
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Tiruvuru",
+    "TOTAL_CASES_REGISTERED": 172
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Vatsavai",
+    "TOTAL_CASES_REGISTERED": 146
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Veerulapadu",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Vijayawada I Town",
+    "TOTAL_CASES_REGISTERED": 80
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Vijayawada II Town",
+    "TOTAL_CASES_REGISTERED": 265
+  },
+  {
+    "DISTRICT": "NTR Commissionerate",
+    "POLICE_STATION": "Vissannapet",
+    "TOTAL_CASES_REGISTERED": 80
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Allagadda Rural",
+    "TOTAL_CASES_REGISTERED": 81
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Allagadda Town",
+    "TOTAL_CASES_REGISTERED": 51
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Atmakur",
+    "TOTAL_CASES_REGISTERED": 105
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "B.Atmakur",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Banaganapalli",
+    "TOTAL_CASES_REGISTERED": 157
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Bethamcherla",
+    "TOTAL_CASES_REGISTERED": 132
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Brahamanakotkur",
+    "TOTAL_CASES_REGISTERED": 49
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Chagalamarri",
+    "TOTAL_CASES_REGISTERED": 67
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Dhone Rural",
+    "TOTAL_CASES_REGISTERED": 102
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Dhone Town",
+    "TOTAL_CASES_REGISTERED": 185
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Dornipadu",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Gadivemula",
+    "TOTAL_CASES_REGISTERED": 27
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Gospadu",
+    "TOTAL_CASES_REGISTERED": 41
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Jaladurgam",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Jupadu Bangalow",
+    "TOTAL_CASES_REGISTERED": 48
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Koilakuntla",
+    "TOTAL_CASES_REGISTERED": 103
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Kolimigundla",
+    "TOTAL_CASES_REGISTERED": 86
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Kothapalli",
+    "TOTAL_CASES_REGISTERED": 33
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Mahanandi",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Midthur",
+    "TOTAL_CASES_REGISTERED": 41
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Muchumarri",
+    "TOTAL_CASES_REGISTERED": 43
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "N.Racherla",
+    "TOTAL_CASES_REGISTERED": 25
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Nandikotkur",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Nandivargam",
+    "TOTAL_CASES_REGISTERED": 51
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Nandyal I Town",
+    "TOTAL_CASES_REGISTERED": 62
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Nandyal II Town",
+    "TOTAL_CASES_REGISTERED": 144
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Nandyal III Town",
+    "TOTAL_CASES_REGISTERED": 102
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Nandyal Taluk",
+    "TOTAL_CASES_REGISTERED": 130
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Nandyal Traffic",
+    "TOTAL_CASES_REGISTERED": 35
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Owk",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Pamulapadu",
+    "TOTAL_CASES_REGISTERED": 48
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Panyam",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Peapully",
+    "TOTAL_CASES_REGISTERED": 71
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Revanur",
+    "TOTAL_CASES_REGISTERED": 21
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Rudravaram",
+    "TOTAL_CASES_REGISTERED": 69
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Sanjamala",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Sirivella",
+    "TOTAL_CASES_REGISTERED": 62
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Srisailam I Town",
+    "TOTAL_CASES_REGISTERED": 44
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Srisailam II Town",
+    "TOTAL_CASES_REGISTERED": 25
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Uyyalawada",
+    "TOTAL_CASES_REGISTERED": 44
+  },
+  {
+    "DISTRICT": "Nandyal",
+    "POLICE_STATION": "Velugodu",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Amaravathi",
+    "TOTAL_CASES_REGISTERED": 84
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Atchampet",
+    "TOTAL_CASES_REGISTERED": 95
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Bandlamotu",
+    "TOTAL_CASES_REGISTERED": 83
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Bellamkonda",
+    "TOTAL_CASES_REGISTERED": 63
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Chilakaluripet Rural",
+    "TOTAL_CASES_REGISTERED": 52
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Chilakaluripet Town",
+    "TOTAL_CASES_REGISTERED": 166
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Dachepalli",
+    "TOTAL_CASES_REGISTERED": 111
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Durgi",
+    "TOTAL_CASES_REGISTERED": 40
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Edlapadu",
+    "TOTAL_CASES_REGISTERED": 64
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Gurazala Town",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Inavole",
+    "TOTAL_CASES_REGISTERED": 63
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Ipur",
+    "TOTAL_CASES_REGISTERED": 63
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Karempudi",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Krosuru",
+    "TOTAL_CASES_REGISTERED": 85
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Machavaram",
+    "TOTAL_CASES_REGISTERED": 41
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Macherla Rural",
+    "TOTAL_CASES_REGISTERED": 39
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Macherla Town",
+    "TOTAL_CASES_REGISTERED": 99
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Muppalla",
+    "TOTAL_CASES_REGISTERED": 62
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Nadendla",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Nagarjunasagar",
+    "TOTAL_CASES_REGISTERED": 45
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Narasaraopet Rural",
+    "TOTAL_CASES_REGISTERED": 159
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Narsaraopet I Town",
+    "TOTAL_CASES_REGISTERED": 106
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Narsaraopet II Town",
+    "TOTAL_CASES_REGISTERED": 65
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Nekarekal",
+    "TOTAL_CASES_REGISTERED": 98
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Pedakurapadu",
+    "TOTAL_CASES_REGISTERED": 77
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Piduguralla",
+    "TOTAL_CASES_REGISTERED": 122
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Rajupalem",
+    "TOTAL_CASES_REGISTERED": 80
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Rentachinthala",
+    "TOTAL_CASES_REGISTERED": 33
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Rompicherla",
+    "TOTAL_CASES_REGISTERED": 57
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Sattenapalli Rural",
+    "TOTAL_CASES_REGISTERED": 77
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Sattenapalli Town",
+    "TOTAL_CASES_REGISTERED": 166
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Savalyapuram",
+    "TOTAL_CASES_REGISTERED": 44
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Veldurthy",
+    "TOTAL_CASES_REGISTERED": 43
+  },
+  {
+    "DISTRICT": "Palnadu",
+    "POLICE_STATION": "Vinukonda",
+    "TOTAL_CASES_REGISTERED": 121
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Balijipeta",
+    "TOTAL_CASES_REGISTERED": 34
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Bathili",
+    "TOTAL_CASES_REGISTERED": 39
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Chinamerangi",
+    "TOTAL_CASES_REGISTERED": 24
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Donubhai",
+    "TOTAL_CASES_REGISTERED": 20
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Elwinpeta",
+    "TOTAL_CASES_REGISTERED": 15
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Garugubilli",
+    "TOTAL_CASES_REGISTERED": 36
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Jiyyammavalasa",
+    "TOTAL_CASES_REGISTERED": 21
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Komarada",
+    "TOTAL_CASES_REGISTERED": 53
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Kurupam",
+    "TOTAL_CASES_REGISTERED": 21
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Makkuva",
+    "TOTAL_CASES_REGISTERED": 43
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Neelakantapuram",
+    "TOTAL_CASES_REGISTERED": 20
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Pachipenta",
+    "TOTAL_CASES_REGISTERED": 65
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Palakonda",
+    "TOTAL_CASES_REGISTERED": 78
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Parvathipuram Rural",
+    "TOTAL_CASES_REGISTERED": 67
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Parvathipuram Town",
+    "TOTAL_CASES_REGISTERED": 105
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Salur Rural",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Salur Town",
+    "TOTAL_CASES_REGISTERED": 76
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Seethampeta",
+    "TOTAL_CASES_REGISTERED": 36
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Seethanagaram",
+    "TOTAL_CASES_REGISTERED": 56
+  },
+  {
+    "DISTRICT": "Parvathipuram Manyam",
+    "POLICE_STATION": "Veeraghattam",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Ardhaveedu",
+    "TOTAL_CASES_REGISTERED": 43
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Besthavaripeta",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "C.S.Puram",
+    "TOTAL_CASES_REGISTERED": 35
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Chimakurthy",
+    "TOTAL_CASES_REGISTERED": 126
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Cumbum",
+    "TOTAL_CASES_REGISTERED": 96
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Darsi",
+    "TOTAL_CASES_REGISTERED": 93
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Donakonda",
+    "TOTAL_CASES_REGISTERED": 57
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Dornala",
+    "TOTAL_CASES_REGISTERED": 58
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Giddalur",
+    "TOTAL_CASES_REGISTERED": 157
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Hanumanthunipadu",
+    "TOTAL_CASES_REGISTERED": 29
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Jarugumalli",
+    "TOTAL_CASES_REGISTERED": 36
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Kanigiri",
+    "TOTAL_CASES_REGISTERED": 190
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Komarolu",
+    "TOTAL_CASES_REGISTERED": 44
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Konakanamitla",
+    "TOTAL_CASES_REGISTERED": 39
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Kondepi",
+    "TOTAL_CASES_REGISTERED": 69
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Kothapatnam",
+    "TOTAL_CASES_REGISTERED": 42
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Kurichedu",
+    "TOTAL_CASES_REGISTERED": 38
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Maddipadu",
+    "TOTAL_CASES_REGISTERED": 173
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Mahila UPS, Ongole",
+    "TOTAL_CASES_REGISTERED": 48
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Markapur Rural",
+    "TOTAL_CASES_REGISTERED": 76
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Markapur Town",
+    "TOTAL_CASES_REGISTERED": 117
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Marripudi",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Mundlamur",
+    "TOTAL_CASES_REGISTERED": 67
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "N.G. Padu",
+    "TOTAL_CASES_REGISTERED": 99
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Ongole I Town",
+    "TOTAL_CASES_REGISTERED": 99
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Ongole II Town",
+    "TOTAL_CASES_REGISTERED": 77
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Ongole Taluk",
+    "TOTAL_CASES_REGISTERED": 372
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Pamur",
+    "TOTAL_CASES_REGISTERED": 76
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Peddacherlo Palli",
+    "TOTAL_CASES_REGISTERED": 34
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Peddaraveedu",
+    "TOTAL_CASES_REGISTERED": 82
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Podili",
+    "TOTAL_CASES_REGISTERED": 62
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Ponnalur",
+    "TOTAL_CASES_REGISTERED": 55
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Pullala Cheruvu",
+    "TOTAL_CASES_REGISTERED": 32
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Racherla",
+    "TOTAL_CASES_REGISTERED": 60
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Santhanuthalapadu",
+    "TOTAL_CASES_REGISTERED": 66
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Singarayakonda",
+    "TOTAL_CASES_REGISTERED": 110
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Tangutur",
+    "TOTAL_CASES_REGISTERED": 143
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Tarlupadu",
+    "TOTAL_CASES_REGISTERED": 49
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Thallur",
+    "TOTAL_CASES_REGISTERED": 41
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Tripuranthakam",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Veligandla",
+    "TOTAL_CASES_REGISTERED": 28
+  },
+  {
+    "DISTRICT": "Prakasam",
+    "POLICE_STATION": "Yerragonda Palem",
+    "TOTAL_CASES_REGISTERED": 85
+  },
+  {
+    "DISTRICT": "Red Sanders Anti-Smuggling Task Force",
+    "POLICE_STATION": "Red Sander Anti smuggling task force",
+    "TOTAL_CASES_REGISTERED": 27
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "A.S.Pet",
+    "TOTAL_CASES_REGISTERED": 56
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Allur",
+    "TOTAL_CASES_REGISTERED": 53
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Ananthasagaram",
+    "TOTAL_CASES_REGISTERED": 34
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Atmakur",
+    "TOTAL_CASES_REGISTERED": 90
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Balajinagar",
+    "TOTAL_CASES_REGISTERED": 109
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Bitragunta",
+    "TOTAL_CASES_REGISTERED": 67
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Buchireddypalem",
+    "TOTAL_CASES_REGISTERED": 144
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Chejerla",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Chinna Bazar",
+    "TOTAL_CASES_REGISTERED": 173
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Dagadarthi",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Dargamitta",
+    "TOTAL_CASES_REGISTERED": 116
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Duttaluru",
+    "TOTAL_CASES_REGISTERED": 46
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Gudlur",
+    "TOTAL_CASES_REGISTERED": 57
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Indukurpet",
+    "TOTAL_CASES_REGISTERED": 112
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Jaladanki",
+    "TOTAL_CASES_REGISTERED": 64
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Kaligiri",
+    "TOTAL_CASES_REGISTERED": 41
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Kaluvoy",
+    "TOTAL_CASES_REGISTERED": 60
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Kandaleru",
+    "TOTAL_CASES_REGISTERED": 17
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Kandukur Town",
+    "TOTAL_CASES_REGISTERED": 91
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Kandukuru Rural",
+    "TOTAL_CASES_REGISTERED": 88
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Kavali I Town",
+    "TOTAL_CASES_REGISTERED": 117
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Kavali II Town",
+    "TOTAL_CASES_REGISTERED": 88
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Kavali Rural",
+    "TOTAL_CASES_REGISTERED": 106
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Kodavalur",
+    "TOTAL_CASES_REGISTERED": 99
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Kondapuram",
+    "TOTAL_CASES_REGISTERED": 51
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Kovur",
+    "TOTAL_CASES_REGISTERED": 169
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Krishnapatnam Port",
+    "TOTAL_CASES_REGISTERED": 48
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Lingasamudram",
+    "TOTAL_CASES_REGISTERED": 59
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Mahila UPS, Nellore",
+    "TOTAL_CASES_REGISTERED": 76
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Manubolu",
+    "TOTAL_CASES_REGISTERED": 111
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Marripadu (D.C.Palli)",
+    "TOTAL_CASES_REGISTERED": 81
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Muttukur",
+    "TOTAL_CASES_REGISTERED": 178
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Nawabpet",
+    "TOTAL_CASES_REGISTERED": 180
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Nellore Rural",
+    "TOTAL_CASES_REGISTERED": 237
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Nellore Traffic (North)",
+    "TOTAL_CASES_REGISTERED": 49
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Nellore Traffic (South)",
+    "TOTAL_CASES_REGISTERED": 60
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Podalakur",
+    "TOTAL_CASES_REGISTERED": 100
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Rapur",
+    "TOTAL_CASES_REGISTERED": 94
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "S.R.Puram",
+    "TOTAL_CASES_REGISTERED": 36
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Sangam",
+    "TOTAL_CASES_REGISTERED": 114
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Santhapet",
+    "TOTAL_CASES_REGISTERED": 132
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Somasila",
+    "TOTAL_CASES_REGISTERED": 15
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Sydapuram",
+    "TOTAL_CASES_REGISTERED": 112
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Totapalli Gudur",
+    "TOTAL_CASES_REGISTERED": 153
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Udayagiri",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Ulavapadu",
+    "TOTAL_CASES_REGISTERED": 84
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "V. Sataram",
+    "TOTAL_CASES_REGISTERED": 110
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Varikunta Padu",
+    "TOTAL_CASES_REGISTERED": 64
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Vedayapalem",
+    "TOTAL_CASES_REGISTERED": 275
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Vidavalur",
+    "TOTAL_CASES_REGISTERED": 61
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Vinjamur",
+    "TOTAL_CASES_REGISTERED": 34
+  },
+  {
+    "DISTRICT": "Sri Potti Sriramulu Nellore",
+    "POLICE_STATION": "Voletivaripalem",
+    "TOTAL_CASES_REGISTERED": 48
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Agali",
+    "TOTAL_CASES_REGISTERED": 31
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Amadaguru",
+    "TOTAL_CASES_REGISTERED": 28
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Amarapuram",
+    "TOTAL_CASES_REGISTERED": 45
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Bathalapalli",
+    "TOTAL_CASES_REGISTERED": 84
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Bukkapatnam",
+    "TOTAL_CASES_REGISTERED": 45
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Chennekothapalli",
+    "TOTAL_CASES_REGISTERED": 45
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Chilmathur",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Dharmavaram I Town",
+    "TOTAL_CASES_REGISTERED": 136
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Dharmavaram II Town",
+    "TOTAL_CASES_REGISTERED": 132
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Dharmavaram Rural",
+    "TOTAL_CASES_REGISTERED": 85
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Gandlapenta",
+    "TOTAL_CASES_REGISTERED": 40
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Gorantla",
+    "TOTAL_CASES_REGISTERED": 106
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Gudibanda",
+    "TOTAL_CASES_REGISTERED": 57
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Hindupur I Town",
+    "TOTAL_CASES_REGISTERED": 141
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Hindupur II Town",
+    "TOTAL_CASES_REGISTERED": 98
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Hindupur Rural",
+    "TOTAL_CASES_REGISTERED": 69
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "KIA PS",
+    "TOTAL_CASES_REGISTERED": 42
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Kadiri Rural",
+    "TOTAL_CASES_REGISTERED": 72
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Kadiri Town",
+    "TOTAL_CASES_REGISTERED": 217
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Kanaganapalli",
+    "TOTAL_CASES_REGISTERED": 51
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Kothacheruvu",
+    "TOTAL_CASES_REGISTERED": 52
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Lepakshi",
+    "TOTAL_CASES_REGISTERED": 97
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Madakasira",
+    "TOTAL_CASES_REGISTERED": 94
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Mudigubba",
+    "TOTAL_CASES_REGISTERED": 60
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "N.P.Kunta",
+    "TOTAL_CASES_REGISTERED": 28
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Nallacheruvu",
+    "TOTAL_CASES_REGISTERED": 45
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Nallamada",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "O.D.Cheruvu",
+    "TOTAL_CASES_REGISTERED": 52
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Parigi",
+    "TOTAL_CASES_REGISTERED": 85
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Patnam",
+    "TOTAL_CASES_REGISTERED": 29
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Penukonda",
+    "TOTAL_CASES_REGISTERED": 99
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Puttaparthi Town",
+    "TOTAL_CASES_REGISTERED": 72
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Puttaparthy Rural",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Ramagiri",
+    "TOTAL_CASES_REGISTERED": 27
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Roddam",
+    "TOTAL_CASES_REGISTERED": 52
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Rolla",
+    "TOTAL_CASES_REGISTERED": 25
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Somandepalli",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Tadimarri",
+    "TOTAL_CASES_REGISTERED": 34
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Talupula",
+    "TOTAL_CASES_REGISTERED": 29
+  },
+  {
+    "DISTRICT": "Sri Sathya Sai",
+    "POLICE_STATION": "Tanakal",
+    "TOTAL_CASES_REGISTERED": 71
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Amadalavalasa",
+    "TOTAL_CASES_REGISTERED": 97
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Baruva",
+    "TOTAL_CASES_REGISTERED": 67
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Burja",
+    "TOTAL_CASES_REGISTERED": 40
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Etcherla",
+    "TOTAL_CASES_REGISTERED": 165
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "G. Sigadam",
+    "TOTAL_CASES_REGISTERED": 44
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Gara",
+    "TOTAL_CASES_REGISTERED": 99
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Hiramandalam",
+    "TOTAL_CASES_REGISTERED": 53
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Itchapuram Rural",
+    "TOTAL_CASES_REGISTERED": 49
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Itchapuram Town",
+    "TOTAL_CASES_REGISTERED": 60
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "J.R.Puram",
+    "TOTAL_CASES_REGISTERED": 134
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Jalumuru",
+    "TOTAL_CASES_REGISTERED": 129
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Kanchili",
+    "TOTAL_CASES_REGISTERED": 72
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Kasibugga",
+    "TOTAL_CASES_REGISTERED": 200
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Kaviti",
+    "TOTAL_CASES_REGISTERED": 55
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Kotabommali",
+    "TOTAL_CASES_REGISTERED": 169
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Kothuru",
+    "TOTAL_CASES_REGISTERED": 66
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Laveru",
+    "TOTAL_CASES_REGISTERED": 84
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Mahila UPS, Srikakulam",
+    "TOTAL_CASES_REGISTERED": 49
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Mandasa",
+    "TOTAL_CASES_REGISTERED": 75
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Meliaputti",
+    "TOTAL_CASES_REGISTERED": 44
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Nandigam",
+    "TOTAL_CASES_REGISTERED": 125
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Narasannapeta",
+    "TOTAL_CASES_REGISTERED": 213
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Naupada",
+    "TOTAL_CASES_REGISTERED": 104
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Pathapatnam",
+    "TOTAL_CASES_REGISTERED": 67
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Polaki",
+    "TOTAL_CASES_REGISTERED": 168
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Ponduru",
+    "TOTAL_CASES_REGISTERED": 75
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Santhabommali",
+    "TOTAL_CASES_REGISTERED": 121
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Saravakota",
+    "TOTAL_CASES_REGISTERED": 54
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Sarubujjili",
+    "TOTAL_CASES_REGISTERED": 71
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Sompeta",
+    "TOTAL_CASES_REGISTERED": 41
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Srikakulam I Town",
+    "TOTAL_CASES_REGISTERED": 63
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Srikakulam II Town",
+    "TOTAL_CASES_REGISTERED": 102
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Srikakulam Rural",
+    "TOTAL_CASES_REGISTERED": 146
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Srikakulam Traffic",
+    "TOTAL_CASES_REGISTERED": 245
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Tekkali PS",
+    "TOTAL_CASES_REGISTERED": 189
+  },
+  {
+    "DISTRICT": "Srikakulam",
+    "POLICE_STATION": "Vajrapukothuru",
+    "TOTAL_CASES_REGISTERED": 52
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Alipiri",
+    "TOTAL_CASES_REGISTERED": 211
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "B.N.Kandriga",
+    "TOTAL_CASES_REGISTERED": 77
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Balayapalli",
+    "TOTAL_CASES_REGISTERED": 60
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Bhakarapet",
+    "TOTAL_CASES_REGISTERED": 45
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "CCS , Tirumala",
+    "TOTAL_CASES_REGISTERED": 40
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "CCS , Tirupathi",
+    "TOTAL_CASES_REGISTERED": 30
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Chandragiri",
+    "TOTAL_CASES_REGISTERED": 1
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Chandragiri UPS",
+    "TOTAL_CASES_REGISTERED": 163
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Chillakur",
+    "TOTAL_CASES_REGISTERED": 94
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Chittamuru",
+    "TOTAL_CASES_REGISTERED": 57
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Dakkili",
+    "TOTAL_CASES_REGISTERED": 62
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Doravari Satram",
+    "TOTAL_CASES_REGISTERED": 53
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Gajula mandyam",
+    "TOTAL_CASES_REGISTERED": 171
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Gudur I Town",
+    "TOTAL_CASES_REGISTERED": 49
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Gudur II Town",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Gudur Rural",
+    "TOTAL_CASES_REGISTERED": 152
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "K.V.B.Puram",
+    "TOTAL_CASES_REGISTERED": 57
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Kota",
+    "TOTAL_CASES_REGISTERED": 60
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Mahila UPS Tirupathi",
+    "TOTAL_CASES_REGISTERED": 31
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Nagalapuram",
+    "TOTAL_CASES_REGISTERED": 63
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Naidupet",
+    "TOTAL_CASES_REGISTERED": 202
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Narayanavanam",
+    "TOTAL_CASES_REGISTERED": 51
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Ozili",
+    "TOTAL_CASES_REGISTERED": 64
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Pakala",
+    "TOTAL_CASES_REGISTERED": 99
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Pellakur",
+    "TOTAL_CASES_REGISTERED": 52
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Pitchatoor",
+    "TOTAL_CASES_REGISTERED": 40
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Puttur",
+    "TOTAL_CASES_REGISTERED": 103
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "RC Puram ",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Renigunta",
+    "TOTAL_CASES_REGISTERED": 162
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "S.V.U.Campus",
+    "TOTAL_CASES_REGISTERED": 111
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Satyavedu",
+    "TOTAL_CASES_REGISTERED": 59
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Sri City",
+    "TOTAL_CASES_REGISTERED": 67
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Sriharikota",
+    "TOTAL_CASES_REGISTERED": 11
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Srikalahasthi I Town",
+    "TOTAL_CASES_REGISTERED": 91
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Srikalahasthi Rural",
+    "TOTAL_CASES_REGISTERED": 118
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Srikalahasti II Town",
+    "TOTAL_CASES_REGISTERED": 118
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Sullurpet",
+    "TOTAL_CASES_REGISTERED": 141
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Tada",
+    "TOTAL_CASES_REGISTERED": 101
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Thottambedu",
+    "TOTAL_CASES_REGISTERED": 73
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Tirchanur",
+    "TOTAL_CASES_REGISTERED": 310
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Tirumala I Town",
+    "TOTAL_CASES_REGISTERED": 42
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Tirumala II Town",
+    "TOTAL_CASES_REGISTERED": 68
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Tirumala Traffic",
+    "TOTAL_CASES_REGISTERED": 14
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Tirupathi East",
+    "TOTAL_CASES_REGISTERED": 284
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Tirupathi West",
+    "TOTAL_CASES_REGISTERED": 86
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Tirupati Rural",
+    "TOTAL_CASES_REGISTERED": 384
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Vadamalpet",
+    "TOTAL_CASES_REGISTERED": 86
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Vakadu",
+    "TOTAL_CASES_REGISTERED": 43
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Vardaiahpalem",
+    "TOTAL_CASES_REGISTERED": 59
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Venkatagiri",
+    "TOTAL_CASES_REGISTERED": 126
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Yerpedu",
+    "TOTAL_CASES_REGISTERED": 100
+  },
+  {
+    "DISTRICT": "Tirupathi",
+    "POLICE_STATION": "Yerravaripalem",
+    "TOTAL_CASES_REGISTERED": 32
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Airport",
+    "TOTAL_CASES_REGISTERED": 115
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Anandapuram",
+    "TOTAL_CASES_REGISTERED": 144
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Arilova",
+    "TOTAL_CASES_REGISTERED": 249
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Bhimunipatnam",
+    "TOTAL_CASES_REGISTERED": 254
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Cyber Crime",
+    "TOTAL_CASES_REGISTERED": 128
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Duvvada",
+    "TOTAL_CASES_REGISTERED": 214
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Dwaraka",
+    "TOTAL_CASES_REGISTERED": 109
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Gajuwaka",
+    "TOTAL_CASES_REGISTERED": 265
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Gajuwaka Traffic",
+    "TOTAL_CASES_REGISTERED": 79
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Gopalapatnam",
+    "TOTAL_CASES_REGISTERED": 166
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Harbour",
+    "TOTAL_CASES_REGISTERED": 47
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "I Town",
+    "TOTAL_CASES_REGISTERED": 106
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "I Town Traffic",
+    "TOTAL_CASES_REGISTERED": 8
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "II Town",
+    "TOTAL_CASES_REGISTERED": 118
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "II Town Traffic",
+    "TOTAL_CASES_REGISTERED": 28
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "III Town",
+    "TOTAL_CASES_REGISTERED": 131
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "III Town Traffic",
+    "TOTAL_CASES_REGISTERED": 76
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "IV Town",
+    "TOTAL_CASES_REGISTERED": 139
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "IV Town Traffic",
+    "TOTAL_CASES_REGISTERED": 16
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Kancharapalem PS",
+    "TOTAL_CASES_REGISTERED": 218
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Kancharapalem Traffic",
+    "TOTAL_CASES_REGISTERED": 39
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Maharanipeta",
+    "TOTAL_CASES_REGISTERED": 90
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Mahila UPS, Visakhapatnam",
+    "TOTAL_CASES_REGISTERED": 119
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Malkapuram",
+    "TOTAL_CASES_REGISTERED": 127
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Muvvalavanipalem",
+    "TOTAL_CASES_REGISTERED": 272
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "New Port",
+    "TOTAL_CASES_REGISTERED": 118
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "New Port Traffic",
+    "TOTAL_CASES_REGISTERED": 12
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "PM Palem",
+    "TOTAL_CASES_REGISTERED": 354
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Padmanabham",
+    "TOTAL_CASES_REGISTERED": 86
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Pendurthy",
+    "TOTAL_CASES_REGISTERED": 295
+  },
+  {
+    "DISTRICT": "Visakhapatnam Commissionerate",
+    "POLICE_STATION": "Steelplant",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Andra",
+    "TOTAL_CASES_REGISTERED": 42
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Badangi",
+    "TOTAL_CASES_REGISTERED": 57
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Bhogapuram",
+    "TOTAL_CASES_REGISTERED": 167
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Bobbili Town",
+    "TOTAL_CASES_REGISTERED": 142
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Bondapalli",
+    "TOTAL_CASES_REGISTERED": 75
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Budarayavalasa",
+    "TOTAL_CASES_REGISTERED": 33
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Burjavalasa",
+    "TOTAL_CASES_REGISTERED": 31
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Cheepurupalli",
+    "TOTAL_CASES_REGISTERED": 52
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Denkada",
+    "TOTAL_CASES_REGISTERED": 168
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Gajapathinagaram",
+    "TOTAL_CASES_REGISTERED": 56
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Gantyada",
+    "TOTAL_CASES_REGISTERED": 86
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Garividi",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Gurla",
+    "TOTAL_CASES_REGISTERED": 71
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Jami",
+    "TOTAL_CASES_REGISTERED": 60
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Kothavalasa",
+    "TOTAL_CASES_REGISTERED": 96
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "L Kota",
+    "TOTAL_CASES_REGISTERED": 55
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Mahila UPS, Vizianagaram",
+    "TOTAL_CASES_REGISTERED": 53
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Nellimarla",
+    "TOTAL_CASES_REGISTERED": 116
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Pedamanapuram",
+    "TOTAL_CASES_REGISTERED": 37
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Pusapatirega",
+    "TOTAL_CASES_REGISTERED": 186
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Rajam Town",
+    "TOTAL_CASES_REGISTERED": 110
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Ramabhadrapuram",
+    "TOTAL_CASES_REGISTERED": 70
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Regidi Amudalavalsa",
+    "TOTAL_CASES_REGISTERED": 40
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "S.Kota",
+    "TOTAL_CASES_REGISTERED": 83
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Santhakaviti",
+    "TOTAL_CASES_REGISTERED": 61
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Therlam",
+    "TOTAL_CASES_REGISTERED": 52
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Vallampudi",
+    "TOTAL_CASES_REGISTERED": 53
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Vangara",
+    "TOTAL_CASES_REGISTERED": 26
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Vizianagaram I Town",
+    "TOTAL_CASES_REGISTERED": 211
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Vizianagaram II Town",
+    "TOTAL_CASES_REGISTERED": 201
+  },
+  {
+    "DISTRICT": "Vizianagaram",
+    "POLICE_STATION": "Vizianagaram Rural",
+    "TOTAL_CASES_REGISTERED": 124
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Achanta",
+    "TOTAL_CASES_REGISTERED": 41
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Akividu",
+    "TOTAL_CASES_REGISTERED": 96
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Attili",
+    "TOTAL_CASES_REGISTERED": 82
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Bhimavaram I Town",
+    "TOTAL_CASES_REGISTERED": 152
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Bhimavaram II Town",
+    "TOTAL_CASES_REGISTERED": 160
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Bhimavaram Rural",
+    "TOTAL_CASES_REGISTERED": 106
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Ganapavaram",
+    "TOTAL_CASES_REGISTERED": 100
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Iragavaram",
+    "TOTAL_CASES_REGISTERED": 87
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Kalla",
+    "TOTAL_CASES_REGISTERED": 124
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Mogaltur",
+    "TOTAL_CASES_REGISTERED": 150
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Narasapuram Rural",
+    "TOTAL_CASES_REGISTERED": 100
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Narasapuram Town",
+    "TOTAL_CASES_REGISTERED": 126
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Palakoderu",
+    "TOTAL_CASES_REGISTERED": 76
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Palakollu Rural",
+    "TOTAL_CASES_REGISTERED": 78
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Palakollu Town",
+    "TOTAL_CASES_REGISTERED": 115
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Pentapadu",
+    "TOTAL_CASES_REGISTERED": 98
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Penugonda",
+    "TOTAL_CASES_REGISTERED": 89
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Penumantra",
+    "TOTAL_CASES_REGISTERED": 60
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Poduru",
+    "TOTAL_CASES_REGISTERED": 98
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Tadepalligudem Rural",
+    "TOTAL_CASES_REGISTERED": 102
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Tadepalligudem Town",
+    "TOTAL_CASES_REGISTERED": 213
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Tanuku Rural",
+    "TOTAL_CASES_REGISTERED": 119
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Tanuku Town",
+    "TOTAL_CASES_REGISTERED": 134
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Undi",
+    "TOTAL_CASES_REGISTERED": 101
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Veeravasaram",
+    "TOTAL_CASES_REGISTERED": 51
+  },
+  {
+    "DISTRICT": "West Godavari",
+    "POLICE_STATION": "Yelamanchili",
+    "TOTAL_CASES_REGISTERED": 86
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Atlur",
+    "TOTAL_CASES_REGISTERED": 50
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "B.Kodur",
+    "TOTAL_CASES_REGISTERED": 55
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "B.Matam",
+    "TOTAL_CASES_REGISTERED": 131
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Badvel",
+    "TOTAL_CASES_REGISTERED": 206
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Badvel Rural (Gopavaram)",
+    "TOTAL_CASES_REGISTERED": 90
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Chapadu",
+    "TOTAL_CASES_REGISTERED": 103
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Chekrayapet",
+    "TOTAL_CASES_REGISTERED": 86
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Chennur",
+    "TOTAL_CASES_REGISTERED": 148
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Chinna Chowk",
+    "TOTAL_CASES_REGISTERED": 138
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Chintakomma Dinne",
+    "TOTAL_CASES_REGISTERED": 115
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Duvvur",
+    "TOTAL_CASES_REGISTERED": 128
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Gangireddipalli (G.R.Palli)",
+    "TOTAL_CASES_REGISTERED": 94
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Jammalamadugu",
+    "TOTAL_CASES_REGISTERED": 365
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Kadapa I Town",
+    "TOTAL_CASES_REGISTERED": 133
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Kadapa II Town",
+    "TOTAL_CASES_REGISTERED": 145
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Kadapa Rural",
+    "TOTAL_CASES_REGISTERED": 202
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Kadapa Traffic",
+    "TOTAL_CASES_REGISTERED": 340
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Kalamalla",
+    "TOTAL_CASES_REGISTERED": 88
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Kalasapadu",
+    "TOTAL_CASES_REGISTERED": 88
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Kamalapuram",
+    "TOTAL_CASES_REGISTERED": 102
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Khajipet",
+    "TOTAL_CASES_REGISTERED": 105
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Kondapuram",
+    "TOTAL_CASES_REGISTERED": 111
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Lingala",
+    "TOTAL_CASES_REGISTERED": 96
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Mahila UPS, Kadapa",
+    "TOTAL_CASES_REGISTERED": 6
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Muddanur",
+    "TOTAL_CASES_REGISTERED": 238
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Mydukur",
+    "TOTAL_CASES_REGISTERED": 241
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Mylavaram",
+    "TOTAL_CASES_REGISTERED": 129
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Peddamudium",
+    "TOTAL_CASES_REGISTERED": 171
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Pendlimarri",
+    "TOTAL_CASES_REGISTERED": 59
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Porumamilla",
+    "TOTAL_CASES_REGISTERED": 158
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Proddatur I Town",
+    "TOTAL_CASES_REGISTERED": 172
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Proddatur II Town",
+    "TOTAL_CASES_REGISTERED": 210
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Proddatur III Town",
+    "TOTAL_CASES_REGISTERED": 163
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Proddatur Rural",
+    "TOTAL_CASES_REGISTERED": 241
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Proddatur Traffic",
+    "TOTAL_CASES_REGISTERED": 35
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Pulivendula",
+    "TOTAL_CASES_REGISTERED": 414
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Pulivendula Traffic",
+    "TOTAL_CASES_REGISTERED": 29
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "RIMS",
+    "TOTAL_CASES_REGISTERED": 142
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "RK Valley",
+    "TOTAL_CASES_REGISTERED": 25
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Rajupalem",
+    "TOTAL_CASES_REGISTERED": 168
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "SAKN PS",
+    "TOTAL_CASES_REGISTERED": 67
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Sidhout",
+    "TOTAL_CASES_REGISTERED": 96
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Simhadripuram",
+    "TOTAL_CASES_REGISTERED": 115
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Talamanchipatnam",
+    "TOTAL_CASES_REGISTERED": 95
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Tallaproddatur",
+    "TOTAL_CASES_REGISTERED": 83
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Thondur",
+    "TOTAL_CASES_REGISTERED": 87
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Vallur",
+    "TOTAL_CASES_REGISTERED": 118
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Vempalli",
+    "TOTAL_CASES_REGISTERED": 236
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Vemula",
+    "TOTAL_CASES_REGISTERED": 143
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Vontimitta",
+    "TOTAL_CASES_REGISTERED": 100
+  },
+  {
+    "DISTRICT": "YSR",
+    "POLICE_STATION": "Yerraguntla",
+    "TOTAL_CASES_REGISTERED": 188
+  }
+]

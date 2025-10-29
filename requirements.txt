@@ -1,0 +1,21 @@
+#--- Core Libraries for LangGraph Agent ---
+langchain
+langchain-core
+langchain-community
+langgraph
+
+#--- LLM Provider ---
+#This specific package is needed for the Ollama integration
+langchain-community
+
+#--- Database & Data Handling ---
+oracledb
+pandas
+openpyxl # Required by pandas to read .xlsx files
+
+#--- Graph Database for Schema ---
+networkx
+
+#--- Web Server for the API ---
+Flask
+Flask-Cors
